@@ -4,16 +4,10 @@
 σ-finite measure space, the pointwise supremum can fail to be measurable and depends on the choice
 of representatives within almost-everywhere equivalence classes. The *essential supremum* resolves
 both obstructions: it is the least almost-everywhere measurable upper bound in the
-almost-everywhere pointwise order, unique up to a null set, and always attained almost everywhere
-by a countable subfamily. This construction makes the space of equivalence classes of measurable
-functions into a complete lattice for extended-real and extended-nonnegative values, and a
-Dedekind-complete (conditionally complete) lattice for real values and for every Lebesgue space
-Lᵖ (0 ≤ p ≤ ∞), including L^∞. When a family is upward-directed—or closed under measurable
-pasting along a sub-σ-algebra—the essential supremum is realized as the almost-everywhere limit of
-a monotone sequence drawn from the family, which yields monotone convergence, uncountable-net
-Fatou and dominated convergence, exact commutation with conditional expectation, the dynamic
-programming tower law, and the infinite-horizon discrete-time Snell envelope and optimal stopping
-theorems. Headline theorems:
+almost-everywhere pointwise order, unique up to a null set, and attained almost everywhere by a
+countable subfamily. Building from this construction, this roadmap develops order-complete
+function lattices, directed-family limit theory and measurable pasting, conditional-expectation
+dynamic programming, and infinite-horizon discrete-time optimal stopping. Headline theorems:
 
 - *Existence, countable realization, and sub-σ-algebra measurability.* On a σ-finite measure space,
   every family of almost-everywhere measurable functions valued in a second-countable complete
@@ -21,19 +15,18 @@ theorems. Headline theorems:
   family in a second-countable conditionally complete linear order (such as ℝ), admits a
   measurable essential supremum that agrees almost everywhere with the pointwise supremum of a
   countable subfamily. When every member is measurable with respect to a sub-σ-algebra, the
-  canonical representative preserves sub-σ-algebra measurability unconditionally. Replacing the
-  reference measure by an absolutely continuous σ-finite measure preserves the family essential
-  supremum almost everywhere, and its scalar essential supremum equals the supremum of the scalar
-  essential suprema of its members.
+  canonical representative preserves sub-σ-algebra measurability without assuming σ-finiteness of
+  the trimmed measure. Replacing the reference measure by an absolutely continuous σ-finite
+  measure preserves the family essential supremum almost everywhere, and its scalar essential
+  supremum equals the supremum of the scalar essential suprema of its members.
 - *Complete and Dedekind-complete lattices on L⁰ and Lᵖ (0 ≤ p ≤ ∞).* On a σ-finite measure
   space, the almost-everywhere quotient spaces of [0, ∞]- and [−∞, ∞]-valued random variables
-  are complete lattices with the countable supremum property and frame/coframe distributivity (while
-  failing complete distributivity on atomless spaces). The real random-variable quotient and every
-  real Lebesgue space Lᵖ (0 ≤ p ≤ ∞, including L^∞) are Dedekind-complete lattices in which
-  every nonempty order-bounded subset attains its supremum on a countable subset; in L^∞, the
-  norm of the supremum of a nonnegative order-bounded family equals the supremum of the norms. On a
-  finite measure space, monotone order-bounded sequences converge in the metric of convergence in
-  measure to their lattice supremum.
+  are complete lattices with the countable supremum property and frame/coframe distributivity. The
+  real random-variable quotient and every real Lebesgue space Lᵖ (0 ≤ p ≤ ∞) are
+  Dedekind-complete lattices in which every nonempty order-bounded subset attains its supremum on
+  a countable subset; in L^∞, the norm of the supremum of a nonnegative order-bounded family
+  equals the supremum of the norms. On a finite measure space, monotone order-bounded sequences
+  converge in the metric of convergence in measure to their lattice supremum.
 - *Directed families, measurable pasting, and net convergence.* Every upward-directed family admits
   an almost-everywhere nondecreasing sequence converging almost everywhere (and in measure on a
   finite measure space) to its essential supremum. Closure under measurable pasting along a
@@ -42,50 +35,48 @@ theorems. Headline theorems:
   unchanged. Lower Lebesgue integrals and Bochner integrals commute with essential suprema of
   upward-directed families, and essential limit infima and suprema along arbitrary filters satisfy
   Fatou's lemma and L¹/Bochner dominated convergence for uncountable nets.
-- *Commutation with conditional expectation and dynamic programming.* Conditional expectation is
-  super-additive under arbitrary essential suprema and commutes exactly with essential suprema of
-  upward-directed families—for extended-nonnegative conditional expectations, regular conditional
-  probability kernels on standard Borel spaces, Bochner conditional expectations, and relative
-  conditional expectations on σ-integrable families (including L^∞ on infinite σ-finite spaces).
-  If a family is closed under pasting along a finer sub-σ-algebra, its conditional expectations are
-  upward-directed and satisfy the dynamic programming tower law for iterated essential suprema.
+- *Commutation with conditional expectation and dynamic programming.* Conditional expectation
+  dominates the essential supremum of the conditional expectations for arbitrary families, and
+  commutes with essential suprema of upward-directed families—for extended-nonnegative conditional
+  expectations, regular conditional probability kernels on standard Borel spaces, Bochner
+  conditional expectations, and relative conditional expectations on σ-integrable families
+  (including L^∞ on infinite σ-finite spaces). If a family is closed under pasting along a finer
+  sub-σ-algebra, its conditional expectations are upward-directed and satisfy the dynamic
+  programming tower law for iterated essential suprema.
 - *Infinite-horizon discrete-time Snell envelopes and optimal stopping.* For an adapted integrable
-  real reward process on a discrete filtration, the essential supremum over bounded stopping times
-  from time n onward is the least supermartingale dominating the reward, satisfies the
-  Wald–Bellman equation, and is the monotone almost-everywhere and L¹ limit of finite-horizon
-  Snell envelopes as the horizon tends to infinity. Its Doob compensator is flat before the first
-  meeting time, yielding the stopped martingale property, almost-sure finiteness of ε-optimal
-  hitting times, inheritance of class (D), and ε-optimality. Under class (D) and upper
-  semicontinuity at infinity, the first meeting time is optimal over extended stopping times; an
-  almost-surely finite optimal stopping time exists if and only if the first meeting time is almost
-  surely finite (in which case it is least), and optimality is characterized by hitting the reward
-  while keeping the stopped envelope a martingale. Under an integrable upper majorant and
+  real reward process on a discrete filtration whose expected stopped rewards over bounded stopping
+  times are bounded above, the essential supremum over bounded stopping times from time n onward is
+  the least supermartingale dominating the reward, satisfies the Wald–Bellman equation, and is the
+  monotone almost-everywhere and L¹ limit of finite-horizon Snell envelopes. Its Doob compensator
+  is flat before the first meeting time, yielding the stopped martingale property, almost-sure
+  finiteness of ε-optimal hitting times, inheritance of class (D), and ε-optimality. Under class
+  (D) and upper semicontinuity at infinity, the first meeting time is optimal over extended
+  stopping times; an almost-surely finite optimal stopping time exists if and only if the first
+  meeting time is almost surely finite (in which case it is least), characterized by hitting the
+  reward while keeping the stopped envelope a martingale. Under an integrable upper majorant and
   almost-sure decay to −∞, the first meeting time is almost surely finite and optimal over all
   integrable almost-surely finite stopping times.
 
-Mathlib provides σ-finite measure spaces, single-function scalar essential suprema, the
-almost-everywhere function quotient and Lᵖ lattices, nonnegative and Bochner conditional
-expectations, regular conditional kernels, discrete filtrations, hitting times, and Doob
-decomposition. Tau Ceti builds the metric random-variable space L⁰, order lemmas on Lᵖ,
-relative conditional expectations with sequential conditional convergence, class (D) over bounded
-stopping times, supermartingale optional sampling, and finite-horizon optimal stopping.
-[OptimalStopping](../OptimalStopping/README.md) supplies the finite-horizon backward-induction
-Snell envelope that this roadmap approximates monotonically as the horizon tends to infinity, while
-[DiscreteTimeFinance](../DiscreteTimeFinance/README.md),
+Mathlib supplies σ-finite measure spaces, single-function scalar essential extrema, almost-everywhere
+and Lᵖ lattices, conditional expectations and kernels, hitting times, and Doob decomposition;
+Tau Ceti adds the metric space L⁰, relative conditional expectations with sequential conditional
+convergence, class (D), optional sampling, and finite-horizon optimal stopping.
+[OptimalStopping](../OptimalStopping/README.md) supplies the finite-horizon Snell envelope
+approximated here as the horizon tends to infinity; [DiscreteTimeFinance](../DiscreteTimeFinance/README.md)
+consumes Layer 5 for infinite-horizon American claims; [RiskMeasures](../RiskMeasures/README.md)
+consumes L^∞ Dedekind completeness and dynamic programming; and
 [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md),
-[SemimartingaleIntegration](../SemimartingaleIntegration/README.md),
-[RiskMeasures](../RiskMeasures/README.md), and [BochnerSpaces](../BochnerSpaces/README.md) are
-cleanly separated neighbors or downstream consumers of order completeness and dynamic programming.
+[SemimartingaleIntegration](../SemimartingaleIntegration/README.md), and
+[BochnerSpaces](../BochnerSpaces/README.md) consume L⁰/Lᵖ order completeness and directed
+conditional-expectation commutation.
 
-Layer 1 builds the polymorphic function-level essential supremum and infimum, countable realization,
-sub-σ-algebra measurability preservation, scalar interchange, and algebraic/casting laws. Layer 2
-lifts these to complete and Dedekind-complete lattice instances on the almost-everywhere function
-quotient, L⁰, and Lᵖ (0 ≤ p ≤ ∞, including L^∞). Layer 3 develops monotone realizing sequences,
-measurable pasting, directed monotone convergence, and uncountable-net Fatou and dominated
-convergence. Layer 4 establishes conditional expectation inequalities, exact directed commutation,
-pasting stability, and the dynamic programming tower law. Layer 5 applies the preceding layers to
-construct and analyze the infinite-horizon discrete-time Snell envelopes and prove Neveu's and
-Ferguson's optimal stopping theorems.
+Layer 1 builds function-level essential extrema, countable realization, sub-σ-algebra
+measurability, scalar interchange, and algebraic laws. Layer 2 lifts them to scoped order-complete
+lattices on the almost-everywhere quotient, L⁰, and Lᵖ (0 ≤ p ≤ ∞). Layer 3 establishes monotone
+realizing sequences, measurable pasting, and directed-net limit theorems. Layer 4 proves
+conditional-expectation inequalities, directed commutation, pasting stability, and the dynamic
+programming tower law. Layer 5 builds the infinite-horizon discrete-time Snell envelopes and proves
+Neveu's and Ferguson's optimal stopping theorems.
 
 ## Conventions
 
@@ -102,9 +93,8 @@ Ferguson's optimal stopping theorems.
   Tau Ceti's wrapper `TauCeti.L0 E μ`, and `MeasureTheory.Lp ℝ p μ` (`p : ℝ≥0∞`) already carry
   `Lattice` instances. All `CompleteLattice` and `ConditionallyCompleteLattice` instances in
   Layer 2 are declared as `scoped instance`s extending those existing `Lattice` instances
-  definitionally (zero binary `⊔`/`⊓` diamonds, zero global `[SigmaFinite μ]` typeclass search
-  overhead on non-σ-finite spaces), with uniform `0` junk value on empty or unbounded subsets of
-  real spaces.
+  definitionally, avoiding binary `⊔`/`⊓` diamonds and global `[SigmaFinite μ]` typeclass search
+  on non-σ-finite spaces, with uniform `0` junk value on empty or unbounded subsets of real spaces.
 - **Conditional expectations.** `μ⁻[X | m]` denotes Mathlib's `MeasureTheory.condLExp` (`ℝ≥0∞`),
   `μ[X | m]` denotes Bochner `MeasureTheory.condExp` (`ℝ`, returning `0` on non-integrable inputs),
   `ProbabilityTheory.condExpKernel μ m` is the regular conditional kernel on standard Borel finite
@@ -138,7 +128,7 @@ Define the relational specifications `IsEssSup μ X M` and `IsEssInf μ X M` for
 4. **Existence and countable realizing subfamilies** (Neveu, Proposition VI-1-1, pp. 121–122;
    Föllmer–Schied, Theorem A.37, pp. 521–522; Dellacherie–Meyer, Vol. A, Ch. II, §39):
    - In complete linear orders: `exists_countable_isEssSup` and `exists_countable_isEssInf`, with
-     explicit specializations `exists_countable_isEssSup_ennreal` (`ℝ≥0∞`) and
+     specializations `exists_countable_isEssSup_ennreal` (`ℝ≥0∞`) and
      `exists_countable_isEssSup_ereal` (`EReal`).
    - In conditionally complete linear orders (including `ℝ`):
      `exists_countable_isEssSup_of_bddAbove`, `exists_countable_isEssInf_of_bddBelow`, and
@@ -167,15 +157,17 @@ non-measurable) `Z` with `∀ i, X i ≤ᵐ[μ] Z`, countable intersection over 
 - σ-finiteness is necessary: on an uncountable set `α` with counting measure `Measure.count` and
   `X_a = {a}.indicator 1`, every countable subfamily vanishes outside a countable set, whereas
   `1` is a measurable upper bound, so no countable realizing subfamily exists.
-- `AEMeasurable (X i) μ` is necessary: if `V ⊆ [0, 1]` is non-measurable with inner Lebesgue
-  measure `0` and outer measure `> 0`, `1_V` has no measurable minorant realizing its essential
-  supremum in the `L⁰` order.
+- `AEMeasurable (X i) μ` is necessary for countable realization and non-measurable bound
+  elimination: if `V ⊆ [0, 1]` is non-measurable with inner Lebesgue measure `0` and outer measure
+  `> 0`, then `1_{toMeasurable volume V}` satisfies `IsEssSup volume (fun _ : Unit ↦ 1_V)`, yet
+  fails countable a.e. realization (`M =ᵐ 1_V`) and fails `IsEssSup.ae_le_of_forall_ae_le` at
+  `Z = 1_V`.
 - On `ℝ` with `X i ≡ -1` and `J ⊂ Set.univ` nonempty, `sSup ((X · ω) '' J) = -1`, whereas
   `⨆ j ∈ J, X j ω` would evaluate to `max (-1) (sSup ∅) = 0`.
 
 ### 1.2 Measurable representatives, sub-σ-algebra preservation, and scalar essSup comparison
 
-Construct canonical measurable representatives that preserve exact sub-σ-algebra measurability:
+Construct canonical measurable representatives that preserve sub-σ-algebra measurability:
 
 - `measurableRepSup μ f` and `measurableRepInf μ f` leave `f` untouched if `Measurable f`, choose
   `h.mk f` if `h : AEMeasurable f μ`, and default to `sSup ∅` / `sInf ∅` otherwise, with
@@ -184,10 +176,10 @@ Construct canonical measurable representatives that preserve exact sub-σ-algebr
   along the countable cover `J` of §1.1 when `SigmaFinite μ`, and `sSup ∅` / `sInf ∅` otherwise.
 
 Prove:
-1. **Unconditional and sub-σ-algebra measurability**: `measurable_iEssSup`, `measurable_iEssInf`,
+1. **Ambient and sub-σ-algebra measurability**: `measurable_iEssSup`, `measurable_iEssInf`,
    `stronglyMeasurable_iEssSup`, `stronglyMeasurable_iEssInf`, `measurable_iEssSup_of_le`,
    `stronglyMeasurable_iEssSup_of_le`, and `measurable_iEssInf_of_le`. In particular, if `m ≤ m0`
-   and `∀ i, Measurable[m] (X i)`, then `Measurable[m] (iEssSup μ X)` with **no**
+   and `∀ i, Measurable[m] (X i)`, then `Measurable[m] (iEssSup μ X)` with no
    `[SigmaFinite (μ.trim hm)]` hypothesis.
 2. **Specification and universal bounds**: `isEssSup_iEssSup`, `isEssInf_iEssInf`, `le_iEssSup_ae`,
    `iEssSup_ae_le`, `iEssInf_le_ae`, `ae_le_iEssInf`, and their conditionally complete bounded
@@ -200,28 +192,27 @@ Prove:
    `[SigmaFinite μ] [SigmaFinite ν]`).
 4. **Compatibility with countable, finite, and binary suprema**: `iEssSup_ae_eq_iSup`,
    `iEssSup_finset_ae_eq_sup'`, and `iEssSup_bool_ae_eq_sup`.
-5. **Interchange with Mathlib's single-function scalar `MeasureTheory.essSup` / `essInf`**:
+5. **Interchange with Mathlib's single-function scalar `essSup` / `essInf`**:
    `essSup_iEssSup_eq_iSup_essSup` (`essSup (iEssSup μ X) μ = ⨆ i, essSup (X i) μ`) and
    `essInf_iEssInf_eq_iInf_essInf`.
 
 **Route.** Because `measurableRepSup` checks `Measurable[m0] (X i)` first and every `m`-measurable
 function is `m0`-measurable via `hm : m ≤ m0`, `f i = X i` identically, so
-`Measurable.sSup` with respect to `m` proves `measurable_iEssSup_of_le` directly without trimming
-`μ`. For `iEssSup_ae_eq_of_absolutelyContinuous`, take a countable realizing `J` under `μ` from §1.1
-and push both `∀ i, X i ≤ᵐ[μ] iEssSup μ X` and `iEssSup μ X =ᵐ[μ] ⨆ j ∈ J, X j` across `ν ≪ μ` to
+`Measurable.sSup` with respect to `m` proves `measurable_iEssSup_of_le` without trimming `μ`. For
+`iEssSup_ae_eq_of_absolutelyContinuous`, take a countable realizing `J` under `μ` from §1.1 and
+push both `∀ i, X i ≤ᵐ[μ] iEssSup μ X` and `iEssSup μ X =ᵐ[μ] ⨆ j ∈ J, X j` across `ν ≪ μ` to
 verify `IsEssSup ν X (iEssSup μ X)`. For `essSup_iEssSup_eq_iSup_essSup`, `X i ≤ᵐ[μ] essSup (X i) μ`
 gives `iEssSup μ X ≤ᵐ[μ] fun _ ↦ ⨆ i, essSup (X i) μ` by `iEssSup_ae_le`, and `le_iEssSup_ae`
 gives the reverse inequality by `essSup_mono_ae`.
 
-*Needs:* §1.1; Mathlib `Measurable.sSup`, `Measurable.sInf`, `MeasureTheory.essSup`,
-`MeasureTheory.essInf`, `ae_le_essSup`, `essSup_mono_ae`, `Measure.AbsolutelyContinuous`.
+*Needs:* §1.1; Mathlib `Measurable.sSup`, `Measurable.sInf`, `essSup`, `essInf`, `ae_le_essSup`,
+`essSup_mono_ae`, `Measure.AbsolutelyContinuous`.
 
 **Checks.**
-- Family `iEssSup` vs scalar `MeasureTheory.essSup` under `ν ≪ μ`: for `μ = volume + Measure.dirac 0`
-  and `ν = volume` on `ℝ` with `f = {0}.indicator (1 : ℝ → ℝ≥0∞)`, scalar `essSup f ν = 0 < 1 =
-  essSup f μ` is strict, whereas for a family `X`, `iEssSup ν X =ᵐ[ν] iEssSup μ X` holds with
-  `ν`-a.e. equality because the `μ`-null sets on which `iEssSup μ X` dominates `X` are `ν`-null and
-  the countable realizing set `J` for `μ` still realizes `iEssSup μ X` `ν`-a.e.
+- Family `iEssSup` vs scalar `essSup` under `ν ≪ μ`: for `μ = volume + Measure.dirac 0` and
+  `ν = volume` on `ℝ` with `f = {0}.indicator (1 : ℝ → ℝ≥0∞)`, scalar
+  `essSup f ν = 0 < 1 = essSup f μ` is strict, whereas for a family `X`,
+  `iEssSup ν X =ᵐ[ν] iEssSup μ X` holds with `ν`-a.e. equality.
 - Sub-σ-algebra preservation requires no `SigmaFinite (μ.trim hm)`: on `(ℝ, volume)` with trivial
   `m = ⊥`, `volume.trim bot_le` is not σ-finite, yet `iEssSup volume` of constant functions is
   still `⊥`-measurable.
@@ -255,12 +246,12 @@ corresponding pointwise identity for countable suprema/infima in `ℝ`, `ℝ≥0
 `ENNReal.toReal`, `EReal`.
 
 **Checks.**
-- `[Nonempty ι]` is essential in `iEssSup_add_const_ennreal`: for `ι = Empty` and `Z = 1`,
+- `[Nonempty ι]` is necessary in `iEssSup_add_const_ennreal`: for `ι = Empty` and `Z = 1`,
   `iEssSup μ (fun i ↦ X i + Z) = 0 ≠ 1 = iEssSup μ X + Z` on `[NeZero μ]`.
-- `c ≠ ∞` is essential in `iEssInf_const_mul_ennreal`: for `X n = fun _ ↦ (n + 1 : ℝ≥0∞)⁻¹`,
+- `c ≠ ∞` is necessary in `iEssInf_const_mul_ennreal`: for `X n = fun _ ↦ (n + 1 : ℝ≥0∞)⁻¹`,
   `iEssInf μ X = 0` so `∞ * iEssInf μ X = 0`, whereas `∞ * X n = ∞` for every `n`, giving
   `iEssInf μ (∞ * X) = ∞`.
-- The a.e. finite upper bound `Y ω ≠ ∞` is essential in `toReal_iEssSup_ennreal_ae_eq`: for
+- The a.e. finite upper bound `Y ω ≠ ∞` is necessary in `toReal_iEssSup_ennreal_ae_eq`: for
   `X n = fun _ ↦ (n : ℝ≥0∞)`, `(iEssSup μ X).toReal = ∞.toReal = 0`, whereas
   `iEssSup μ (fun n ↦ (X n).toReal)` is unbounded in `ℝ`.
 
@@ -273,9 +264,8 @@ Lift Layer 1 to Mathlib's quotient `α →ₘ[μ] β` and Tau Ceti's wrapper `Ta
 
 1. Define the scoped instances `instCompleteLatticeAEEqFunENNReal : CompleteLattice (α →ₘ[μ] ℝ≥0∞)`
    and `instCompleteLatticeAEEqFunEReal : CompleteLattice (α →ₘ[μ] EReal)`, extending
-   `AEEqFun.instLattice` definitionally (zero `⊔`/`⊓` diamonds), with `sSup` and `sInf` defined via
-   `iEssSup` and `iEssInf`.
-2. Define the diamond-free order-isomorphism transport `completeLatticeOfOrderIso`, the wrapper
+   `AEEqFun.instLattice` definitionally, with `sSup` and `sInf` defined via `iEssSup` and `iEssInf`.
+2. Define the order-isomorphism transport `completeLatticeOfOrderIso`, the wrapper
    order isomorphism `orderIsoL0AEEqFun : TauCeti.L0 E μ ≃o (α →ₘ[μ] E)` via
    `TauCeti.L0.equivAEEqFun` and `TauCeti.L0.le_def`, and the scoped instances
    `instCompleteLatticeL0ENNReal : CompleteLattice (TauCeti.L0 ℝ≥0∞ μ)` and
@@ -289,7 +279,7 @@ Lift Layer 1 to Mathlib's quotient `α →ₘ[μ] β` and Tau Ceti's wrapper `Ta
 4. Prove frame and coframe distributivity (`inf_sSup_and_sup_sInf_aeEqFun_ennreal`):
    `f ⊓ sSup s = ⨆ g ∈ s, f ⊓ g` and `f ⊔ sInf s = ⨅ g ∈ s, f ⊔ g`.
 
-**Route.** `isLUB_sSup` and `isGLB_sInf` follow directly from §1.2 and `AEEqFun.coeFn_le` /
+**Route.** `isLUB_sSup` and `isGLB_sInf` follow from §1.2 and `AEEqFun.coeFn_le` /
 `AEEqFun.coeFn_mk`. Order-separability (`exists_countable_sSup_eq_biSup_ennreal`) lifts the
 countable realizing subfamily of §1.1; frame and coframe distributivity follow by passing to a
 countable realizing subset `t ⊆ s` and applying the complete-linear-order identity
@@ -318,8 +308,8 @@ Construct the Dedekind-complete lattice structures on real random variables over
    extending `AEEqFun.instLattice` definitionally and setting
    `sSup s := if s.Nonempty ∧ BddAbove s then AEEqFun.mk (iEssSup μ ...) ... else 0` (and dually
    for `sInf`), matching `Real`'s `0` convention on empty or unbounded subsets.
-2. Define the diamond-free transport `conditionallyCompleteLatticeOfOrderIso` and instantiate the
-   scoped instance
+2. Define the order-isomorphism transport `conditionallyCompleteLatticeOfOrderIso` and instantiate
+   the scoped instance
    `instConditionallyCompleteLatticeL0Real : ConditionallyCompleteLattice (TauCeti.L0 ℝ μ)` via
    `orderIsoL0AEEqFun`, extending `TauCeti.L0.instLattice` definitionally.
 3. Prove characterization, junk-value, and countable realization laws:
@@ -335,9 +325,8 @@ Construct the Dedekind-complete lattice structures on real random variables over
 `∀ f ∈ s, (f : α → ℝ) ≤ᵐ[μ] Y` (with possibly non-measurable `Y`), then either `s = ∅` (bounded by
 `0`) or `iEssSup μ` over `s` gives a measurable upper bound in `α →ₘ[μ] ℝ`. For
 `tendsto_l0_iSup_of_monotone`, representatives converge `μ`-a.e. to `⨆ n, f n` via
-`tendsto_atTop_ciSup`, and `TauCeti.L0.tendsto_of_tendsto_ae` (from
-`TauCeti.MeasureTheory.Function.L0.Convergence`) converts a.e. convergence on `[IsFiniteMeasure μ]`
-to convergence in the `L⁰` metric.
+`tendsto_atTop_ciSup`, and `TauCeti.L0.tendsto_of_tendsto_ae` converts a.e. convergence on
+`[IsFiniteMeasure μ]` to convergence in the `L⁰` metric.
 
 *Needs:* §1.2, §2.1; Mathlib `ConditionallyCompleteLattice`, `OrderIso`, `tendsto_atTop_ciSup`;
 Tau Ceti `TauCeti.L0.instLattice`, `TauCeti.L0.tendsto_of_tendsto_ae`.
@@ -350,10 +339,10 @@ Tau Ceti `TauCeti.L0.instLattice`, `TauCeti.L0.tendsto_of_tendsto_ae`.
 - When `μ ≠ 0`, `α →ₘ[μ] ℝ` is not a `CompleteLattice` (`{AEEqFun.const α (n : ℝ) | n : ℕ}` has no
   upper bound); when `μ = 0`, `α →ₘ[0] ℝ` and `TauCeti.L0 ℝ 0` are subsingletons.
 
-### 2.3 Order-completeness (Dedekind completeness) of Lp ℝ p μ and Lp ℝ ∞ μ
+### 2.3 Dedekind completeness of Lp ℝ p μ (including Lp ℝ ∞ μ)
 
-Prove that every real Lebesgue space `MeasureTheory.Lp ℝ p μ` (`p : ℝ≥0∞`, including `p = ∞`,
-`Lp ℝ ∞ μ`) over `[SigmaFinite μ]` is a Dedekind-complete sublattice of `α →ₘ[μ] ℝ`
+Prove that every real Lebesgue space `MeasureTheory.Lp ℝ p μ` (`p : ℝ≥0∞`, including `p = ∞`)
+over `[SigmaFinite μ]` is a Dedekind-complete sublattice of `α →ₘ[μ] ℝ`
 (Meyer-Nieberg, Proposition 2.6.1, p. 111; Aliprantis–Burkinshaw, Theorem 4.9; Fremlin, Vol. 2,
 243G, p. 157, and Vol. 3, §364):
 
@@ -364,7 +353,7 @@ Prove that every real Lebesgue space `MeasureTheory.Lp ℝ p μ` (`p : ℝ≥0�
 2. Prove order-closed sublattice compatibility and countable realization:
    `coe_sSup_Lp_eq_sSup_image`, `coe_sInf_Lp_eq_sInf_image`, `coeFn_sSup_Lp`, and
    `exists_countable_sSup_Lp`.
-3. Prove the `L^∞` characterizations (`p = ∞`): `bddAbove_Lp_top_iff` (`BddAbove s` iff uniformly
+3. Prove the `L^∞` characterizations: `bddAbove_Lp_top_iff` (`BddAbove s` iff uniformly
    bounded above `μ`-a.e. by a real constant `C`) and `norm_sSup_Lp_top_of_nonneg`
    (`‖sSup s‖ = ⨆ f : s, ‖f.1‖` for nonempty order-bounded `s` of nonnegative elements, showing
    `Lp ℝ ∞ μ` is an abstract `M`-space).
@@ -419,10 +408,9 @@ in measure and in `TauCeti.L0 ℝ μ`.
 `TauCeti.L0.tendsto_of_tendsto_ae`, `TauCeti.MeasureTheory.Function.ConvergenceInMeasure`.
 
 **Checks.**
-- Directedness is indispensable: on a two-point space `{0, 1}` with uniform probability,
+- Directedness is necessary: on a two-point space `{0, 1}` with uniform probability,
   `X 0 = (1, 0)` and `X 1 = (0, 1)` have `iEssSup = (1, 1)`, which is not attained by any sequence
   drawn from `{X 0, X 1}`.
-- `[Nonempty ι]` is indispensable: there is no sequence `u : ℕ → Empty`.
 
 ### 3.2 m-measurable pasting (IsPasteClosedAE), pasting hull (PasteTree), and finite suprema
 
@@ -450,10 +438,10 @@ Prove:
    `iEssSup_finsetSupClosure_ae_eq`, and `iEssSup_finsetSupClosure_real_ae_eq`.
 
 **Route.** `isPasteClosedAE_iff_indicator_add` follows pointwise from
-`Set.indicator_add_compl_eq_piecewise` (which directly identifies
-`A.indicator (X i) + Aᶜ.indicator (X j)` with `A.piecewise (X i) (X j)`). Structural induction on
-`PasteTree` using `Measurable.piecewise` / `AEMeasurable.piecewise` gives measurability of
-`PasteTree.eval` without `[MeasurableAdd₂ β]`. For `IsPasteClosedAE.exists_ae_eq_sup`, replace
+`Set.indicator_add_compl_eq_piecewise`. Structural induction on `PasteTree` using
+`Measurable.piecewise` proves `PasteTree.measurable_eval` without `[MeasurableAdd₂ β]`, and
+applying `Measurable.piecewise` to `AEMeasurable.mk` representatives proves
+`PasteTree.aemeasurable_eval`. For `IsPasteClosedAE.exists_ae_eq_sup`, replace
 `X i, X j` by `m`-measurable representatives `f, g` (`μ.trim hm`-a.e. equal to `X i, X j`), set
 `A := {ω | g ω ≤ f ω}` (`MeasurableSet[m] A` by `measurableSet_le`), and apply `hpaste i j hA` to
 obtain `X k =ᵐ[μ] A.piecewise (X i) (X j) =ᵐ[μ] X i ⊔ X j`. Invariance of `iEssSup` under
@@ -461,14 +449,14 @@ obtain `X k =ᵐ[μ] A.piecewise (X i) (X j) =ᵐ[μ] X i ⊔ X j`. Invariance o
 every pasted or finite-supremum combination lies `μ`-a.e. below `iEssSup μ X`.
 
 *Needs:* §1.2; Mathlib `Set.piecewise`, `Set.indicator_add_compl_eq_piecewise`,
-`Measurable.piecewise`, `AEMeasurable.piecewise`, `measurableSet_le`, `Finset.sup'`.
+`Measurable.piecewise`, `measurableSet_le`, `Finset.sup'`.
 
 **Checks.**
-- `m`-measurability of `X` is essential in `IsPasteClosedAE.directed_le`: if `m = ⊥` (trivial
-  σ-algebra), every family `X` is vacuously `IsPasteClosedAE ⊥ μ`, yet non-constant families are
-  not upward-directed.
-- Defining `IsPasteClosedAE` and `PasteTree.eval` via `Set.piecewise` covers `EReal` directly,
-  avoiding `∞ + (-∞) = 0` hazards of additive indicator formulas.
+- `m`-measurability of `X` is necessary in `IsPasteClosedAE.directed_le`: if `m = ⊥` (trivial
+  σ-algebra), every family `X` is vacuously `IsPasteClosedAE ⊥ μ`, yet `{1_A, 1_{Aᶜ}}`
+  (`0 < μ A < μ Set.univ`) is not upward-directed.
+- Defining `IsPasteClosedAE` and `PasteTree.eval` via `Set.piecewise` works on any measurable
+  space `β` without `[AddZeroClass β]` or `[MeasurableAdd₂ β]`.
 
 ### 3.3 Monotone convergence, uncountable directed-net Fatou, and dominated convergence
 
@@ -510,7 +498,7 @@ to `‖X i - X_lim‖ₑ ≤ 2 * ‖G‖ₑ`.
 `Filter.liminf`, `Filter.limsup`, `integral_tendsto_of_tendsto_of_monotone`, `eLpNorm`.
 
 **Checks.**
-- `[l.IsCountablyGenerated]` is essential in `essLiminf_ae_eq_liminf_of_countable`: on `([0, 1],
+- `[l.IsCountablyGenerated]` is necessary in `essLiminf_ae_eq_liminf_of_countable`: on `([0, 1],
   volume)` with `X n = 1_{A_n}` (independent fair binary digits) and `l` a non-principal
   ultrafilter on `ℕ`, every `s ∈ l` is infinite so `iEssInf_{n ∈ s} X n = 0` a.e. and
   `essLiminf μ l X =ᵐ 0`, whereas `Filter.liminf X l ∈ {0, 1}` is symmetric under bit-flip
@@ -523,10 +511,7 @@ to `‖X i - X_lim‖ₑ ≤ 2 * ‖G‖ₑ`.
 
 ### 4.1 condLExp sequential/indicator foundations and general inequalities
 
-Establish the missing sequential and indicator primitives for `MeasureTheory.condLExp` (complementing
-`TauCeti.MeasureTheory.condLExp_mul_of_measurable_left` and `condLExp_condLExp_of_le`, while
-Bochner sequential conditional convergence is already supplied by
-`TauCeti.IsRelativeCondExp.ae_monotone_and_tendsto_of_monotone`), together with the general
+Establish sequential and indicator primitives for `MeasureTheory.condLExp` together with general
 essential-supremum inequalities for arbitrary families:
 
 1. **`condLExp` sequential and indicator foundations**: `condLExp_iSup_of_monotone`
@@ -537,13 +522,12 @@ essential-supremum inequalities for arbitrary families:
 3. **General Bochner `condExp` inequalities**: `iEssSup_condExp_le_condExp_iEssSup` and
    `condExp_iEssInf_le_iEssInf_condExp` (assuming integrability of both members and the extremum).
 4. **General relative conditional expectation inequality**: `iEssSup_le_of_isRelativeCondExp` for
-   `m`-`σ`-integrable families (`TauCeti.SigmaIntegrable`, `TauCeti.IsRelativeCondExp`), covering
-   `Lp ℝ ∞ μ` on infinite σ-finite spaces.
+   `m`-`σ`-integrable families (`TauCeti.SigmaIntegrable`, `TauCeti.IsRelativeCondExp`).
 
 **Route.** For `condLExp_iSup_of_monotone`, verify the defining integral identity `ae_eq_condLExp`
 on every `m`-measurable set `s` using `setLIntegral_condLExp` and `lintegral_iSup_ae` on both
 sides; `condLExp_liminf_le` applies `condLExp_iSup_of_monotone` to the tail infima `⨅ k, f (n + k)`.
-`condLExp_indicator` follows directly from `ae_eq_condLExp` (or as the `G = A.indicator 1` case of
+`condLExp_indicator` follows from `ae_eq_condLExp` (or as the `G = A.indicator 1` case of
 `TauCeti.MeasureTheory.condLExp_mul_of_measurable_left`). Each general `iEssSup` inequality applies
 monotonicity (`condLExp_mono`, `condExp_mono`, `TauCeti.IsRelativeCondExp.ae_le`) to
 `X i ≤ᵐ[μ] iEssSup μ X` and concludes by `iEssSup_ae_le` / `iEssSup_ae_le_of_bddAbove`.
@@ -560,9 +544,9 @@ monotonicity (`condLExp_mono`, `condExp_mono`, `TauCeti.IsRelativeCondExp.ae_le`
 - General inequalities can be strict for non-directed families: for `m = ⊥` on a fair coin flip
   with `X 0 = 1_H`, `X 1 = 1_T`, `iEssSup (μ[X i | ⊥]) = 1/2 < 1 = μ[iEssSup X | ⊥]`.
 
-### 4.2 Exact commutation for directed families (condLExp, condExpKernel, condExp, IsRelativeCondExp)
+### 4.2 Commutation for directed families (condLExp, condExpKernel, condExp, IsRelativeCondExp)
 
-Prove exact commutation between conditional expectations and `iEssSup` / `iEssInf` for directed
+Prove commutation between conditional expectations and `iEssSup` / `iEssInf` for directed
 families across all four conditional expectation interfaces:
 
 1. **Extended-nonnegative `condLExp`**: `condLExp_iEssSup_ae_eq` (upward-directed) and
@@ -570,7 +554,7 @@ families across all four conditional expectation interfaces:
 2. **Regular conditional probability kernel (`ProbabilityTheory.condExpKernel`)**: on
    `[StandardBorelSpace α] [IsFiniteMeasure μ]`, the bridge `condLExp_ae_eq_lintegral_condExpKernel`
    and the kernel commutation theorem `lintegral_condExpKernel_iEssSup_ae_eq`.
-3. **Bochner `condExp` (non-redundant split)**:
+3. **Bochner `condExp`**:
    - `condExp_iEssSup_ae_eq_of_bddAbove_integral`: assumes `hint : ∀ i, Integrable (X i) μ`,
      `hdir`, and `hbddInt : BddAbove (Set.range fun i ↦ ∫ X i ∂μ)`, deducing
      `Integrable (iEssSup μ X) μ` and commutation.
@@ -581,23 +565,25 @@ families across all four conditional expectation interfaces:
      with bounded-below integrals.
 4. **Relative conditional expectation**: `isRelativeCondExp_iEssSup`, proving
    `TauCeti.IsRelativeCondExp hm μ (iEssSup μ X) (iEssSup μ g)` for upward-directed
-   `m`-`σ`-integrable families (covering order-bounded upward-directed families in `Lp ℝ ∞ μ` on
-   infinite σ-finite measure spaces).
+   `m`-`σ`-integrable families (covering order-bounded families in `Lp ℝ ∞ μ`).
 
 **Route.** Take a monotone realizing sequence `u` from §3.1. For `condLExp_iEssSup_ae_eq`,
 `condLExp_iSup_of_monotone` (§4.1) yields `μ⁻[iEssSup μ X | m] =ᵐ[μ] ⨆ n, μ⁻[X (u n) | m] ≤ᵐ[μ]
-iEssSup μ (fun i ↦ μ⁻[X i | m])`, matching §4.1's reverse inequality; `condLExp_iEssInf_ae_eq`
-applies `condLExp_add_left` to `X i₀ = (X i₀ - X i) + X i` and cancels `μ⁻[X i₀ | m]` on the
-conull set where `μ⁻[X i₀ | m] < ∞`. For `condLExp_ae_eq_lintegral_condExpKernel`, test `ae_eq_condLExp` using
-`compProd_trim_condExpKernel` and `lintegral_compProd`. For Bochner `condExp`, §3.3 yields
+iEssSup μ (fun i ↦ μ⁻[X i | m])`, matching §4.1's reverse inequality. For `condLExp_iEssInf_ae_eq`,
+take an antitone realizing sequence `u` from §3.1 with `X (u n) ≤ᵐ[μ] X i₀` (noting
+`μ⁻[X i₀ | m] < ∞` a.e. implies `X i₀ < ∞` a.e.), apply `condLExp_add_left` to
+`X i₀ = (X i₀ - X (u n)) + X (u n)`, apply `condLExp_iSup_of_monotone` to `X i₀ - X (u n)`, and
+cancel `μ⁻[X i₀ | m]` on the conull set where it is finite. For
+`condLExp_ae_eq_lintegral_condExpKernel`, test `ae_eq_condLExp` using `compProd_trim_condExpKernel`
+and `MeasureTheory.Measure.lintegral_compProd`. For Bochner `condExp`, §3.3 yields
 `Integrable (iEssSup μ X) μ` (or `integrable_of_le_of_le` yields `∀ i, Integrable (X i) μ` from
 the sandwich `W ≤ᵐ X i ≤ᵐ iEssSup μ X`), and `TauCeti.IsRelativeCondExp.ae_monotone_and_tendsto_of_monotone`
 (specialized via `Integrable.isRelativeCondExp_condExp`) gives `μ[X (u n) | m] ↑ μ[iEssSup μ X | m]`
-a.e., proving both Bochner commutation and `isRelativeCondExp_iEssSup` directly.
+a.e., proving both Bochner commutation and `isRelativeCondExp_iEssSup`.
 
 *Needs:* §3.1, §3.3, §4.1; Mathlib `ProbabilityTheory.condExpKernel`,
-`compProd_trim_condExpKernel`, `integrable_of_le_of_le`; Tau Ceti
-`TauCeti.IsRelativeCondExp.ae_monotone_and_tendsto_of_monotone`,
+`compProd_trim_condExpKernel`, `MeasureTheory.Measure.lintegral_compProd`, `integrable_of_le_of_le`;
+Tau Ceti `TauCeti.IsRelativeCondExp.ae_monotone_and_tendsto_of_monotone`,
 `MeasureTheory.Integrable.isRelativeCondExp_condExp`.
 
 **Checks.**
@@ -644,7 +630,7 @@ via `TauCeti.MeasureTheory.condLExp_condLExp_of_le` or Mathlib's `condExp_condEx
 `TauCeti.MeasureTheory.condLExp_condLExp_of_le`.
 
 **Checks.**
-- `m₂`-pasting closure of `X` is essential for dynamic programming: with `m₁ = ⊥`, `m₂ = σ(ξ)` for
+- `m₂`-pasting closure of `X` is necessary for dynamic programming: with `m₁ = ⊥`, `m₂ = σ(ξ)` for
   a fair coin `ξ ∈ {±1}`, and `X_0 = ξ`, `X_1 = -ξ`, `{X_0, X_1}` is not `m₂`-paste-closed;
   `iEssSup (μ[X_i | m₂]) = |ξ| = 1` has `m₁`-expectation `1`, whereas
   `iEssSup (μ[X_i | m₁]) = max(0, 0) = 0 ≠ 1`.
@@ -669,7 +655,7 @@ filtration `𝓕 : Filtration ℕ m0` and reward `Y : ℕ → Ω → ℝ`:
   (Ferguson Ch. 3).
 
 Prove (Neveu, Propositions VI-1-1 and VI-1-2, pp. 121–123; Föllmer–Schied, §§6.1–6.2):
-1. **Unconditional adaptedness and pasting**: `stronglyAdapted_snellEnvelopeInf`,
+1. **Adaptedness and pasting**: `stronglyAdapted_snellEnvelopeInf`,
    `stronglyAdapted_snellEnvelopeFin`, `stoppedValue_boundedStoppingTimeFrom_paste`,
    `isPasteClosedAE_stoppedValue_boundedStoppingTimeFrom`, and
    `directed_condExp_boundedStoppingTimeFrom`.
@@ -678,18 +664,18 @@ Prove (Neveu, Propositions VI-1-1 and VI-1-2, pp. 121–123; Föllmer–Schied, 
    `supermartingale_snellEnvelopeInf`, `snellEnvelopeInf_le_of_supermartingale` (assuming
    `Y k ≤ᵐ[μ] V k` only for `k ≥ n`), and `snellEnvelopeInf_ae_eq_sup_condExp`
    (`Z_n =ᵐ[μ] Y_n ⊔ μ[Z_{n+1} | 𝓕_n]`).
-3. **Direct bridge to Tau Ceti's finite-horizon `TauCeti.snellEnvelope`**:
+3. **Finite-horizon approximation via `TauCeti.snellEnvelope`**:
    `snellEnvelope_mono_horizon`, `ae_tendsto_snellEnvelope_snellEnvelopeInf`,
    `tendsto_eLpNorm_one_snellEnvelope_snellEnvelopeInf`, and
-   `snellEnvelopeInf_ae_eq_snellEnvelope_of_stationary` (exact agreement when `Y` is stationary
+   `snellEnvelopeInf_ae_eq_snellEnvelope_of_stationary` (agreement when `Y` is stationary
    from horizon `N₀`).
 4. **Class `(D)` and `snellEnvelopeFin` equivalence**: `isClassD_of_ae_abs_le`,
    `IsClassD.uniformIntegrable_afiniteStoppingTimeFrom`, `snellEnvelopeInf_ae_le_snellEnvelopeFin`,
    `snellEnvelopeFin_ae_eq_snellEnvelopeInf_of_isClassD`, and
    `snellEnvelopeFin_ae_eq_snellEnvelopeInf_of_l1_lowerBound`.
 
-**Route.** `stronglyMeasurable_iEssSup_of_le` (§1.2) yields `StronglyAdapted 𝓕` unconditionally.
-`stoppedValue_boundedStoppingTimeFrom_paste` and §4.3 give upward-directedness of
+**Route.** `stronglyMeasurable_iEssSup_of_le` (§1.2) yields `StronglyAdapted 𝓕` without
+completeness of `𝓕`. `stoppedValue_boundedStoppingTimeFrom_paste` and §4.3 give upward-directedness of
 `τ ↦ μ[stoppedValue Y τ.1 | 𝓕 n]`, so §3.3 gives `integrable_and_integral_snellEnvelopeInf`.
 For `snellEnvelopeInf_le_of_supermartingale`, `MeasureTheory.Supermartingale.condExp_stoppedValue_ae_le`
 gives `μ[Y_τ | 𝓕_n] ≤ᵐ[μ] μ[V_τ | 𝓕_n] ≤ᵐ[μ] V_n` for every `τ ∈ BoundedStoppingTimeFrom 𝓕 n`
@@ -715,11 +701,9 @@ stoppedValue Y σ` eventually a.e., Fatou transfers uniform `L¹` tails from
 **Checks.**
 - Without class `(D)` or an `L¹` lower bound, `snellEnvelopeInf` and `snellEnvelopeFin` can
   strictly diverge: for a symmetric simple random walk `S` (`S_0 = 0`) stopped upon hitting `1` at
-  `τ₁`, setting `Y_k = S_k` for `k ≤ τ₁` and `Y_k = 1 - (k - τ₁)` for `k > τ₁` (i.e.
-  `Y_k = S_{k ∧ τ₁} - max(0, k - τ₁)`) defines a supermartingale with `Y_0 = 0`, so `E[Y_τ] ≤ 0`
-  for all bounded `τ` (`snellEnvelopeInf 0 = 0`), whereas `τ₁` is integrable a.s.-finite with
-  `Y_{τ₁} = 1` (`snellEnvelopeFin 0 = 1`).
-- No completeness of `𝓕` is required for `StronglyAdapted 𝓕 (snellEnvelopeInf μ 𝓕 Y)`.
+  `τ₁`, setting `Y_k = S_{k ∧ τ₁} - max(0, k - τ₁)` defines a supermartingale with `Y_0 = 0`, so
+  `E[Y_τ] ≤ 0` for all bounded `τ` (`snellEnvelopeInf 0 = 0`), whereas `τ₁` is integrable
+  a.s.-finite with `Y_{τ₁} = 1` (`snellEnvelopeFin 0 = 1`).
 
 ### 5.2 Doob decomposition, stopped martingale property, and ε-optimal stopping times
 
@@ -756,7 +740,7 @@ the stopped martingale property for `Z^{τ_n^*}` and `Z^{τ_n^ε}` (since `τ_n^
 `V_k := Z_k - ε · μ[B.indicator 1 | 𝓕_k]` is a supermartingale on `ℕ`. For every `k ≥ n`, on
 `{τ_n^ε > k} ⊇ B` we have `Y_k < Z_k - ε ≤ V_k`, while on `{τ_n^ε ≤ k}` we have
 `{τ_n^ε ≤ k} ∩ B = ∅` so `μ[B.indicator 1 | 𝓕_k] = 0` a.e. and `Y_k ≤ Z_k = V_k`; thus
-`Y_k ≤ᵐ[μ] V_k` for all `k ≥ n`. By the strengthened `snellEnvelopeInf_le_of_supermartingale` (§5.1),
+`Y_k ≤ᵐ[μ] V_k` for all `k ≥ n`. By `snellEnvelopeInf_le_of_supermartingale` (§5.1),
 `Z_n ≤ᵐ[μ] V_n = Z_n - ε · μ[B.indicator 1 | 𝓕_n]`, forcing `μ B = 0`. For
 `IsClassD.snellEnvelopeInf`, `Z_τ⁻ ≤ Y_τ⁻` is uniformly integrable, while `∫_{Z_τ > c} Z_τ` is
 controlled by pasting maximizing bounded stopping times `σ_m ≥ τ` and using uniform integrability
@@ -769,12 +753,10 @@ of `Y` (`hD`). Finally, `Z_n = μ[Z_{N ∧ τ_n^ε} | 𝓕_n]` passes to `N → 
 `TauCeti.IsClassD`, `MeasureTheory.Supermartingale.stoppedProcess`.
 
 **Checks.**
-- Class `(D)` is necessary for `ε`-optimality: for the nonnegative doubling martingale
-  `Y_n = 2^n · 1_{H_1 ∩ ⋯ ∩ H_n}` (`Y_n → 0` a.s., `E[Y_τ] = 1` for every bounded `τ`), `Z_n = Y_n`
-  everywhere, so for `0 < ε < 1`, `τ_0^ε = inf {k : Z_k - Y_k ≤ ε} = 0` gives `Y_0 = 1`, whereas
-  replacing `Y_n` by `Y_n' = (1 - 2^{-n}) Y_n` gives `Z_0 = 1`, `Y_n' < Z_n` until `Y_n' = 0` (at
-  the first tails), so `τ_0^ε` stops at the first tails (for small `ε`) where `Y_{τ_0^ε}' = 0`,
-  violating `Z_0 - ε ≤ E[Y_{τ_0^ε}']`.
+- Class `(D)` is necessary for `ε`-optimality: for the doubling martingale
+  `S_n = 2^n · 1_{H_1 ∩ ⋯ ∩ H_n}` and `Y_n = (1 - 2^{-n}) S_n`, we have `Z_n = S_n` a.s. (so
+  `Z_0 = 1`) and `Z_k - Y_k = 1_{H_1 ∩ ⋯ ∩ H_k}`; for every `0 < ε < 1`, `τ_0^ε` is the first
+  tails, where `Y_{τ_0^ε} = 0` a.s., violating `Z_0 - ε ≤ E[Y_{τ_0^ε}]`.
 
 ### 5.3 Infinite-horizon optimal stopping theorems (Neveu class (D) & Ferguson regime)
 
@@ -793,7 +775,7 @@ Theorems 2 and 3, pp. 3.5–3.6; Shiryaev, Ch. 2, §2.2, Theorem 2.2):
    `condExp_stoppedValueWithTop_optimalStoppingTimeInf` and `isGreatest_integral_stoppedValueWithTop`
    under `TauCeti.IsClassD Y 𝓕 μ` and an integrable `⨆ k, 𝓕 k`-strongly measurable terminal payoff
    `Y_top` satisfying `limsup (Y k : EReal) ≤ Y_top` a.e. and `Y_top ≤ᵐ[μ] snellLimit μ 𝓕 Y`, plus
-   the canonical `L¹`-dominated specialization
+   the `L¹`-dominated specialization
    `tendsto_snellEnvelopeInf_and_optimal_extendedStoppedValue` via `extendedStoppedValue`.
 3. **Neveu's finite-time optimality criteria (Propositions VI-2-6 and VI-2-3)**:
    `isOptimal_afiniteStoppingTime_iff` (`∫ Y_τ = ∫ Z_0 ↔ Y_τ =ᵐ[μ] Z_τ ∧ Martingale (stoppedProcess Z τ) 𝓕 μ`)
@@ -833,11 +815,11 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
 `TauCeti.IsRelativeCondExp.ae_ofReal_le_liminf`, `MeasureTheory.Supermartingale.stoppedProcess`.
 
 **Checks.**
-- Non-vacuity and separation of Neveu vs Ferguson: `TauCeti.IsClassD Y 𝓕 μ` bounds
-  `sup_k ‖Y_k‖₁ < ∞` and is *incompatible* with `Y_k → -∞` a.s. on `[NeZero μ]`. Target 2 covers
-  discounted bounded payoffs `Y_k = β^k g(X_k)` (`0 < β < 1`, `Y_top = 0`) and `|Y_k| ≤ᵐ G ∈ L¹`,
-  whereas Target 4 covers `Y_k = max(X_1, …, X_k) - c k` for i.i.d. `X_i ∈ L¹`, `c > 0`, which
-  fails class `(D)` yet satisfies Ferguson's A1 + A2.
+- Separation of Neveu and Ferguson regimes: `TauCeti.IsClassD Y 𝓕 μ` bounds `sup_k ‖Y_k‖₁ < ∞`
+  and is incompatible with `Y_k → -∞` a.s. on `[NeZero μ]`. Target 2 covers discounted bounded
+  payoffs `Y_k = β^k g(X_k)` (`0 < β < 1`, `Y_top = 0`) and `|Y_k| ≤ᵐ G ∈ L¹`, whereas Target 4
+  covers `Y_k = max(X_1, …, X_k) - c k` for i.i.d. `X_i ∈ L²` (equivalently `E[(X_1⁺)²] < ∞`,
+  ensuring Assumption A1), `c > 0`, which fails class `(D)` yet satisfies Ferguson's A1 + A2.
 
 ## Downstream consumers
 
@@ -845,43 +827,36 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
   American option pricing: consume the infinite-horizon Snell envelope, Bellman equation, Doob
   decomposition, and Neveu/Ferguson optimal stopping theorems of Layer 5.
 - **[RiskMeasures](../RiskMeasures/README.md)** (dynamic and infinite-dimensional coherent/convex
-  risk measures on `L^∞` and `L^p`): consume `L^∞` Dedekind completeness (§2.3), pasting stability,
+  risk measures on `L^∞` and `Lᵖ`): consume `L^∞` Dedekind completeness (§2.3), pasting stability,
   and dynamic programming for essential suprema (§4.3).
 - **[GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md)** and
   **[SemimartingaleIntegration](../SemimartingaleIntegration/README.md)**: consume `iEssSup`,
   `CompleteLattice` / `ConditionallyCompleteLattice` on `AEEqFun` and `TauCeti.L0` (Layers 1–2),
   and directed-family commutation with conditional expectation (Layer 4) for continuous-time Snell
-  envelopes, stochastic control, and optimal stopping extensions.
+  envelopes and stochastic control.
 - **Banach-lattice and vector-measure theory** ([BochnerSpaces](../BochnerSpaces/README.md)):
   consumes super Dedekind completeness of `Lp ℝ p μ` and the `M`-space norm identity on `Lp ℝ ∞ μ`
   (§2.3).
 
 ## Scope and ownership
 
-- **Owned here.** Polymorphic indexed essential supremum and infimum (`IsEssSup`, `IsEssInf`,
-  `iEssSup`, `iEssInf`) of arbitrary families on σ-finite measure spaces, countable realization,
-  sub-σ-algebra measurability preservation, and algebraic/casting laws (Layer 1); scoped
-  `CompleteLattice` instances on `α →ₘ[μ] ℝ≥0∞`, `α →ₘ[μ] EReal`, `TauCeti.L0 ℝ≥0∞ μ`, and
-  `TauCeti.L0 EReal μ`, and scoped `ConditionallyCompleteLattice` instances on `α →ₘ[μ] ℝ`,
-  `TauCeti.L0 ℝ μ`, and `Lp ℝ p μ` (`p : ℝ≥0∞`, including `Lp ℝ ∞ μ`) (Layer 2); monotone realizing
-  sequences, `m`-measurable pasting (`IsPasteClosedAE`, `PasteTree`, `finsetSupClosure`), directed
-  monotone convergence, and filter-indexed net Fatou/dominated convergence (`essLiminf`,
-  `essLimsup`) (Layer 3); `condLExp` sequential/indicator foundations, general inequalities, exact
-  directed commutation across `condLExp`, `condExpKernel`, `condExp`, and `TauCeti.IsRelativeCondExp`,
-  pasting stability, and dynamic programming tower laws (Layer 4); and discrete-time (`ℕ`-indexed)
-  infinite-horizon Snell envelopes (`snellEnvelopeInf`, `snellEnvelopeFin`), Doob decomposition,
-  `ε`-optimal stopping times, and Neveu's and Ferguson's optimal stopping theorems (Layer 5).
+- **Owned here.** Indexed essential extrema (`iEssSup`, `iEssInf`) on σ-finite spaces (Layer 1);
+  scoped order-complete lattices on `AEEqFun`, `TauCeti.L0`, and `Lp ℝ p μ` (Layer 2); monotone
+  realizing sequences, `m`-measurable pasting, directed monotone convergence, and filter-indexed
+  net Fatou/dominated convergence (Layer 3); `condLExp` sequential/indicator primitives, directed
+  conditional-expectation commutation, pasting stability, and dynamic programming (Layer 4); and
+  `ℕ`-indexed infinite-horizon Snell envelopes and Neveu/Ferguson optimal stopping (Layer 5).
 - **Single-function scalar `essSup` (Mathlib and `TauCeti.MeasureTheory.Function.EssSup.Basic`).**
-  Mathlib's `MeasureTheory.essSup` / `essInf` and Tau Ceti's `TauCeti.essSup_eq_iSup_support`,
+  Mathlib's `essSup` / `essInf` and Tau Ceti's `TauCeti.essSup_eq_iSup_support`,
   `TauCeti.essSup_sub_essInf_mono_measure`, and `TauCeti.ae_le_csSup_of_bddAbove` treat the scalar
   essential extremum of a *single* function. This roadmap treats the function-valued essential
-  extremum of an *arbitrary indexed family* and proves the exact interchange laws with scalar
+  extremum of an *arbitrary indexed family* and proves the interchange laws with scalar
   `essSup`/`essInf` (§1.2).
 - **[OptimalStopping](../OptimalStopping/README.md) (and `TauCeti.Probability.OptimalStopping`).**
   Owns finite-horizon backward induction (`TauCeti.snellEnvelope`, `TauCeti.optimalStoppingTime`),
-  the secretary problem, and prophet inequalities, and explicitly excludes infinite-horizon
-  stopping over unbounded stopping times. Layer 5 imports `TauCeti.snellEnvelope` directly and
-  proves its monotone convergence to `snellEnvelopeInf`.
+  the secretary problem, and prophet inequalities, and excludes infinite-horizon stopping over
+  unbounded stopping times. Layer 5 imports `TauCeti.snellEnvelope` and proves its monotone
+  convergence to `snellEnvelopeInf`.
 - **[GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) and
   [SemimartingaleIntegration](../SemimartingaleIntegration/README.md).** Own continuous- and
   general-time optional/predictable σ-algebras, section theorems, continuous-time Doob–Meyer
@@ -890,7 +865,7 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
 - **Sequential conditional convergence for Bochner/relative conditional expectations.** Owned by
   `TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative`
   (`TauCeti.IsRelativeCondExp.ae_monotone_and_tendsto_of_monotone`, `ae_ofReal_le_liminf`,
-  `ae_tendsto_of_dominated_convergence`), which Layers 4 and 5 consume directly without duplication.
+  `ae_tendsto_of_dominated_convergence`), which Layers 4 and 5 consume.
 
 ## Exact supplier contracts
 
@@ -899,19 +874,21 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
 - `MeasureTheory.Measure.exists_ae_subset_biUnion_countable`
   (`Mathlib/MeasureTheory/Measure/Typeclasses/SFinite.lean`): countable measurable union extraction
   on `[SFinite μ]` (hence `[SigmaFinite μ]`).
-- `Measurable.sSup`, `Measurable.sInf`, `Measurable.piecewise`, `AEMeasurable.piecewise`
+- `Measurable.sSup`, `Measurable.sInf`, `Measurable.piecewise`
   (`Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean`,
   `Mathlib/MeasureTheory/MeasurableSpace/Basic.lean`): Borel measurability of countable suprema,
   infima, and measurable piecewise pasting.
-- `MeasureTheory.essSup`, `MeasureTheory.essInf`, `ae_le_essSup`, `essSup_mono_ae`
+- `essSup`, `essInf`, `ae_le_essSup`, `essSup_mono_ae`
   (`Mathlib/MeasureTheory/Function/EssSup.lean`): single-function scalar essential supremum/infimum.
 - `MeasureTheory.AEEqFun`, `AEEqFun.instPartialOrder`, `AEEqFun.instLattice`, `AEEqFun.coeFn_le`,
-  `AEEqFun.coeFn_mk` (`Mathlib/MeasureTheory/Function/AEEqFun.lean`) and `MeasureTheory.Lp`,
-  `Lp.instLattice`, `MemLp.mono'`, `Lp.mem_Lp_iff_memLp`, `memLp_top_const`, `Lp.norm_def`,
-  `eLpNorm_exponent_top` (`Mathlib/MeasureTheory/Function/LpOrder.lean`,
-  `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`).
+  `AEEqFun.coeFn_mk` (`Mathlib/MeasureTheory/Function/AEEqFun.lean`); `MeasureTheory.Lp`,
+  `Lp.instLattice`, `Lp.mem_Lp_iff_memLp`, `Lp.norm_def`
+  (`Mathlib/MeasureTheory/Function/LpOrder.lean`,
+  `Mathlib/MeasureTheory/Function/LpSpace/Basic.lean`); and `MemLp.mono'`, `memLp_top_const`,
+  `eLpNorm_exponent_top` (`Mathlib/MeasureTheory/Function/LpSeminorm/{Basic,Defs}.lean`).
 - `Set.piecewise`, `Set.indicator_add_compl_eq_piecewise`
-  (`Mathlib/Algebra/Group/Indicator.lean`, `Mathlib/Data/Set/Piecewise.lean`).
+  (`Mathlib/Logic/Function/Basic.lean`, `Mathlib/Data/Set/Piecewise.lean`,
+  `Mathlib/Algebra/Group/Indicator.lean`).
 - `MeasureTheory.condLExp` (notation `μ⁻[X | m]`), `measurable_condLExp`, `setLIntegral_condLExp`,
   `ae_eq_condLExp` (`Mathlib/MeasureTheory/Function/ConditionalLExpectation.lean`);
   `MeasureTheory.condExp` (notation `μ[X | m]`), `condExp_mono`, `condExp_add`,
@@ -919,7 +896,9 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
   `Integrable.tendsto_ae_condExp`
   (`Mathlib/MeasureTheory/Function/ConditionalExpectation/{Basic,Indicator}.lean`,
   `Mathlib/Probability/Martingale/Convergence.lean`); and `ProbabilityTheory.condExpKernel`,
-  `compProd_trim_condExpKernel` (`Mathlib/Probability/Kernel/Condexp.lean`).
+  `compProd_trim_condExpKernel`, `MeasureTheory.Measure.lintegral_compProd`
+  (`Mathlib/Probability/Kernel/Condexp.lean`,
+  `Mathlib/Probability/Kernel/Composition/MeasureCompProd.lean`).
 - `MeasureTheory.IsStoppingTime`, `MeasureTheory.stoppedProcess`, `MeasureTheory.stoppedValue`,
   `MeasureTheory.integrable_stoppedValue` (`Mathlib/Probability/Process/Stopping.lean`);
   `MeasureTheory.hittingAfter`, `MeasureTheory.Adapted.isStoppingTime_hittingAfter`
@@ -929,7 +908,8 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
   (`Mathlib/Probability/Martingale/Centering.lean`); and `MeasureTheory.Filtration.limitProcess`,
   `MeasureTheory.Submartingale.ae_tendsto_limitProcess`,
   `MeasureTheory.Submartingale.tendsto_eLpNorm_one_limitProcess`
-  (`Mathlib/Probability/Martingale/Convergence.lean`).
+  (`Mathlib/Probability/Process/LimitProcess.lean`,
+  `Mathlib/Probability/Martingale/Convergence.lean`).
 
 ### From Tau Ceti
 
@@ -992,10 +972,10 @@ applied to `M_{N ∧ τ_n^f} - Z^f_{N ∧ τ_n^f} ≥ 0` yields `Integrable (Y_{
   Chapter 2, §2.2 (infinite-horizon discrete-time Snell envelope, `ε`-optimal and optimal stopping
   times, Theorem 2.2, pp. 42–48).
 - D. H. Fremlin, *Measure Theory*, Torres Fremlin, 2001–2004, Volume 2, §§241 and 243 (241G, p. 142;
-  243G, p. 157: `L⁰` and `L^p` as super Dedekind-complete Riesz spaces) and Volume 3, §364 (`L⁰` and
+  243G, p. 157: `L⁰` and `Lᵖ` as super Dedekind-complete Riesz spaces) and Volume 3, §364 (`L⁰` and
   `L^∞` order completeness over measure algebras).
 - P. Meyer-Nieberg, *Banach Lattices*, Universitext, Springer, 1991, §1.1 (order completeness and
-  distributivity) and Proposition 2.6.1, p. 111 (Dedekind completeness of `L^p` and `L^∞`).
+  distributivity) and Proposition 2.6.1, p. 111 (Dedekind completeness of `Lᵖ` and `L^∞`).
 - C. D. Aliprantis and O. Burkinshaw, *Positive Operators*, Springer, 2006, Theorem 1.13 (p. 11)
   and Theorem 4.9 (p. 201).
 - C. Dellacherie and P.-A. Meyer, *Probabilities and Potential* (Vol. A, Chapters I–IV),

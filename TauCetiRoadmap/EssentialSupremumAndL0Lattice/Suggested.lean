@@ -29,39 +29,11 @@ public import TauCeti.Probability.Process.Stopping
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 roadmap.
 
-The file follows the five layers of `README.md`:
-
-* **Layer 1 (`§§1.1–1.3`)**: essential supremum and infimum of arbitrary (possibly uncountable)
-  families of random variables on a `σ`-finite measure space (`IsEssSup`, `IsEssInf`, `iEssSup`,
-  `iEssInf`), countable realizing subfamilies, sub-`σ`-algebra measurability preservation,
-  interchange with Mathlib's single-function scalar `MeasureTheory.essSup`, and algebraic/casting
-  identities across `ℝ≥0∞`, `EReal`, and `ℝ`.
-* **Layer 2 (`§§2.1–2.3`)**: scoped `CompleteLattice` instances on `α →ₘ[μ] ℝ≥0∞`,
-  `α →ₘ[μ] EReal`, `TauCeti.L0 ℝ≥0∞ μ`, and `TauCeti.L0 EReal μ` (via `completeLatticeOfOrderIso`
-  and `orderIsoL0AEEqFun`), frame/coframe distributivity, scoped `ConditionallyCompleteLattice`
-  (Dedekind completeness) instances on `α →ₘ[μ] ℝ`, `TauCeti.L0 ℝ μ` (with order-metric
-  convergence), and `MeasureTheory.Lp ℝ p μ` (including `Lp ℝ ∞ μ`), all extending the existing
-  library `Lattice` instances definitionally with zero diamonds.
-* **Layer 3 (`§§3.1–3.3`)**: monotone and antitone realizing sequences for `μ`-a.e. directed
-  families (including convergence in measure and in `TauCeti.L0`), `m`-measurable pasting
-  (`IsPasteClosedAE`), the binary pasting hull (`PasteTree`), finite-supremum closure
-  (`finsetSupClosure`), Lebesgue and Bochner monotone convergence, uncountable directed-net Fatou
-  (`essLiminf`, `essLimsup`), and dominated convergence.
-* **Layer 4 (`§§4.1–4.3`)**: sequential and indicator foundations for `MeasureTheory.condLExp`,
-  general conditional expectation inequalities and exact commutation for upward-directed families
-  (`MeasureTheory.condLExp`, `ProbabilityTheory.condExpKernel`, `MeasureTheory.condExp`, and
-  `TauCeti.IsRelativeCondExp`), pasting stability of conditional expectations, and the dynamic
-  programming (iterated tower) principle for essential suprema.
-* **Layer 5 (`§§5.1–5.3`)**: infinite-horizon discrete-time Snell envelopes over bounded and
-  integrable a.s.-finite stopping times (`snellEnvelopeInf`, `snellEnvelopeFin`), monotone
-  approximation by Tau Ceti's finite-horizon `TauCeti.snellEnvelope`, the Bellman equation, Doob
-  decomposition (`snellCompensator`, `snellMartingale`), inheritance of `TauCeti.IsClassD`,
-  `ε`-optimal stopping times, Neveu's optimality criteria and extended optimal stopping theorem
-  under upper semicontinuity at `∞`, and Ferguson's finite-time optimal stopping under integrable
-  upper majorants and decay at `∞`.
-
-All definitions, structures, inductive types, abbreviations, and typeclass instances carry real
-bodies with zero `sorry`; target theorems carry `sorry`.
+Layers 1–5 cover indexed essential extrema on `σ`-finite measure spaces (`IsEssSup`, `iEssSup`),
+scoped order-complete lattices on `AEEqFun`, `TauCeti.L0`, and `Lp ℝ p μ`, directed-family limit
+theorems and `m`-measurable pasting, conditional-expectation commutation and dynamic programming,
+and discrete-time infinite-horizon Snell envelopes and optimal stopping. Definitions, inductive
+types, abbreviations, and instances have complete bodies; remaining target theorems use `sorry`.
 -/
 
 @[expose] public section
@@ -173,9 +145,8 @@ theorem isEssSup_ciSup_of_countable [ConditionallyCompleteLinearOrder β] [Topol
     IsEssSup μ X (fun ω ↦ ⨆ i, X i ω) := by
   sorry
 
-/-- **Countable superlevel cover on a `σ`-finite measure space.** For any family of measurable
-functions into a second-countable linear order, a single countable subset `J` of indices (nonempty
-when `ι` is nonempty) covers every strict superlevel set `{ω | u < f i ω}` up to a `μ`-null set. -/
+/-- Countable superlevel cover on a `σ`-finite measure space: a single countable subset `J` of
+indices (nonempty when `ι` is nonempty) covers every `{ω | u < f i ω}` up to a `μ`-null set. -/
 theorem exists_countable_superlevel_cover (μ : Measure α) [SigmaFinite μ]
     [LinearOrder β] [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] (f : ι → α → β) (hf : ∀ i, Measurable (f i)) :
@@ -183,8 +154,8 @@ theorem exists_countable_superlevel_cover (μ : Measure α) [SigmaFinite μ]
       ∀ (i : ι) (u : β), {ω | u < f i ω} ≤ᵐ[μ] ⋃ j ∈ J, {ω | u < f j ω} := by
   sorry
 
-/-- **Countable sublevel cover on a `σ`-finite measure space.** Dual to
-`exists_countable_superlevel_cover` for strict sublevel sets `{ω | f i ω < u}`. -/
+/-- Countable sublevel cover on a `σ`-finite measure space, dual to
+`exists_countable_superlevel_cover`. -/
 theorem exists_countable_sublevel_cover (μ : Measure α) [SigmaFinite μ]
     [LinearOrder β] [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] (f : ι → α → β) (hf : ∀ i, Measurable (f i)) :
@@ -192,10 +163,8 @@ theorem exists_countable_sublevel_cover (μ : Measure α) [SigmaFinite μ]
       ∀ (i : ι) (u : β), {ω | f i ω < u} ≤ᵐ[μ] ⋃ j ∈ J, {ω | f j ω < u} := by
   sorry
 
-/-- **Existence and countable realizing subfamily in complete linear orders.** On a `σ`-finite
-measure space, every family of `μ`-a.e. measurable functions valued in a second-countable complete
-linear order admits a measurable essential supremum realized `μ`-almost everywhere by a countable
-subfamily. -/
+/-- On a `σ`-finite measure space, every `μ`-a.e. measurable family into a second-countable complete
+linear order admits a measurable essential supremum realized `μ`-a.e. by a countable subfamily. -/
 theorem exists_countable_isEssSup [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     {μ : Measure α} [SigmaFinite μ] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ) :
@@ -203,8 +172,7 @@ theorem exists_countable_isEssSup [CompleteLinearOrder β] [TopologicalSpace β]
       M =ᵐ[μ] fun ω ↦ ⨆ j ∈ J, X j ω := by
   sorry
 
-/-- **Existence and countable realizing subfamily for essential infima in complete linear
-orders.** -/
+/-- Existence and countable realizing subfamily for essential infima in complete linear orders. -/
 theorem exists_countable_isEssInf [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     {μ : Measure α} [SigmaFinite μ] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ) :
@@ -226,10 +194,8 @@ theorem exists_countable_isEssSup_ereal {μ : Measure α} [SigmaFinite μ]
       M =ᵐ[μ] fun ω ↦ ⨆ j ∈ J, X j ω :=
   exists_countable_isEssSup hX
 
-/-- **Existence and countable realizing subfamily for bounded-above families in conditionally
-complete linear orders (including `ℝ`).** No measurability is assumed on the witnessing upper bound
-`Y`. Uses `sSup ((X · ω) '' J)` rather than `⨆ j ∈ J, X j ω`, which in `ℝ` clamps negative values
-at `sSup ∅ = 0` when `J ≠ Set.univ`. -/
+/-- Existence and countable realizing subfamily for bounded-above families in conditionally complete
+linear orders (including `ℝ`), with no measurability assumption on the upper bound `Y`. -/
 theorem exists_countable_isEssSup_of_bddAbove [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] [Nonempty ι] {μ : Measure α} [SigmaFinite μ]
@@ -239,8 +205,8 @@ theorem exists_countable_isEssSup_of_bddAbove [ConditionallyCompleteLinearOrder 
       M =ᵐ[μ] fun ω ↦ sSup ((fun j ↦ X j ω) '' J) := by
   sorry
 
-/-- **Existence and countable realizing subfamily for bounded-below families in conditionally
-complete linear orders (including `ℝ`).** -/
+/-- Existence and countable realizing subfamily for bounded-below families in conditionally complete
+linear orders (including `ℝ`). -/
 theorem exists_countable_isEssInf_of_bddBelow [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] [Nonempty ι] {μ : Measure α} [SigmaFinite μ]
@@ -325,11 +291,9 @@ theorem measurable_measurableRepInf [MeasurableSpace α] [MeasurableSpace β] [I
   · exact measurable_const
 
 open scoped Classical in
-/-- **Indexed essential supremum representative `iEssSup μ X : α → β`.** When `μ` is `σ`-finite, it
-evaluates `sSup ((measurableRepSup μ (X j) ·) '' J)` over a countable superlevel-covering index set
-`J`; otherwise it returns the constant `sSup ∅`. Because `measurableRepSup` leaves measurable
-inputs untouched, `iEssSup μ X` is automatically `Measurable[m]` for every sub-`σ`-algebra `m` with
-respect to which all `X i` are measurable. -/
+/-- Indexed essential supremum representative `iEssSup μ X : α → β`: on `[SigmaFinite μ]`, evaluates
+`sSup ((measurableRepSup μ (X j) ·) '' J)` along a countable superlevel-covering set `J`, and
+defaults to `sSup ∅` otherwise. Preserves `Measurable[m]` when all `X i` are `m`-measurable. -/
 def iEssSup [MeasurableSpace α] [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] (μ : Measure α) (X : ι → α → β) : α → β :=
@@ -341,7 +305,7 @@ def iEssSup [MeasurableSpace α] [ConditionallyCompleteLinearOrder β]
   else fun _ ↦ sSup ∅
 
 open scoped Classical in
-/-- **Indexed essential infimum representative `iEssInf μ X : α → β`.** Dual to `iEssSup`. -/
+/-- Indexed essential infimum representative `iEssInf μ X : α → β`, dual to `iEssSup`. -/
 def iEssInf [MeasurableSpace α] [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] (μ : Measure α) (X : ι → α → β) : α → β :=
@@ -354,21 +318,21 @@ def iEssInf [MeasurableSpace α] [ConditionallyCompleteLinearOrder β]
 
 variable {m : MeasurableSpace α} [m0 : MeasurableSpace α]
 
-/-- `iEssSup μ X` is unconditionally Borel measurable. -/
+/-- `iEssSup μ X` is Borel measurable. -/
 @[fun_prop]
 theorem measurable_iEssSup [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (X : ι → α → β) : Measurable (iEssSup μ X) := by
   sorry
 
-/-- `iEssInf μ X` is unconditionally Borel measurable. -/
+/-- `iEssInf μ X` is Borel measurable. -/
 @[fun_prop]
 theorem measurable_iEssInf [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (X : ι → α → β) : Measurable (iEssInf μ X) := by
   sorry
 
-/-- `iEssSup μ X` is unconditionally strongly measurable when `β` is also pseudometrizable
+/-- `iEssSup μ X` is strongly measurable when `β` is pseudometrizable
 (covering `ℝ`, `ℝ≥0`, `ℝ≥0∞`, and `EReal`). -/
 @[fun_prop]
 theorem stronglyMeasurable_iEssSup [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
@@ -377,7 +341,7 @@ theorem stronglyMeasurable_iEssSup [ConditionallyCompleteLinearOrder β] [Topolo
     StronglyMeasurable (iEssSup μ X) :=
   (measurable_iEssSup μ X).stronglyMeasurable
 
-/-- `iEssInf μ X` is unconditionally strongly measurable when `β` is also pseudometrizable. -/
+/-- `iEssInf μ X` is strongly measurable when `β` is pseudometrizable. -/
 @[fun_prop]
 theorem stronglyMeasurable_iEssInf [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [TopologicalSpace.PseudoMetrizableSpace β] [SecondCountableTopology β]
@@ -385,8 +349,8 @@ theorem stronglyMeasurable_iEssInf [ConditionallyCompleteLinearOrder β] [Topolo
     StronglyMeasurable (iEssInf μ X) :=
   (measurable_iEssInf μ X).stronglyMeasurable
 
-/-- **Sub-`σ`-algebra measurability preservation.** If `m ≤ m0` and every `X i` is `m`-measurable,
-then `iEssSup μ X` is genuinely `m`-measurable (with no `σ`-finiteness assumption on `μ.trim hm`). -/
+/-- Sub-`σ`-algebra measurability preservation: if `m ≤ m0` and every `X i` is `m`-measurable, then
+`iEssSup μ X` is `m`-measurable (with no `σ`-finiteness assumption on `μ.trim hm`). -/
 theorem measurable_iEssSup_of_le [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (hm : m ≤ m0) (μ : Measure α) {X : ι → α → β}
@@ -394,8 +358,7 @@ theorem measurable_iEssSup_of_le [ConditionallyCompleteLinearOrder β] [Topologi
     Measurable[m] (iEssSup μ X) := by
   sorry
 
-/-- **Sub-`σ`-algebra strong measurability preservation.** If `m ≤ m0` and every `X i` is
-`m`-strongly measurable, then `iEssSup μ X` is `m`-strongly measurable. -/
+/-- Sub-`σ`-algebra strong measurability preservation for `iEssSup`. -/
 theorem stronglyMeasurable_iEssSup_of_le [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [TopologicalSpace.PseudoMetrizableSpace β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] (hm : m ≤ m0) (μ : Measure α)
@@ -406,7 +369,7 @@ theorem stronglyMeasurable_iEssSup_of_le [ConditionallyCompleteLinearOrder β] [
   let _ := m
   exact h.stronglyMeasurable
 
-/-- **Sub-`σ`-algebra measurability preservation for `iEssInf`.** -/
+/-- Sub-`σ`-algebra measurability preservation for `iEssInf`. -/
 theorem measurable_iEssInf_of_le [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (hm : m ≤ m0) (μ : Measure α) {X : ι → α → β}
@@ -546,8 +509,7 @@ theorem iEssSup_restrict_ae_eq [CompleteLinearOrder β] [TopologicalSpace β] [O
   sorry
 
 /-- Replacing `μ` by an absolutely continuous `σ`-finite measure `ν ≪ μ` preserves `iEssSup`
-`ν`-almost everywhere (in sharp contrast to scalar `MeasureTheory.essSup`, which only satisfies
-`essSup f ν ≤ essSup f μ`). -/
+`ν`-almost everywhere. -/
 theorem iEssSup_ae_eq_of_absolutelyContinuous [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     {μ ν : Measure α} [SigmaFinite μ] [SigmaFinite ν] (hνμ : ν ≪ μ)
@@ -581,16 +543,15 @@ theorem iEssSup_bool_ae_eq_sup [ConditionallyCompleteLinearOrder β] [Topologica
     iEssSup μ (fun b : Bool ↦ cond b f g) =ᵐ[μ] f ⊔ g := by
   sorry
 
-/-- **Interchange of family `iEssSup` and Mathlib's single-function scalar `MeasureTheory.essSup`.**
-On a `σ`-finite measure space, the scalar essential supremum of `iEssSup μ X` equals the supremum
-of the scalar essential suprema `essSup (X i) μ`. -/
+/-- Interchange of family `iEssSup` with Mathlib's single-function scalar `essSup`: on a `σ`-finite
+measure space, `essSup (iEssSup μ X) μ = ⨆ i, essSup (X i) μ`. -/
 theorem essSup_iEssSup_eq_iSup_essSup [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     {μ : Measure α} [SigmaFinite μ] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ) :
     essSup (iEssSup μ X) μ = ⨆ i, essSup (X i) μ := by
   sorry
 
-/-- **Interchange of family `iEssInf` and Mathlib's single-function scalar `MeasureTheory.essInf`.** -/
+/-- Interchange of family `iEssInf` with Mathlib's single-function scalar `essInf`. -/
 theorem essInf_iEssInf_eq_iInf_essInf [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     {μ : Measure α} [SigmaFinite μ] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ) :
@@ -652,7 +613,7 @@ theorem iEssSup_const_smul_of_nonpos [Nonempty ι] {c : ℝ} (hc : c ≤ 0) {X :
     iEssSup μ (fun i ↦ c • X i) =ᵐ[μ] c • iEssInf μ X := by
   sorry
 
-/-- Translation law for `iEssSup` of `ℝ≥0∞` families (`[Nonempty ι]` is essential). -/
+/-- Translation law for `iEssSup` of nonempty `ℝ≥0∞` families. -/
 theorem iEssSup_add_const_ennreal [Nonempty ι] {X : ι → α → ℝ≥0∞} {Z : α → ℝ≥0∞}
     (hX : ∀ i, AEMeasurable (X i) μ) (hZ : AEMeasurable Z μ) :
     iEssSup μ (fun i ↦ X i + Z) =ᵐ[μ] iEssSup μ X + Z := by
@@ -665,7 +626,7 @@ theorem iEssSup_const_mul_ennreal (c : ℝ≥0∞) {X : ι → α → ℝ≥0∞
   sorry
 
 /-- Multiplication by a finite constant `c ≠ ∞` commutes with `iEssInf` on nonempty `ℝ≥0∞`
-families (`c ≠ ∞` and `[Nonempty ι]` are both essential). -/
+families. -/
 theorem iEssInf_const_mul_ennreal [Nonempty ι] {c : ℝ≥0∞} (hc : c ≠ ∞) {X : ι → α → ℝ≥0∞}
     (hX : ∀ i, AEMeasurable (X i) μ) :
     iEssInf μ (fun i ω ↦ c * X i ω) =ᵐ[μ] fun ω ↦ c * iEssInf μ X ω := by
@@ -705,7 +666,7 @@ section Layer2_1
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
 /-- Scoped complete lattice structure on `α →ₘ[μ] ℝ≥0∞` over a `σ`-finite measure space, extending
-`AEEqFun.instLattice` definitionally so binary `⊔` and `⊓` have no instance diamonds. -/
+`AEEqFun.instLattice` definitionally. -/
 scoped instance instCompleteLatticeAEEqFunENNReal [SigmaFinite μ] :
     CompleteLattice (α →ₘ[μ] ℝ≥0∞) :=
   { AEEqFun.instLattice with
@@ -786,9 +747,8 @@ scoped instance instCompleteLatticeAEEqFunEReal [SigmaFinite μ] :
       rw [hω]
       exact bot_le }
 
-/-- Diamond-free transfer of a `CompleteLattice` structure across an order isomorphism `e : L ≃o M`
-whose source `L` already carries a `Lattice` instance, keeping `⊔` and `⊓` definitionally equal to
-`[Lattice L]`. -/
+/-- Order-isomorphism transfer of `CompleteLattice` along `e : L ≃o M`, extending `[Lattice L]`
+definitionally. -/
 @[instance_reducible]
 def completeLatticeOfOrderIso {L M : Type*} [instL : Lattice L] [CompleteLattice M]
     (e : L ≃o M) : CompleteLattice L :=
@@ -880,7 +840,7 @@ variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 open scoped Classical in
 /-- Scoped Dedekind-complete (`ConditionallyCompleteLattice`) structure on `α →ₘ[μ] ℝ` over a
 `σ`-finite measure space, extending `AEEqFun.instLattice` definitionally and assigning `0` to empty
-or unbounded subsets (matching `Real`'s convention). -/
+or unbounded subsets. -/
 scoped instance instConditionallyCompleteLatticeAEEqFunReal [SigmaFinite μ] :
     ConditionallyCompleteLattice (α →ₘ[μ] ℝ) :=
   { AEEqFun.instLattice with
@@ -922,9 +882,8 @@ scoped instance instConditionallyCompleteLatticeAEEqFunReal [SigmaFinite μ] :
         exact (ae_le_iEssInf_of_bddBelow (fun k : s ↦ k.1.aemeasurable)
           fun k ↦ (AEEqFun.coeFn_le).mpr (hl k.2)).trans_eq (AEEqFun.coeFn_mk _ _).symm }
 
-/-- Diamond-free transfer of a `ConditionallyCompleteLattice` structure across an order isomorphism
-`e : L ≃o M` whose source `L` already carries a `Lattice` instance, keeping `⊔` and `⊓`
-definitionally equal to `[Lattice L]`. -/
+/-- Order-isomorphism transfer of `ConditionallyCompleteLattice` along `e : L ≃o M`, extending
+`[Lattice L]` definitionally. -/
 @[instance_reducible]
 def conditionallyCompleteLatticeOfOrderIso {L M : Type*} [instL : Lattice L]
     [ConditionallyCompleteLattice M] (e : L ≃o M) : ConditionallyCompleteLattice L :=
@@ -964,7 +923,7 @@ theorem coeFn_sSup_aeEqFun_real [SigmaFinite μ] {s : Set (α →ₘ[μ] ℝ)}
     ⇑(sSup s) =ᵐ[μ] iEssSup μ (fun f : s ↦ (f.1 : α → ℝ)) := by
   sorry
 
-/-- `sSup ∅ = 0` in `α →ₘ[μ] ℝ`, matching `Real`'s conditionally complete lattice convention. -/
+/-- `sSup ∅ = 0` in `α →ₘ[μ] ℝ`. -/
 @[simp]
 theorem csSup_empty_aeEqFun_real [SigmaFinite μ] : sSup (∅ : Set (α →ₘ[μ] ℝ)) = 0 := by
   sorry
@@ -1006,11 +965,8 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 open scoped Classical in
 /-- Scoped Dedekind-complete (`ConditionallyCompleteLattice`) structure on `Lp ℝ p μ` (for all
-`p : ℝ≥0∞`, including **`Lp ℝ ∞ μ`** at `p = ∞`) over a `σ`-finite measure space, extending
-`Lp.instLattice` definitionally and assigning `0` to empty or unbounded subsets. Any nonempty
-subset bounded above in `Lp ℝ p μ` is sandwiched between a member `f₀ ∈ Lp ℝ p μ` and an upper
-bound `g ∈ Lp ℝ p μ`, so its `L⁰`-supremum satisfies `‖M x‖ ≤ ‖f₀ x‖ + ‖g x‖` `μ`-a.e. and belongs
-to `Lp ℝ p μ`. -/
+`p : ℝ≥0∞`, including `Lp ℝ ∞ μ`) over a `σ`-finite measure space, extending `Lp.instLattice`
+definitionally and assigning `0` to empty or unbounded subsets. -/
 scoped instance instConditionallyCompleteLatticeLpReal [SigmaFinite μ] {p : ℝ≥0∞} :
     ConditionallyCompleteLattice (Lp ℝ p μ) :=
   { Lp.instLattice with
@@ -1144,10 +1100,8 @@ section Layer3_1
 
 variable {α β ι : Type*} [MeasurableSpace α] {μ : Measure α} [SigmaFinite μ]
 
-/-- **Monotone realizing sequence for upward-directed families (complete order).** If `X` is
-upward-directed in the `μ`-a.e. order `≤ᵐ[μ]`, there exists an index sequence `u : ℕ → ι` along
-which `X (u n)` is `μ`-almost everywhere nondecreasing and converges `μ`-almost everywhere to
-`iEssSup μ X`. -/
+/-- Monotone realizing sequence for an upward-directed family in a complete linear order: there
+exists `u : ℕ → ι` along which `X (u n)` increases `μ`-a.e. to `iEssSup μ X`. -/
 theorem exists_seq_monotone_ae_tendsto_iEssSup [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     [Nonempty ι] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ)
@@ -1156,7 +1110,7 @@ theorem exists_seq_monotone_ae_tendsto_iEssSup [CompleteLinearOrder β] [Topolog
       ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X (u n) ω) atTop (𝓝 (iEssSup μ X ω)) := by
   sorry
 
-/-- **Antitone realizing sequence for downward-directed families (complete order).** -/
+/-- Antitone realizing sequence for a downward-directed family in a complete linear order. -/
 theorem exists_seq_antitone_ae_tendsto_iEssInf [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     [Nonempty ι] {X : ι → α → β} (hX : ∀ i, AEMeasurable (X i) μ)
@@ -1165,8 +1119,8 @@ theorem exists_seq_antitone_ae_tendsto_iEssInf [CompleteLinearOrder β] [Topolog
       ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X (u n) ω) atTop (𝓝 (iEssInf μ X ω)) := by
   sorry
 
-/-- **Monotone realizing sequence for bounded-above upward-directed families in conditionally
-complete linear orders (including `ℝ`).** -/
+/-- Monotone realizing sequence for a bounded-above upward-directed family in a conditionally
+complete linear order (including `ℝ`). -/
 theorem exists_seq_monotone_ae_tendsto_iEssSup_of_bddAbove [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] [Nonempty ι] {X : ι → α → β}
@@ -1176,8 +1130,8 @@ theorem exists_seq_monotone_ae_tendsto_iEssSup_of_bddAbove [ConditionallyComplet
       ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X (u n) ω) atTop (𝓝 (iEssSup μ X ω)) := by
   sorry
 
-/-- **Antitone realizing sequence for bounded-below downward-directed families in conditionally
-complete linear orders (including `ℝ`).** -/
+/-- Antitone realizing sequence for a bounded-below downward-directed family in a conditionally
+complete linear order (including `ℝ`). -/
 theorem exists_seq_antitone_ae_tendsto_iEssInf_of_bddBelow [ConditionallyCompleteLinearOrder β]
     [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
     [MeasurableSpace β] [BorelSpace β] [Nonempty ι] {X : ι → α → β}
@@ -1214,9 +1168,8 @@ section Layer3_2
 variable {α β ι : Type*}
 
 open scoped Classical in
-/-- A family `X : ι → α → β` is **closed under `m`-measurable pasting** modulo `μ`-null sets when,
-for every pair of indices `i, j` and every `m`-measurable set `A`, some member `X k` agrees
-`μ`-almost everywhere with `A.piecewise (X i) (X j)` (requiring no additive structure on `β`). -/
+/-- A family `X : ι → α → β` is closed under `m`-measurable pasting modulo `μ`-null sets when, for
+every `i, j` and `m`-measurable `A`, some `X k` agrees `μ`-a.e. with `A.piecewise (X i) (X j)`. -/
 def IsPasteClosedAE (m : MeasurableSpace α) {_m0 : MeasurableSpace α} (μ : Measure α)
     (X : ι → α → β) : Prop :=
   ∀ (i j : ι) ⦃A : Set α⦄, MeasurableSet[m] A →
@@ -1268,9 +1221,8 @@ theorem PasteTree.aemeasurable_eval [MeasurableSpace β]
     AEMeasurable (t.eval X) μ := by
   sorry
 
-/-- **Lattice join from `m`-measurable pasting.** If `X` is `IsPasteClosedAE m μ` and every `X i`
-is `m`-a.e. measurable (`AEMeasurable[m] (X i) (μ.trim hm)`), then for every `i, j` some `X k`
-equals `X i ⊔ X j` `μ`-almost everywhere (pasting along `{ω | X j ω ≤ X i ω}`). -/
+/-- Lattice join from `m`-measurable pasting: for an `m`-a.e. measurable `IsPasteClosedAE m μ`
+family, every pair `X i, X j` has some `X k =ᵐ[μ] X i ⊔ X j`. -/
 theorem IsPasteClosedAE.exists_ae_eq_sup [LinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (hm : m ≤ m0) {μ : Measure α} {X : ι → α → β}
@@ -1278,7 +1230,7 @@ theorem IsPasteClosedAE.exists_ae_eq_sup [LinearOrder β] [TopologicalSpace β] 
     ∃ k : ι, X k =ᵐ[μ] X i ⊔ X j := by
   sorry
 
-/-- **Lattice meet from `m`-measurable pasting.** -/
+/-- Lattice meet from `m`-measurable pasting. -/
 theorem IsPasteClosedAE.exists_ae_eq_inf [LinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (hm : m ≤ m0) {μ : Measure α} {X : ι → α → β}
@@ -1286,8 +1238,8 @@ theorem IsPasteClosedAE.exists_ae_eq_inf [LinearOrder β] [TopologicalSpace β] 
     ∃ k : ι, X k =ᵐ[μ] X i ⊓ X j := by
   sorry
 
-/-- Every `m`-a.e.-measurable family closed under `m`-measurable pasting is upward-directed in
-`≤ᵐ[μ]`. (`m`-measurability of `X` is essential.) -/
+/-- Every `m`-a.e. measurable family closed under `m`-measurable pasting is upward-directed in
+`≤ᵐ[μ]`. -/
 theorem IsPasteClosedAE.directed_le [LinearOrder β] [TopologicalSpace β] [OrderTopology β]
     [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (hm : m ≤ m0) {μ : Measure α} {X : ι → α → β}
@@ -1303,8 +1255,8 @@ theorem IsPasteClosedAE.directed_ge [LinearOrder β] [TopologicalSpace β] [Orde
     Directed (fun a b ↦ b ≤ᵐ[μ] a) X := by
   sorry
 
-/-- The `PasteTree` hull `(fun t : PasteTree m ι ↦ t.eval X)` is unconditionally closed under
-`m`-measurable pasting. -/
+/-- The `PasteTree` hull `(fun t : PasteTree m ι ↦ t.eval X)` is closed under `m`-measurable
+pasting. -/
 theorem isPasteClosedAE_pasteTree_eval (μ : Measure α) (X : ι → α → β) :
     IsPasteClosedAE m μ (fun t : PasteTree m ι ↦ t.eval X) :=
   fun t₁ t₂ _ hA ↦ ⟨.node hA t₁ t₂, EventuallyEq.rfl⟩
@@ -1369,18 +1321,15 @@ section Layer3_3
 
 variable {α β ι : Type*} [MeasurableSpace α]
 
-/-- **Essential limit inferior `essLiminf μ l X`** of an arbitrary family `X : ι → α → β` along a
-filter `l : Filter ι`, defined as the essential supremum over `s ∈ l` of the tail essential infima
-`iEssInf μ (fun i : s ↦ X i.1)`. Unlike pointwise `Filter.liminf`, each tail essential infimum is
-measurable even when `s` is uncountable. -/
+/-- Essential limit inferior `essLiminf μ l X` of `X : ι → α → β` along a filter `l : Filter ι`,
+defined as `iEssSup μ` over `s ∈ l` of the tail essential infima `iEssInf μ (X ∘ Subtype.val)`. -/
 def essLiminf [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (l : Filter ι) (X : ι → α → β) : α → β :=
   iEssSup μ (fun s : {s : Set ι // s ∈ l} ↦ iEssInf μ (fun i : s.1 ↦ X i.1))
 
-/-- **Essential limit superior `essLimsup μ l X`** of an arbitrary family `X : ι → α → β` along a
-filter `l : Filter ι`, defined as the essential infimum over `s ∈ l` of the tail essential suprema
-`iEssSup μ (fun i : s ↦ X i.1)`. -/
+/-- Essential limit superior `essLimsup μ l X` of `X : ι → α → β` along a filter `l : Filter ι`,
+defined as `iEssInf μ` over `s ∈ l` of the tail essential suprema `iEssSup μ (X ∘ Subtype.val)`. -/
 def essLimsup [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (l : Filter ι) (X : ι → α → β) : α → β :=
@@ -1388,10 +1337,8 @@ def essLimsup [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
 
 variable {μ : Measure α} [SigmaFinite μ]
 
-/-- On a countable index type with a **countably generated** filter (in particular `ι = ℕ`,
-`l = atTop`), `essLiminf μ l X` agrees `μ`-almost everywhere with pointwise `Filter.liminf`.
-(`[l.IsCountablyGenerated]` is essential: a non-principal ultrafilter on `ℕ` yields a counterexample
-on fair coin flips.) -/
+/-- On a countable index type with a countably generated filter (such as `ι = ℕ`, `l = atTop`),
+`essLiminf μ l X` agrees `μ`-a.e. with pointwise `Filter.liminf`. -/
 theorem essLiminf_ae_eq_liminf_of_countable [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     [Countable ι] (l : Filter ι) [l.IsCountablyGenerated] {X : ι → α → β}
@@ -1399,8 +1346,8 @@ theorem essLiminf_ae_eq_liminf_of_countable [CompleteLinearOrder β] [Topologica
     essLiminf μ l X =ᵐ[μ] fun ω ↦ Filter.liminf (fun i ↦ X i ω) l := by
   sorry
 
-/-- On a countable index type with a **countably generated** filter, `essLimsup μ l X` agrees
-`μ`-almost everywhere with pointwise `Filter.limsup`. -/
+/-- On a countable index type with a countably generated filter, `essLimsup μ l X` agrees `μ`-a.e.
+with pointwise `Filter.limsup`. -/
 theorem essLimsup_ae_eq_limsup_of_countable [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     [Countable ι] (l : Filter ι) [l.IsCountablyGenerated] {X : ι → α → β}
@@ -1408,9 +1355,7 @@ theorem essLimsup_ae_eq_limsup_of_countable [CompleteLinearOrder β] [Topologica
     essLimsup μ l X =ᵐ[μ] fun ω ↦ Filter.limsup (fun i ↦ X i ω) l := by
   sorry
 
-/-- **Lebesgue monotone convergence for upward-directed families.** For any upward-directed family
-`X : ι → α → ℝ≥0∞` of `μ`-a.e. measurable functions on a `σ`-finite measure space, the lower
-Lebesgue integral commutes with `iEssSup`. -/
+/-- Lebesgue monotone convergence for upward-directed `ℝ≥0∞` families on a `σ`-finite space. -/
 theorem lintegral_iEssSup_eq_iSup_lintegral {X : ι → α → ℝ≥0∞}
     (hX : ∀ i, AEMeasurable (X i) μ) (hdir : Directed (· ≤ᵐ[μ] ·) X) :
     ∫⁻ ω, iEssSup μ X ω ∂μ = ⨆ i, ∫⁻ ω, X i ω ∂μ := by
@@ -1422,33 +1367,29 @@ theorem lintegral_iEssInf_le_iInf_lintegral {X : ι → α → ℝ≥0∞}
     ∫⁻ ω, iEssInf μ X ω ∂μ ≤ ⨅ i, ∫⁻ ω, X i ω ∂μ := by
   sorry
 
-/-- **Downward monotone convergence for downward-directed `ℝ≥0∞` families** possessing at least one
-member with finite Lebesgue integral. -/
+/-- Downward monotone convergence for downward-directed `ℝ≥0∞` families with a finite-integral
+member. -/
 theorem lintegral_iEssInf_eq_iInf_lintegral [Nonempty ι] {X : ι → α → ℝ≥0∞}
     (hX : ∀ i, AEMeasurable (X i) μ) (hdir : Directed (fun a b ↦ b ≤ᵐ[μ] a) X)
     (hfin : ∃ i₀ : ι, ∫⁻ ω, X i₀ ω ∂μ ≠ ∞) :
     ∫⁻ ω, iEssInf μ X ω ∂μ = ⨅ i, ∫⁻ ω, X i ω ∂μ := by
   sorry
 
-/-- **Fatou's lemma for arbitrary nets via `essLiminf`.** Because the tail essential infima
-`s ↦ iEssInf μ (fun i : s ↦ X i.1)` are upward-directed as `s` shrinks in `l`, Lebesgue monotone
-convergence yields `∫⁻ (essLiminf μ l X) ∂μ ≤ liminf_l ∫⁻ (X i) ∂μ` for any filter `l`. -/
+/-- Fatou's lemma for arbitrary nets via `essLiminf`: `∫⁻ (essLiminf μ l X) ∂μ ≤ liminf_l ∫⁻ X i ∂μ`. -/
 theorem lintegral_essLiminf_le_liminf_lintegral (l : Filter ι) {X : ι → α → ℝ≥0∞}
     (hX : ∀ i, AEMeasurable (X i) μ) :
     ∫⁻ ω, essLiminf μ l X ω ∂μ ≤ Filter.liminf (fun i ↦ ∫⁻ ω, X i ω ∂μ) l := by
   sorry
 
-/-- **Reverse Fatou's lemma for arbitrary nets via `essLimsup`** under an integrable `ℝ≥0∞`
-dominating function. -/
+/-- Reverse Fatou's lemma for arbitrary nets via `essLimsup` under an integrable `ℝ≥0∞` bound. -/
 theorem limsup_lintegral_le_lintegral_essLimsup {l : Filter ι} [l.NeBot] {X : ι → α → ℝ≥0∞}
     {G : α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ) (hG : AEMeasurable G μ)
     (hGfin : ∫⁻ ω, G ω ∂μ ≠ ∞) (hle : ∀ᶠ i in l, X i ≤ᵐ[μ] G) :
     Filter.limsup (fun i ↦ ∫⁻ ω, X i ω ∂μ) l ≤ ∫⁻ ω, essLimsup μ l X ω ∂μ := by
   sorry
 
-/-- **Bochner Beppo Levi criterion for upward-directed real families.** If an upward-directed
-nonempty family of `μ`-integrable functions has bounded-above integrals, then `X` is `μ`-a.e.
-bounded above, `iEssSup μ X` is `μ`-integrable, and its Bochner integral is `⨆ i, ∫ X i ∂μ`. -/
+/-- Bochner Beppo Levi criterion for upward-directed integrable real families with bounded-above
+integrals. -/
 theorem integrable_and_integral_iEssSup_of_directed [Nonempty ι] {X : ι → α → ℝ}
     (hint : ∀ i, Integrable (X i) μ) (hdir : Directed (· ≤ᵐ[μ] ·) X)
     (hbdd : BddAbove (Set.range fun i ↦ ∫ ω, X i ω ∂μ)) :
@@ -1456,7 +1397,7 @@ theorem integrable_and_integral_iEssSup_of_directed [Nonempty ι] {X : ι → α
       ∫ ω, iEssSup μ X ω ∂μ = ⨆ i, ∫ ω, X i ω ∂μ := by
   sorry
 
-/-- **Dual Bochner Beppo Levi criterion for downward-directed real families.** -/
+/-- Dual Bochner Beppo Levi criterion for downward-directed integrable real families. -/
 theorem integrable_and_integral_iEssInf_of_directed [Nonempty ι] {X : ι → α → ℝ}
     (hint : ∀ i, Integrable (X i) μ) (hdir : Directed (fun a b ↦ b ≤ᵐ[μ] a) X)
     (hbdd : BddBelow (Set.range fun i ↦ ∫ ω, X i ω ∂μ)) :
@@ -1464,9 +1405,7 @@ theorem integrable_and_integral_iEssInf_of_directed [Nonempty ι] {X : ι → α
       ∫ ω, iEssInf μ X ω ∂μ = ⨅ i, ∫ ω, X i ω ∂μ := by
   sorry
 
-/-- **Dominated convergence in `L¹` for uncountable nets via `essLimsup`.** If `X : ι → α → E` is
-dominated eventually along `l` by an integrable bound `G` and the essential limit superior of
-`‖X i · - X_lim ·‖ₑ` along `l` vanishes `μ`-a.e., then `X i → X_lim` in `L¹(μ)`. -/
+/-- Dominated convergence in `L¹` for arbitrary nets via `essLimsup`. -/
 theorem tendsto_eLpNorm_one_of_essLimsup_enorm_sub_ae_eq_zero {E : Type*} [NormedAddCommGroup E]
     {l : Filter ι} [l.NeBot] {X : ι → α → E} {X_lim : α → E} {G : α → ℝ}
     (hX : ∀ i, AEStronglyMeasurable (X i) μ) (hlim : AEStronglyMeasurable X_lim μ)
@@ -1475,7 +1414,7 @@ theorem tendsto_eLpNorm_one_of_essLimsup_enorm_sub_ae_eq_zero {E : Type*} [Norme
     Tendsto (fun i ↦ eLpNorm (X i - X_lim) 1 μ) l (𝓝 0) := by
   sorry
 
-/-- **Dominated convergence of Bochner integrals for uncountable nets via `essLimsup`.** -/
+/-- Dominated convergence of Bochner integrals for arbitrary nets via `essLimsup`. -/
 theorem tendsto_integral_of_essLimsup_enorm_sub_ae_eq_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {l : Filter ι} [l.NeBot] {X : ι → α → E} {X_lim : α → E} {G : α → ℝ}
     (hX : ∀ i, AEStronglyMeasurable (X i) μ) (hlim : AEStronglyMeasurable X_lim μ)
@@ -1494,60 +1433,55 @@ section Layer4_1
 
 variable {α ι : Type*} {m : MeasurableSpace α} [m0 : MeasurableSpace α] {μ : Measure α}
 
-/-- **Sequential conditional monotone convergence for `MeasureTheory.condLExp`.** -/
+/-- Sequential conditional monotone convergence for `MeasureTheory.condLExp`. -/
 theorem condLExp_iSup_of_monotone (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) μ)
     (hmono : ∀ n, f n ≤ᵐ[μ] f (n + 1)) :
     μ⁻[fun ω ↦ ⨆ n, f n ω | m] =ᵐ[μ] fun ω ↦ ⨆ n, μ⁻[f n | m] ω := by
   sorry
 
-/-- **Sequential conditional Fatou's lemma for `MeasureTheory.condLExp`.** -/
+/-- Sequential conditional Fatou's lemma for `MeasureTheory.condLExp`. -/
 theorem condLExp_liminf_le (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) μ) :
     μ⁻[fun ω ↦ Filter.liminf (fun n ↦ f n ω) atTop | m] ≤ᵐ[μ]
       fun ω ↦ Filter.liminf (fun n ↦ μ⁻[f n | m] ω) atTop := by
   sorry
 
-/-- **Pulling an `m`-measurable indicator out of `MeasureTheory.condLExp`.** -/
+/-- Pulling an `m`-measurable indicator out of `MeasureTheory.condLExp`. -/
 theorem condLExp_indicator (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {A : Set α} (hA : MeasurableSet[m] A) {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     μ⁻[A.indicator f | m] =ᵐ[μ] A.indicator (μ⁻[f | m]) := by
   sorry
 
-/-- **General `condLExp` super-commutation with `iEssSup`.** For any family `X : ι → α → ℝ≥0∞` of
-`μ`-a.e. measurable functions, the essential supremum of the conditional Lebesgue expectations is
-`μ`-almost everywhere at most the conditional Lebesgue expectation of `iEssSup μ X`. -/
+/-- General `condLExp` inequality with `iEssSup`:
+`iEssSup μ (fun i ↦ μ⁻[X i | m]) ≤ᵐ[μ] μ⁻[iEssSup μ X | m]`. -/
 theorem iEssSup_condLExp_le_condLExp_iEssSup [SigmaFinite μ] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ) :
     iEssSup μ (fun i ↦ μ⁻[X i | m]) ≤ᵐ[μ] μ⁻[iEssSup μ X | m] := by
   sorry
 
-/-- **General `condLExp` sub-commutation with `iEssInf`.** -/
+/-- General `condLExp` inequality with `iEssInf`. -/
 theorem condLExp_iEssInf_le_iEssInf_condLExp [SigmaFinite μ] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ) :
     μ⁻[iEssInf μ X | m] ≤ᵐ[μ] iEssInf μ (fun i ↦ μ⁻[X i | m]) := by
   sorry
 
-/-- **General Bochner `condExp` super-commutation with `iEssSup`.** Both `∀ i, Integrable (X i) μ`
-and `Integrable (iEssSup μ X) μ` are required so that `MeasureTheory.condExp` never hits its `0`
-junk value on non-integrable inputs. -/
+/-- General Bochner `condExp` inequality with `iEssSup`. -/
 theorem iEssSup_condExp_le_condExp_iEssSup [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ)
     (hbdd : ∃ Y : α → ℝ, ∀ i, X i ≤ᵐ[μ] Y) (hintSup : Integrable (iEssSup μ X) μ) :
     iEssSup μ (fun i ↦ μ[X i | m]) ≤ᵐ[μ] μ[iEssSup μ X | m] := by
   sorry
 
-/-- **General Bochner `condExp` sub-commutation with `iEssInf`.** -/
+/-- General Bochner `condExp` inequality with `iEssInf`. -/
 theorem condExp_iEssInf_le_iEssInf_condExp [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ)
     (hbdd : ∃ Y : α → ℝ, ∀ i, Y ≤ᵐ[μ] X i) (hintInf : Integrable (iEssInf μ X) μ) :
     μ[iEssInf μ X | m] ≤ᵐ[μ] iEssInf μ (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **General relative conditional expectation inequality (`TauCeti.IsRelativeCondExp`, covering
-`Lp ℝ ∞ μ` on infinite `σ`-finite measure spaces).** If each `g i` is a relative conditional
-expectation of `X i` and `gSup` is a relative conditional expectation of `iEssSup μ X` (all
-`m`-`σ`-integrable), then `iEssSup μ g ≤ᵐ[μ] gSup`. -/
+/-- General relative conditional expectation inequality (`TauCeti.IsRelativeCondExp`) for
+`m`-`σ`-integrable families. -/
 theorem iEssSup_le_of_isRelativeCondExp [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     {X g : ι → α → ℝ} {gSup : α → ℝ}
     (hσ : ∀ i, TauCeti.SigmaIntegrable m (X i) μ)
@@ -1560,38 +1494,36 @@ theorem iEssSup_le_of_isRelativeCondExp [SigmaFinite μ] [Nonempty ι] (hm : m �
 
 end Layer4_1
 
-/-! ### §4.2 Exact commutation for directed families (`condLExp`, `condExpKernel`, `condExp`, `IsRelativeCondExp`) -/
+/-! ### §4.2 Commutation for directed families (`condLExp`, `condExpKernel`, `condExp`, `IsRelativeCondExp`) -/
 
 section Layer4_2
 
 variable {α ι : Type*} {m : MeasurableSpace α} [m0 : MeasurableSpace α] {μ : Measure α}
 
-/-- **Exact commutation of `condLExp` and `iEssSup` for upward-directed `ℝ≥0∞` families.** -/
+/-- Commutation of `condLExp` and `iEssSup` for upward-directed `ℝ≥0∞` families. -/
 theorem condLExp_iEssSup_ae_eq [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ)
     (hdir : Directed (· ≤ᵐ[μ] ·) X) :
     μ⁻[iEssSup μ X | m] =ᵐ[μ] iEssSup μ (fun i ↦ μ⁻[X i | m]) := by
   sorry
 
-/-- **Exact commutation of `condLExp` and `iEssInf` for downward-directed `ℝ≥0∞` families** under a
-member with `μ`-almost everywhere finite conditional Lebesgue expectation (in particular when
-`∫⁻ X i₀ ∂μ ≠ ∞`). -/
+/-- Commutation of `condLExp` and `iEssInf` for downward-directed `ℝ≥0∞` families with a member
+whose conditional expectation is `μ`-a.e. finite. -/
 theorem condLExp_iEssInf_ae_eq [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ)
     (hdir : Directed (fun a b ↦ b ≤ᵐ[μ] a) X) (hfin : ∃ i₀ : ι, ∀ᵐ ω ∂μ, μ⁻[X i₀ | m] ω ≠ ∞) :
     μ⁻[iEssInf μ X | m] =ᵐ[μ] iEssInf μ (fun i ↦ μ⁻[X i | m]) := by
   sorry
 
-/-- **Bridge between `MeasureTheory.condLExp` and `ProbabilityTheory.condExpKernel`** on a standard
-Borel finite measure space: `μ⁻[X | m]` agrees `μ`-almost everywhere with integration of `X` against
-`condExpKernel μ m`. -/
+/-- Bridge between `MeasureTheory.condLExp` and `ProbabilityTheory.condExpKernel` on a standard
+Borel finite measure space. -/
 theorem condLExp_ae_eq_lintegral_condExpKernel [StandardBorelSpace α] [IsFiniteMeasure μ]
     (hm : m ≤ m0) {X : α → ℝ≥0∞} (hX : AEMeasurable X μ) :
     μ⁻[X | m] =ᵐ[μ] fun ω ↦ ∫⁻ y, X y ∂condExpKernel μ m ω := by
   sorry
 
-/-- **Kernel version of upward-directed `iEssSup` commutation** on a standard Borel finite measure
-space (`ProbabilityTheory.condExpKernel`). -/
+/-- Kernel commutation of `ProbabilityTheory.condExpKernel` with `iEssSup` for upward-directed
+`ℝ≥0∞` families. -/
 theorem lintegral_condExpKernel_iEssSup_ae_eq [StandardBorelSpace α] [IsFiniteMeasure μ]
     [Nonempty ι] (hm : m ≤ m0) {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ)
     (hdir : Directed (· ≤ᵐ[μ] ·) X) :
@@ -1599,8 +1531,8 @@ theorem lintegral_condExpKernel_iEssSup_ae_eq [StandardBorelSpace α] [IsFiniteM
       iEssSup μ (fun i ω ↦ ∫⁻ y, X i y ∂condExpKernel μ m ω) := by
   sorry
 
-/-- **Exact commutation of Bochner `condExp` and `iEssSup` for upward-directed integrable families
-with bounded-above integrals.** Integrability of `iEssSup μ X` is deduced rather than assumed. -/
+/-- Commutation of Bochner `condExp` and `iEssSup` for upward-directed integrable families with
+bounded-above integrals. -/
 theorem condExp_iEssSup_ae_eq_of_bddAbove_integral [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ)
     (hdir : Directed (· ≤ᵐ[μ] ·) X)
@@ -1609,9 +1541,8 @@ theorem condExp_iEssSup_ae_eq_of_bddAbove_integral [SigmaFinite μ] [Nonempty ι
       μ[iEssSup μ X | m] =ᵐ[μ] iEssSup μ (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **Exact commutation of Bochner `condExp` and `iEssSup` under an `L¹` lower bound and an
-integrable essential supremum.** Integrability of each individual `X i` is deduced from the
-sandwich `W ≤ᵐ[μ] X i ≤ᵐ[μ] iEssSup μ X` rather than assumed. -/
+/-- Commutation of Bochner `condExp` and `iEssSup` under an `L¹` lower bound and an integrable
+essential supremum. -/
 theorem condExp_iEssSup_ae_eq_of_l1_lowerBound [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ} (hX : ∀ i, AEMeasurable (X i) μ)
     (hdir : Directed (· ≤ᵐ[μ] ·) X)
@@ -1622,8 +1553,8 @@ theorem condExp_iEssSup_ae_eq_of_l1_lowerBound [SigmaFinite μ] [Nonempty ι] (h
       μ[iEssSup μ X | m] =ᵐ[μ] iEssSup μ (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **Exact commutation of Bochner `condExp` and `iEssInf` for downward-directed integrable real
-families with bounded-below integrals.** -/
+/-- Commutation of Bochner `condExp` and `iEssInf` for downward-directed integrable real families
+with bounded-below integrals. -/
 theorem condExp_iEssInf_ae_eq_of_bddBelow_integral [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ)
     (hdir : Directed (fun a b ↦ b ≤ᵐ[μ] a) X)
@@ -1632,9 +1563,8 @@ theorem condExp_iEssInf_ae_eq_of_bddBelow_integral [SigmaFinite μ] [Nonempty ι
       μ[iEssInf μ X | m] =ᵐ[μ] iEssInf μ (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **Exact commutation of `TauCeti.IsRelativeCondExp` with `iEssSup`** for upward-directed
-`m`-`σ`-integrable real families (including order-bounded upward-directed families in `Lp ℝ ∞ μ` on
-infinite `σ`-finite measure spaces, without ambient integrability). -/
+/-- Commutation of `TauCeti.IsRelativeCondExp` with `iEssSup` for upward-directed
+`m`-`σ`-integrable real families. -/
 theorem isRelativeCondExp_iEssSup [SigmaFinite μ] [Nonempty ι] (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] {X g : ι → α → ℝ}
     (hσ : ∀ i, TauCeti.SigmaIntegrable m (X i) μ)
@@ -1653,33 +1583,27 @@ section Layer4_3
 
 variable {α ι : Type*} {m m₁ m₂ : MeasurableSpace α} [m0 : MeasurableSpace α] {μ : Measure α}
 
-/-- **Pasting stability of `condLExp`.** If `X : ι → α → ℝ≥0∞` is closed under `m`-measurable
-pasting (even when the `X i` themselves are not `m`-measurable), then the conditioned family
-`i ↦ μ⁻[X i | m]` is closed under `m`-measurable pasting. -/
+/-- Pasting stability of `condLExp`: `m`-measurable pasting closure of `X` passes to
+`i ↦ μ⁻[X i | m]`. -/
 theorem IsPasteClosedAE.condLExp (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ) (hpaste : IsPasteClosedAE m μ X) :
     IsPasteClosedAE m μ (fun i ↦ μ⁻[X i | m]) := by
   sorry
 
-/-- **Upward-directedness of conditioned paste-closed `ℝ≥0∞` families.** Even when `X` is not
-`m`-measurable (and thus not itself upward-directed), `IsPasteClosedAE m μ X` makes
-`i ↦ μ⁻[X i | m]` both `m`-measurable and `IsPasteClosedAE m μ`, hence upward-directed in
-`≤ᵐ[μ]`. -/
+/-- Conditioned `m`-paste-closed `ℝ≥0∞` families are upward-directed in `≤ᵐ[μ]`. -/
 theorem IsPasteClosedAE.directed_condLExp_le (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {X : ι → α → ℝ≥0∞} (hX : ∀ i, AEMeasurable (X i) μ) (hpaste : IsPasteClosedAE m μ X) :
     Directed (· ≤ᵐ[μ] ·) (fun i ↦ μ⁻[X i | m]) := by
   sorry
 
-/-- **Pasting stability of Bochner `condExp`.** If `X : ι → α → ℝ` is `μ`-integrable and closed
-under `m`-measurable pasting, then `i ↦ μ[X i | m]` is closed under `m`-measurable pasting. -/
+/-- Pasting stability of Bochner `condExp`: `m`-measurable pasting closure of an integrable family
+`X` passes to `i ↦ μ[X i | m]`. -/
 theorem IsPasteClosedAE.condExp (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ) (hpaste : IsPasteClosedAE m μ X) :
     IsPasteClosedAE m μ (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **Upward-directedness of conditioned paste-closed real families.** Key mechanism for optimal
-stopping: `τ ↦ stoppedValue Y τ` is `𝓕 n`-paste-closed (though not `𝓕 n`-measurable), so
-`τ ↦ μ[stoppedValue Y τ | 𝓕 n]` is upward-directed in `≤ᵐ[μ]`. -/
+/-- Conditioned `m`-paste-closed integrable real families are upward-directed in `≤ᵐ[μ]`. -/
 theorem IsPasteClosedAE.directed_condExp_le (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     {X : ι → α → ℝ} (hint : ∀ i, Integrable (X i) μ) (hpaste : IsPasteClosedAE m μ X) :
     Directed (· ≤ᵐ[μ] ·) (fun i ↦ μ[X i | m]) := by
@@ -1698,10 +1622,8 @@ theorem condExp_pasteTree_eval_ae_eq (hm : m ≤ m0) [SigmaFinite (μ.trim hm)]
     μ[t.eval X | m] =ᵐ[μ] t.eval (fun i ↦ μ[X i | m]) := by
   sorry
 
-/-- **Dynamic programming principle (tower law for `iEssSup` and `condLExp`).** If `m₁ ≤ m₂ ≤ m0`
-and `X : ι → α → ℝ≥0∞` is closed under `m₂`-measurable pasting, then conditioning the `m₂`-value
-function `iEssSup μ (fun i ↦ μ⁻[X i | m₂])` on the coarser `σ`-algebra `m₁` yields the `m₁`-value
-function `iEssSup μ (fun i ↦ μ⁻[X i | m₁])`. -/
+/-- Dynamic programming principle (tower law for `iEssSup` and `condLExp`) for an `m₂`-paste-closed
+`ℝ≥0∞` family with `m₁ ≤ m₂ ≤ m0`. -/
 theorem condLExp_iEssSup_condLExp_ae_eq [SigmaFinite μ] [Nonempty ι]
     (hm₁₂ : m₁ ≤ m₂) (hm₂ : m₂ ≤ m0) [SigmaFinite (μ.trim (hm₁₂.trans hm₂))]
     [SigmaFinite (μ.trim hm₂)] {X : ι → α → ℝ≥0∞}
@@ -1709,10 +1631,8 @@ theorem condLExp_iEssSup_condLExp_ae_eq [SigmaFinite μ] [Nonempty ι]
     μ⁻[iEssSup μ (fun i ↦ μ⁻[X i | m₂]) | m₁] =ᵐ[μ] iEssSup μ (fun i ↦ μ⁻[X i | m₁]) := by
   sorry
 
-/-- **Dynamic programming principle (tower law for `iEssSup` and Bochner `condExp`).** If
-`m₁ ≤ m₂ ≤ m0`, `X : ι → α → ℝ` is `μ`-integrable and closed under `m₂`-measurable pasting, and the
-expectations are bounded above, then `iEssSup μ (fun i ↦ μ[X i | m₂])` is `μ`-integrable and its
-`m₁`-conditional expectation equals `iEssSup μ (fun i ↦ μ[X i | m₁])`. -/
+/-- Dynamic programming principle (tower law for `iEssSup` and Bochner `condExp`) for an integrable
+`m₂`-paste-closed real family with bounded-above expectations (`m₁ ≤ m₂ ≤ m0`). -/
 theorem condExp_iEssSup_condExp_ae_eq [SigmaFinite μ] [Nonempty ι]
     (hm₁₂ : m₁ ≤ m₂) (hm₂ : m₂ ≤ m0) [SigmaFinite (μ.trim (hm₁₂.trans hm₂))]
     [SigmaFinite (μ.trim hm₂)] {X : ι → α → ℝ}
@@ -1755,9 +1675,8 @@ def BoundedStoppingTimeFrom.toFiniteHorizonStoppingTime {𝓕 : Filtration ℕ m
   ⟨τ.1, τ.2.1, τ.2.2.2⟩
 
 open scoped Classical in
-/-- **`𝓕 n`-measurable pasting of bounded stopping times from `n`**, constructed via
-`MeasureTheory.IsStoppingTime.piecewise`. On `A ∈ 𝓕 n` follows `τ₁`, on `Aᶜ` follows `τ₂`; remains
-a stopping time in `[n, max N₁ N₂]`. -/
+/-- `𝓕 n`-measurable pasting of bounded stopping times from `n` via
+`MeasureTheory.IsStoppingTime.piecewise`. -/
 def BoundedStoppingTimeFrom.paste {𝓕 : Filtration ℕ m0} {n : ℕ}
     (τ₁ τ₂ : BoundedStoppingTimeFrom 𝓕 n) {A : Set Ω} (hA : MeasurableSet[𝓕 n] A) :
     BoundedStoppingTimeFrom 𝓕 n :=
@@ -1805,9 +1724,8 @@ instance instNonemptyAFiniteStoppingTimeFrom (𝓕 : Filtration ℕ m0) (μ : Me
     Nonempty (AFiniteStoppingTimeFrom 𝓕 μ n) :=
   ⟨(BoundedStoppingTimeFrom.const 𝓕 le_rfl).toAFinite μ⟩
 
-/-- Admissible `μ`-a.s.-finite stopping times `τ ≥ n` at which `stoppedValue Y τ` is `μ`-integrable
-(Ferguson's class `C_n`, avoiding `MeasureTheory.condExp`'s `0` junk value on non-integrable
-stopped rewards). -/
+/-- Admissible `μ`-a.s.-finite stopping times `τ ≥ n` with `μ`-integrable `stoppedValue Y τ`
+(Ferguson's class `C_n`). -/
 abbrev IntegrableStoppingTimeFrom (𝓕 : Filtration ℕ m0) (μ : Measure Ω)
     (Y : ℕ → Ω → ℝ) (n : ℕ) :=
   {τ : Ω → WithTop ℕ //
@@ -1824,20 +1742,14 @@ def BoundedStoppingTimeFrom.toIntegrable {𝓕 : Filtration ℕ m0} {μ : Measur
     ⟨ae_of_all μ fun ω ↦ (hN ω).trans_lt (WithTop.coe_lt_top N),
      integrable_stoppedValue ℕ τ.2.1 hint hN⟩⟩
 
-/-- **Infinite-horizon discrete-time Snell envelope `snellEnvelopeInf μ 𝓕 Y`** over bounded stopping
-times (`BoundedStoppingTimeFrom 𝓕 n`, Neveu *Discrete-Parameter Martingales* §VI-1):
-`Z_n = ess sup_{τ ∈ 𝒯_n^b} E[Y_τ | 𝓕_n]`. Because `iEssSup` preserves sub-`σ`-algebra strong
-measurability (`stronglyMeasurable_iEssSup_of_le`), `snellEnvelopeInf μ 𝓕 Y` is automatically
-`StronglyAdapted 𝓕`. -/
+/-- Infinite-horizon discrete-time Snell envelope `snellEnvelopeInf μ 𝓕 Y` over bounded stopping
+times (`BoundedStoppingTimeFrom 𝓕 n`, Neveu *Discrete-Parameter Martingales* §VI-1). -/
 def snellEnvelopeInf (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) (n : ℕ) : Ω → ℝ :=
   iEssSup μ (fun τ : BoundedStoppingTimeFrom 𝓕 n ↦ μ[stoppedValue Y τ.1 | 𝓕 n])
 
-/-- **Infinite-horizon Snell envelope `snellEnvelopeFin μ 𝓕 Y`** over all integrable `μ`-a.s.-finite
-stopping times `τ ≥ n` (`IntegrableStoppingTimeFrom 𝓕 μ Y n`, Ferguson *Optimal Stopping and
-Applications* Ch. 3). Coincides `μ`-almost everywhere with `snellEnvelopeInf` under
-`TauCeti.IsClassD Y 𝓕 μ` or an `L¹` lower bound on `Y`, and strictly exceeds `snellEnvelopeInf` for
-stopped random walks without a lower bound. -/
+/-- Infinite-horizon Snell envelope `snellEnvelopeFin μ 𝓕 Y` over integrable `μ`-a.s.-finite
+stopping times (`IntegrableStoppingTimeFrom 𝓕 μ Y n`, Ferguson Ch. 3). -/
 def snellEnvelopeFin (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) (n : ℕ) : Ω → ℝ :=
   iEssSup μ (fun τ : IntegrableStoppingTimeFrom 𝓕 μ Y n ↦ μ[stoppedValue Y τ.1 | 𝓕 n])
@@ -1846,14 +1758,13 @@ section Properties
 
 variable {μ : Measure Ω} {𝓕 : Filtration ℕ m0} {Y : ℕ → Ω → ℝ}
 
-/-- `snellEnvelopeInf μ 𝓕 Y` is unconditionally `StronglyAdapted 𝓕` (no completeness assumption on
-`𝓕` is needed). -/
+/-- `snellEnvelopeInf μ 𝓕 Y` is `StronglyAdapted 𝓕` without completeness of `𝓕`. -/
 theorem stronglyAdapted_snellEnvelopeInf (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) :
     StronglyAdapted 𝓕 (snellEnvelopeInf μ 𝓕 Y) :=
   fun n ↦ stronglyMeasurable_iEssSup_of_le (𝓕.le n) μ fun _ ↦ stronglyMeasurable_condExp
 
-/-- `snellEnvelopeFin μ 𝓕 Y` is unconditionally `StronglyAdapted 𝓕`. -/
+/-- `snellEnvelopeFin μ 𝓕 Y` is `StronglyAdapted 𝓕` without completeness of `𝓕`. -/
 theorem stronglyAdapted_snellEnvelopeFin (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) :
     StronglyAdapted 𝓕 (snellEnvelopeFin μ 𝓕 Y) :=
@@ -1884,9 +1795,8 @@ theorem directed_condExp_boundedStoppingTimeFrom [SigmaFiniteFiltration μ 𝓕]
       (fun τ : BoundedStoppingTimeFrom 𝓕 n ↦ μ[stoppedValue Y τ.1 | 𝓕 n]) := by
   sorry
 
-/-- **Integrability and expectation identity for `snellEnvelopeInf`.** Under boundedness of
-`sup_{τ ∈ 𝒯_0^b} E[Y_τ]`, `snellEnvelopeInf μ 𝓕 Y n` is `μ`-integrable for every `n` and its
-expectation equals `⨆ τ : BoundedStoppingTimeFrom 𝓕 n, ∫ stoppedValue Y τ.1 ∂μ`. -/
+/-- Integrability and expectation identity for `snellEnvelopeInf` when bounded-stopping-time
+expectations are bounded above. -/
 theorem integrable_and_integral_snellEnvelopeInf [SigmaFinite μ] [SigmaFiniteFiltration μ 𝓕]
     (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -1905,23 +1815,22 @@ theorem le_snellEnvelopeInf_ae [SigmaFinite μ] [SigmaFiniteFiltration μ 𝓕]
     Y n ≤ᵐ[μ] snellEnvelopeInf μ 𝓕 Y n := by
   sorry
 
-/-- **Supermartingale property of `snellEnvelopeInf`.** -/
+/-- Supermartingale property of `snellEnvelopeInf`. -/
 theorem supermartingale_snellEnvelopeInf [SigmaFinite μ] [SigmaFiniteFiltration μ 𝓕]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ)) :
     Supermartingale (snellEnvelopeInf μ 𝓕 Y) 𝓕 μ := by
   sorry
 
-/-- **Least dominating supermartingale characterization of `snellEnvelopeInf`.** Every
-supermartingale `V` dominating `Y` `μ`-almost everywhere from time `n` onward dominates
-`snellEnvelopeInf μ 𝓕 Y n` `μ`-almost everywhere. -/
+/-- Least dominating supermartingale characterization of `snellEnvelopeInf`: every supermartingale
+`V` dominating `Y` `μ`-a.e. from time `n` onward dominates `snellEnvelopeInf μ 𝓕 Y n` `μ`-a.e. -/
 theorem snellEnvelopeInf_le_of_supermartingale [SigmaFinite μ] [SigmaFiniteFiltration μ 𝓕]
     (hint : ∀ k, Integrable (Y k) μ) {V : ℕ → Ω → ℝ} (hV : Supermartingale V 𝓕 μ)
     {n : ℕ} (hYV : ∀ k ≥ n, Y k ≤ᵐ[μ] V k) :
     snellEnvelopeInf μ 𝓕 Y n ≤ᵐ[μ] V n := by
   sorry
 
-/-- **Infinite-horizon Bellman / Wald–Bellman optimality equation.** -/
+/-- Infinite-horizon Bellman / Wald–Bellman optimality equation. -/
 theorem snellEnvelopeInf_ae_eq_sup_condExp [SigmaFinite μ] [SigmaFiniteFiltration μ 𝓕]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -1937,8 +1846,8 @@ theorem snellEnvelope_mono_horizon [SigmaFiniteFiltration μ 𝓕]
     TauCeti.snellEnvelope μ 𝓕 Y N₁ n ≤ᵐ[μ] TauCeti.snellEnvelope μ 𝓕 Y N₂ n := by
   sorry
 
-/-- **Monotone `μ`-a.e. convergence of `TauCeti.snellEnvelope` to `snellEnvelopeInf`** as the
-horizon `N → ∞` (Neveu Proposition VI-1-2). -/
+/-- Monotone `μ`-a.e. convergence of `TauCeti.snellEnvelope` to `snellEnvelopeInf` as `N → ∞`
+(Neveu Proposition VI-1-2). -/
 theorem ae_tendsto_snellEnvelope_snellEnvelopeInf [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -1947,7 +1856,7 @@ theorem ae_tendsto_snellEnvelope_snellEnvelopeInf [SigmaFinite μ]
       (𝓝 (snellEnvelopeInf μ 𝓕 Y n ω)) := by
   sorry
 
-/-- **`L¹` convergence of `TauCeti.snellEnvelope` to `snellEnvelopeInf`** as `N → ∞`. -/
+/-- `L¹` convergence of `TauCeti.snellEnvelope` to `snellEnvelopeInf` as `N → ∞`. -/
 theorem tendsto_eLpNorm_one_snellEnvelope_snellEnvelopeInf [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -1957,9 +1866,8 @@ theorem tendsto_eLpNorm_one_snellEnvelope_snellEnvelopeInf [SigmaFinite μ]
       atTop (𝓝 0) := by
   sorry
 
-/-- **Finite-horizon specialization.** When `Y` is stationary from horizon `N₀` onward
-(`Y k =ᵐ[μ] Y N₀` for `k ≥ N₀`), `snellEnvelopeInf μ 𝓕 Y n` agrees `μ`-almost everywhere with
-`TauCeti.snellEnvelope μ 𝓕 Y N₀ n` for all `n ≤ N₀`. -/
+/-- Finite-horizon specialization: when `Y` is stationary from horizon `N₀` onward,
+`snellEnvelopeInf μ 𝓕 Y n` agrees `μ`-a.e. with `TauCeti.snellEnvelope μ 𝓕 Y N₀ n` for `n ≤ N₀`. -/
 theorem snellEnvelopeInf_ae_eq_snellEnvelope_of_stationary [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     {N₀ : ℕ} (hstat : ∀ k ≥ N₀, Y k =ᵐ[μ] Y N₀) {n : ℕ} (hn : n ≤ N₀) :
@@ -1986,10 +1894,8 @@ theorem IsClassD.uniformIntegrable_afiniteStoppingTimeFrom [IsFiniteMeasure μ]
     BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 n ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ) := by
   sorry
 
-/-- Inclusion `BoundedStoppingTimeFrom.toIntegrable` embeds bounded stopping times into
-`IntegrableStoppingTimeFrom`, so `snellEnvelopeInf` is `μ`-almost everywhere at most
-`snellEnvelopeFin` whenever `IntegrableStoppingTimeFrom` has a `μ`-a.e. upper bound on conditional
-expectations. -/
+/-- `snellEnvelopeInf` is `μ`-a.e. at most `snellEnvelopeFin` whenever the conditional expectations
+over `IntegrableStoppingTimeFrom 𝓕 μ Y n` admit a `μ`-a.e. upper bound. -/
 theorem snellEnvelopeInf_ae_le_snellEnvelopeFin [SigmaFinite μ]
     (hint : ∀ k, Integrable (Y k) μ) (n : ℕ)
     (hbdd : ∃ W : Ω → ℝ, ∀ τ : IntegrableStoppingTimeFrom 𝓕 μ Y n,
@@ -2007,10 +1913,9 @@ theorem snellEnvelopeFin_ae_eq_snellEnvelopeInf_of_isClassD [IsFiniteMeasure μ]
       snellEnvelopeFin μ 𝓕 Y n =ᵐ[μ] snellEnvelopeInf μ 𝓕 Y n := by
   sorry
 
-/-- Under an `L¹` lower bound `W ≤ᵐ[μ] Y k` (in particular for nonnegative rewards `0 ≤ᵐ[μ] Y k`)
-and bounded supremum of bounded-stopping-time expectations, every `μ`-a.s.-finite stopping time `τ`
-has `μ`-integrable stopped value with `μ[stoppedValue Y τ | 𝓕 n] ≤ᵐ[μ] snellEnvelopeInf μ 𝓕 Y n`,
-and `snellEnvelopeFin` agrees `μ`-almost everywhere with `snellEnvelopeInf`. -/
+/-- Under an `L¹` lower bound `W ≤ᵐ[μ] Y k` and bounded supremum of bounded-stopping-time
+expectations, every `τ ∈ AFiniteStoppingTimeFrom 𝓕 μ n` has integrable stopped reward bounded in
+conditional expectation by `snellEnvelopeInf`, and `snellEnvelopeFin =ᵐ[μ] snellEnvelopeInf`. -/
 theorem snellEnvelopeFin_ae_eq_snellEnvelopeInf_of_l1_lowerBound [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hlow : ∃ W : Ω → ℝ, Integrable W μ ∧ ∀ k, W ≤ᵐ[μ] Y k)
@@ -2032,31 +1937,29 @@ section Layer5_2
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Predictable nondecreasing Doob compensator `A` of `snellEnvelopeInf μ 𝓕 Y`**
+/-- Predictable nondecreasing Doob compensator `A` of `snellEnvelopeInf μ 𝓕 Y`
 (`Z = M - A`, `A_0 = 0`), defined as `MeasureTheory.predictablePart (-snellEnvelopeInf μ 𝓕 Y) 𝓕 μ`. -/
 def snellCompensator (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) : ℕ → Ω → ℝ :=
   predictablePart (-snellEnvelopeInf μ 𝓕 Y) 𝓕 μ
 
-/-- **Martingale component `M` in the Doob decomposition `Z = M - A` of `snellEnvelopeInf`.** -/
+/-- Martingale component `M` in the Doob decomposition `Z = M - A` of `snellEnvelopeInf`. -/
 def snellMartingale (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) : ℕ → Ω → ℝ :=
   snellEnvelopeInf μ 𝓕 Y + snellCompensator μ 𝓕 Y
 
-/-- **`ε`-optimal hitting time `τ_n^ε = inf {k ≥ n : Z_k - Y_k ≤ ε}`** via
-`MeasureTheory.hittingAfter`. -/
+/-- `ε`-optimal hitting time `τ_n^ε = inf {k ≥ n : Z_k - Y_k ≤ ε}` via `MeasureTheory.hittingAfter`. -/
 def epsOptimalStoppingTime (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) (ε : ℝ) (n : ℕ) : Ω → WithTop ℕ :=
   hittingAfter (fun k ω ↦ snellEnvelopeInf μ 𝓕 Y k ω - Y k ω) (Set.Iic ε) n
 
-/-- **Infinite-horizon first meeting time `τ_n^* = inf {k ≥ n : Z_k - Y_k ≤ 0}`** for
-`snellEnvelopeInf`. Using `Set.Iic 0` yields a genuine `IsStoppingTime 𝓕` without completeness of
-`𝓕`, while agreeing `μ`-almost everywhere with hitting `{0}` since `Y_k ≤ᵐ[μ] Z_k`. -/
+/-- Infinite-horizon first meeting time `τ_n^* = inf {k ≥ n : Z_k - Y_k ≤ 0}` for
+`snellEnvelopeInf`, yielding an `IsStoppingTime 𝓕` without completeness of `𝓕`. -/
 def optimalStoppingTimeInf (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) (n : ℕ) : Ω → WithTop ℕ :=
   hittingAfter (fun k ω ↦ snellEnvelopeInf μ 𝓕 Y k ω - Y k ω) (Set.Iic 0) n
 
-/-- **Infinite-horizon first meeting time for `snellEnvelopeFin`** (Ferguson Ch. 3). -/
+/-- Infinite-horizon first meeting time for `snellEnvelopeFin` (Ferguson Ch. 3). -/
 def optimalStoppingTimeFin (μ : Measure Ω) (𝓕 : Filtration ℕ m0)
     (Y : ℕ → Ω → ℝ) (n : ℕ) : Ω → WithTop ℕ :=
   hittingAfter (fun k ω ↦ snellEnvelopeFin μ 𝓕 Y k ω - Y k ω) (Set.Iic 0) n
@@ -2108,9 +2011,8 @@ theorem doob_decomposition_snellEnvelopeInf [SigmaFinite μ] [SigmaFiniteFiltrat
       snellEnvelopeInf μ 𝓕 Y = snellMartingale μ 𝓕 Y - snellCompensator μ 𝓕 Y := by
   sorry
 
-/-- **Complementary slackness of the Snell compensator (Neveu Proposition VI-1-3).** Before the
-first meeting time `optimalStoppingTimeInf μ 𝓕 Y n`, the predictable compensator `snellCompensator`
-does not increase. -/
+/-- Complementary slackness of the Snell compensator before `optimalStoppingTimeInf μ 𝓕 Y n`
+(Neveu Proposition VI-1-3). -/
 theorem snellCompensator_succ_ae_eq_of_lt_optimalStoppingTimeInf [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -2119,9 +2021,8 @@ theorem snellCompensator_succ_ae_eq_of_lt_optimalStoppingTimeInf [SigmaFinite μ
       snellCompensator μ 𝓕 Y (k + 1) ω = snellCompensator μ 𝓕 Y k ω := by
   sorry
 
-/-- **Stopped martingale property before the first meeting time (Neveu Proposition VI-1-3).** For
-every `n`, stopping `snellEnvelopeInf μ 𝓕 Y` at `optimalStoppingTimeInf μ 𝓕 Y n` satisfies the
-martingale conditional expectation identity for all `k₂ ≥ k₁ ≥ n`. -/
+/-- Stopped martingale property of `snellEnvelopeInf` at `optimalStoppingTimeInf μ 𝓕 Y n` for
+`k₂ ≥ k₁ ≥ n` (Neveu Proposition VI-1-3). -/
 theorem condExp_stoppedProcess_snellEnvelopeInf_optimalStoppingTimeInf [SigmaFinite μ]
     [SigmaFiniteFiltration μ 𝓕] (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -2148,14 +2049,14 @@ theorem epsOptimalStoppingTime_ae_lt_top [IsFiniteMeasure μ]
     ∀ᵐ ω ∂μ, epsOptimalStoppingTime μ 𝓕 Y ε n ω < ⊤ := by
   sorry
 
-/-- **Inheritance of `TauCeti.IsClassD` by `snellEnvelopeInf`** (Neveu Proposition VI-1-4). -/
+/-- Inheritance of `TauCeti.IsClassD` by `snellEnvelopeInf` (Neveu Proposition VI-1-4). -/
 theorem IsClassD.snellEnvelopeInf [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ) :
     TauCeti.IsClassD (TauCetiRoadmap.EssentialSupremumAndL0Lattice.snellEnvelopeInf μ 𝓕 Y) 𝓕 μ := by
   sorry
 
-/-- **`ε`-optimality of `epsOptimalStoppingTime` under `TauCeti.IsClassD`** (`ε > 0`, Neveu
-Proposition VI-1-4; class `(D)` is essential, as the doubling-martingale counterexample shows). -/
+/-- `ε`-optimality of `epsOptimalStoppingTime` under `TauCeti.IsClassD` for `ε > 0`
+(Neveu Proposition VI-1-4). -/
 theorem sub_eps_le_condExp_stoppedValue_epsOptimalStoppingTime [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ) {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
     Integrable (stoppedValue Y (epsOptimalStoppingTime μ 𝓕 Y ε n)) μ ∧
@@ -2173,20 +2074,18 @@ section Layer5_3
 
 variable {Ω : Type*} {m0 : MeasurableSpace Ω}
 
-/-- **Almost-sure and `L¹` limit `Z_∞` of `snellEnvelopeInf μ 𝓕 Y`** as `n → ∞`, defined via
-`MeasureTheory.Filtration.limitProcess` applied to the submartingale `-snellEnvelopeInf μ 𝓕 Y`. -/
+/-- Almost-sure and `L¹` limit `Z_∞` of `snellEnvelopeInf μ 𝓕 Y` via `Filtration.limitProcess`. -/
 def snellLimit (μ : Measure Ω) (𝓕 : Filtration ℕ m0) (Y : ℕ → Ω → ℝ) : Ω → ℝ :=
   -𝓕.limitProcess (-snellEnvelopeInf μ 𝓕 Y) μ
 
-/-- **Extended stopped value `stoppedValueWithTop u u_top τ`** on `WithTop ℕ`, evaluating `u k ω`
-when `τ ω = (k : ℕ)` and the terminal payoff `u_top ω` when `τ ω = ⊤` (Neveu §VI-2). -/
+/-- Extended stopped value `stoppedValueWithTop u u_top τ` on `WithTop ℕ`, taking value `u_top ω`
+when `τ ω = ⊤` (Neveu §VI-2). -/
 def stoppedValueWithTop {β : Type*} (u : ℕ → Ω → β) (u_top : Ω → β)
     (τ : Ω → WithTop ℕ) (ω : Ω) : β :=
   (τ ω).recTopCoe (u_top ω) (fun k ↦ u k ω)
 
-/-- **Canonical `limsup`-extended stopped value `extendedStoppedValue Y τ`**, specializing
-`stoppedValueWithTop` to the terminal payoff `(Filter.limsup (fun k ↦ (Y k ω : EReal)) atTop).toReal`
-on `{τ = ⊤}`. -/
+/-- `limsup`-extended stopped value `extendedStoppedValue Y τ`, specializing `stoppedValueWithTop`
+to `(Filter.limsup (fun k ↦ (Y k ω : EReal)) atTop).toReal` on `{τ = ⊤}`. -/
 def extendedStoppedValue (Y : ℕ → Ω → ℝ) (τ : Ω → WithTop ℕ) : Ω → ℝ :=
   stoppedValueWithTop Y (fun ω ↦ (Filter.limsup (fun k ↦ (Y k ω : EReal)) atTop).toReal) τ
 
@@ -2215,11 +2114,9 @@ theorem tendsto_epsOptimalStoppingTime_optimalStoppingTimeInf {ε : ℕ → ℝ}
       (𝓝 (optimalStoppingTimeInf μ 𝓕 Y n ω)) := by
   sorry
 
-/-- **Neveu's extended infinite-horizon optimal stopping theorem under class `(D)` and upper
-semicontinuity at `∞` (Neveu Theorem VI-2-1).** Let `Y` be of class `(D)` and let `Y_top : Ω → ℝ` be
-an integrable `⨆ k, 𝓕 k`-strongly measurable terminal payoff at `⊤` satisfying
-`limsup_{k → ∞} (Y k ω : EReal) ≤ (Y_top ω : EReal)` `μ`-a.e. and `Y_top ≤ᵐ[μ] snellLimit μ 𝓕 Y`.
-Then `optimalStoppingTimeInf μ 𝓕 Y n` (valued in `WithTop ℕ`) attains `snellEnvelopeInf μ 𝓕 Y n`. -/
+/-- Neveu's extended infinite-horizon optimal stopping theorem under class `(D)` and upper
+semicontinuity at `∞` (Neveu Theorem VI-2-1): `optimalStoppingTimeInf μ 𝓕 Y n` attains
+`snellEnvelopeInf μ 𝓕 Y n` for `stoppedValueWithTop Y Y_top`. -/
 theorem condExp_stoppedValueWithTop_optimalStoppingTimeInf [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ) {Y_top : Ω → ℝ}
     (hYtop_meas : StronglyMeasurable[⨆ k, 𝓕 k] Y_top) (hYtop_int : Integrable Y_top μ)
@@ -2231,8 +2128,8 @@ theorem condExp_stoppedValueWithTop_optimalStoppingTimeInf [IsFiniteMeasure μ]
         snellEnvelopeInf μ 𝓕 Y n := by
   sorry
 
-/-- **Global optimality over all `WithTop ℕ`-valued stopping times under class `(D)` and upper
-semicontinuity at `∞` (Neveu Theorem VI-2-1).** -/
+/-- Global optimality over all `WithTop ℕ`-valued stopping times under class `(D)` and upper
+semicontinuity at `∞` (Neveu Theorem VI-2-1). -/
 theorem isGreatest_integral_stoppedValueWithTop [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ) {Y_top : Ω → ℝ}
     (hYtop_meas : StronglyMeasurable[⨆ k, 𝓕 k] Y_top) (hYtop_int : Integrable Y_top μ)
@@ -2246,10 +2143,8 @@ theorem isGreatest_integral_stoppedValueWithTop [IsFiniteMeasure μ]
       (∫ ω, snellEnvelopeInf μ 𝓕 Y 0 ω ∂μ) := by
   sorry
 
-/-- **Canonical `L¹`-dominated specialization via `extendedStoppedValue`.** Under an integrable
-envelope `|Y k| ≤ᵐ[μ] G`, `snellLimit μ 𝓕 Y` equals `(limsup Y_m).toReal` `μ`-a.e., and
-`optimalStoppingTimeInf μ 𝓕 Y n` attains `snellEnvelopeInf μ 𝓕 Y n` for `extendedStoppedValue Y`
-over all `WithTop ℕ`-valued stopping times `τ ≥ n`. -/
+/-- `L¹`-dominated specialization via `extendedStoppedValue`: under `|Y k| ≤ᵐ[μ] G ∈ L¹`,
+`snellLimit μ 𝓕 Y =ᵐ[μ] (limsup Y_m).toReal` and `optimalStoppingTimeInf μ 𝓕 Y n` is optimal. -/
 theorem tendsto_snellEnvelopeInf_and_optimal_extendedStoppedValue [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) {G : Ω → ℝ} (hG : Integrable G μ)
     (hdom : ∀ k, ∀ᵐ ω ∂μ, |Y k ω| ≤ G ω) (n : ℕ) :
@@ -2261,10 +2156,8 @@ theorem tendsto_snellEnvelopeInf_and_optimal_extendedStoppedValue [IsFiniteMeasu
         snellEnvelopeInf μ 𝓕 Y n := by
   sorry
 
-/-- **Martingale/hitting characterization of optimal a.s.-finite stopping times under class `(D)`
-(Neveu Proposition VI-2-6).** An a.s.-finite stopping time `τ` attains `∫ snellEnvelopeInf μ 𝓕 Y 0`
-if and only if `stoppedValue Y τ =ᵐ[μ] stoppedValue (snellEnvelopeInf μ 𝓕 Y) τ` and the stopped
-Snell envelope `stoppedProcess (snellEnvelopeInf μ 𝓕 Y) τ` is a martingale. -/
+/-- Martingale/hitting characterization of optimal a.s.-finite stopping times under class `(D)`
+(Neveu Proposition VI-2-6). -/
 theorem isOptimal_afiniteStoppingTime_iff [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ)
     (τ : AFiniteStoppingTimeFrom 𝓕 μ 0) :
@@ -2273,11 +2166,9 @@ theorem isOptimal_afiniteStoppingTime_iff [IsFiniteMeasure μ]
         Martingale (stoppedProcess (snellEnvelopeInf μ 𝓕 Y) τ.1) 𝓕 μ := by
   sorry
 
-/-- **Existence and minimality of a.s.-finite optimal stopping times under class `(D)` (Neveu
-Proposition VI-2-3).** Under `TauCeti.IsClassD Y 𝓕 μ`, an a.s.-finite optimal stopping time from
-`n` exists if and only if `optimalStoppingTimeInf μ 𝓕 Y n < ⊤` `μ`-a.s., in which case
-`optimalStoppingTimeInf μ 𝓕 Y n` itself attains `snellEnvelopeInf μ 𝓕 Y n` and is the **least**
-optimal stopping time (`optimalStoppingTimeInf μ 𝓕 Y n ≤ᵐ[μ] σ.1`). -/
+/-- Existence and minimality of a.s.-finite optimal stopping times under class `(D)`
+(Neveu Proposition VI-2-3): one exists from `n` iff `optimalStoppingTimeInf μ 𝓕 Y n < ⊤` `μ`-a.s.,
+in which case it attains `snellEnvelopeInf μ 𝓕 Y n` and is the least optimal stopping time. -/
 theorem exists_afinite_optimal_iff_optimalStoppingTimeInf [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hD : TauCeti.IsClassD Y 𝓕 μ) (n : ℕ) :
     ((∃ σ : AFiniteStoppingTimeFrom 𝓕 μ n,
@@ -2291,9 +2182,8 @@ theorem exists_afinite_optimal_iff_optimalStoppingTimeInf [IsFiniteMeasure μ]
       optimalStoppingTimeInf μ 𝓕 Y n ≤ᵐ[μ] σ.1 := by
   sorry
 
-/-- **Ferguson's supermartingale and Bellman theorem under an integrable upper majorant** (Ferguson
-*Optimal Stopping and Applications* §3.2 Theorem 2, Assumption A1: `∃ W ∈ L¹, ∀ k, Y k ≤ᵐ[μ] W`).
-Here `snellEnvelopeFin` is the Snell envelope over all integrable `μ`-a.s.-finite stopping times. -/
+/-- Ferguson's supermartingale and Bellman theorem for `snellEnvelopeFin` under an integrable upper
+majorant (Ferguson *Optimal Stopping and Applications* §3.2 Theorem 2, Assumption A1). -/
 theorem supermartingale_and_bellman_snellEnvelopeFin_of_upperBound [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hup : ∃ W : Ω → ℝ, Integrable W μ ∧ ∀ k, Y k ≤ᵐ[μ] W) :
@@ -2302,11 +2192,9 @@ theorem supermartingale_and_bellman_snellEnvelopeFin_of_upperBound [IsFiniteMeas
       ∀ n, snellEnvelopeFin μ 𝓕 Y n =ᵐ[μ] Y n ⊔ μ[snellEnvelopeFin μ 𝓕 Y (n + 1) | 𝓕 n] := by
   sorry
 
-/-- **Ferguson's finite-time optimal stopping theorem under an integrable upper majorant and decay
-at `∞`** (Ferguson *Optimal Stopping and Applications* §3.2 Theorem 3, Assumptions A1 + A2:
-`Y k ≤ᵐ[μ] W ∈ L¹` and `Y k → -∞` `μ`-a.s., where `Y` fails class `(D)` so `snellEnvelopeFin`
-rather than `snellEnvelopeInf` is the true value process). Then `optimalStoppingTimeFin μ 𝓕 Y n` is
-`μ`-almost surely finite, has `μ`-integrable stopped reward, and attains `snellEnvelopeFin μ 𝓕 Y n`. -/
+/-- Ferguson's finite-time optimal stopping theorem under an integrable upper majorant and
+`Y k → -∞` `μ`-a.s. (Ferguson *Optimal Stopping and Applications* §3.2 Theorem 3, A1 + A2):
+`optimalStoppingTimeFin μ 𝓕 Y n` is `μ`-a.s. finite, integrable, and attains `snellEnvelopeFin`. -/
 theorem optimalStoppingTimeFin_optimal_of_upperBound_tendsto_atBot [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hup : ∃ W : Ω → ℝ, Integrable W μ ∧ ∀ k, Y k ≤ᵐ[μ] W)
@@ -2317,8 +2205,7 @@ theorem optimalStoppingTimeFin_optimal_of_upperBound_tendsto_atBot [IsFiniteMeas
         snellEnvelopeFin μ 𝓕 Y n := by
   sorry
 
-/-- **Global value of the infinite-horizon optimal stopping problem in Ferguson's `A1 + A2`
-regime.** -/
+/-- Global value of the infinite-horizon optimal stopping problem in Ferguson's `A1 + A2` regime. -/
 theorem isGreatest_integral_stoppedValue_of_upperBound_tendsto_atBot [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hup : ∃ W : Ω → ℝ, Integrable W μ ∧ ∀ k, Y k ≤ᵐ[μ] W)
