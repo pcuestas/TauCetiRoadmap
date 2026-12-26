@@ -1,9 +1,9 @@
 # Roadmap: Borel-space discrete-time stochastic dynamic programming
 
 **Summary.** This roadmap develops the measure-theoretic theory of discrete-time stochastic optimal
-control and dynamic programming on Polish and standard Borel state and control spaces. A Borel
-control model specifies Polish state and control spaces, an analytic control-constraint set with
-nonempty vertical sections, a Borel stochastic transition kernel, a lower semianalytic one-stage
+control and dynamic programming on Polish Borel state and control spaces. A Borel control model
+specifies Polish Borel state and control spaces, an analytic control-constraint set with nonempty
+vertical sections, a Borel stochastic transition kernel, a lower semianalytic one-stage
 extended-real cost, and a nonnegative discount factor. Under upper addition in which positive
 infinity dominates negative infinity, admissible history-dependent, semi-Markov, Markov, and
 stationary universally measurable policies induce trajectory probability laws via the universally
@@ -16,52 +16,57 @@ iterates equal the optimal finite-horizon cost over all universally measurable p
 deterministic Markov policies. Randomized Markov policies are uniformly near-optimal and attain
 negative infinity wherever the optimal cost does; deterministic semi-Markov policies achieve
 uniform near-optimality with any Borel fallback on the negative-infinity locus; deterministic
-Markov policies are uniformly near-optimal whenever values avoid negative infinity and near-optimal
-in expectation for any initial state law; and everywhere attainment gives exact universally
-measurable Markov optimal policies. Under weak transition continuity and lower semicontinuous costs
-bounded below on the constraint set, control-space compactness or inf-compactness with one-stage
-finite feasibility yields lower semicontinuous value functions and exact Borel deterministic Markov
-optimal policies; dually, upper semicontinuous bounded-above costs on open constraints yield upper
-semicontinuous values and Borel near-optimal Markov policies. On countable discrete state spaces
-with finite actions and bounded rewards, both finite-horizon and discounted models match the
-discrete Markov decision process formalism up to sign reversal.
+Markov policies are uniformly near-optimal whenever all intermediate finite-horizon values avoid
+negative infinity and near-optimal in expectation for any initial state law; and everywhere
+attainment gives exact universally measurable Markov optimal policies. Under weak transition
+continuity and lower semicontinuous costs bounded below on the constraint set, compact control
+spaces with closed constraints, or inf-compactness with one-stage finite feasibility, yield lower
+semicontinuous value functions and exact Borel deterministic Markov optimal policies; dually, upper
+semicontinuous bounded-above costs on open constraints yield upper semicontinuous values and Borel
+near-optimal Markov policies. On countable discrete state spaces with finite actions and bounded
+rewards, finite-horizon and discounted models match the discrete Markov decision process formalism
+up to sign reversal.
 
 Over an infinite horizon, the roadmap treats the positive model (nonnegative costs, arbitrary
 nonnegative discount), the negative model (nonpositive costs, arbitrary nonnegative discount), and
 the bounded or weighted-norm discounted model. Strategic-measure analyticity in the positive model,
 unconditional downward value iteration in the negative model, and Banach contraction on weighted
-lower semianalytic functions in the weighted discounted model establish lower semianalyticity of the
-optimal cost, deterministic Markov sufficiency, Bellman's optimality equation, extremal or unique
-fixed-point characterizations, and the dual stationary optimality criteria separating the three
+lower semianalytic functions in the weighted discounted model establish lower semianalyticity of
+the optimal cost, deterministic Markov sufficiency, Bellman's optimality equation, extremal or
+unique fixed-point characterizations, and the stationary optimality criteria separating the three
 regimes. Universally measurable near-optimal policies are built as deterministic Markov policies in
 the positive model, deterministic stationary policies in discounted positive and weighted
 discounted models, and randomized or fallback-controlled deterministic semi-Markov policies (plus
-initial-law-averaged deterministic Markov policies) in the negative model. Sublevel compactness or
-lower semicontinuous inf-compactness gives upward positive value-iteration convergence and exact
-universally measurable or Borel stationary optimal policies, whereas a countable-state
-counterexample exhibits strict undershoot without compactness. Finally, Suslin's closed subset of
-the Baire plane with non-Borel analytic projection produces Blackwell's bounded, lower
-semicontinuous, weakly continuous model whose optimal cost is non-Borel and which admits an exact
-universally measurable stationary optimal policy yet no Borel near-optimal policy, together with
-Blackwell's constant-value uniformization equivalence.
+initial-law-averaged deterministic Markov policies) in the negative model. Finite-horizon sublevel
+compactness gives upward positive value-iteration convergence and exact universally measurable
+stationary optimal policies; under weak transition continuity, lower semicontinuous inf-compactness
+with one-stage finite feasibility (or control-space compactness with closed constraints) upgrades
+these to Borel stationary optimal policies, whereas a countable-state counterexample exhibits
+strict undershoot without compactness. Finally, Suslin's closed subset of the Baire plane with
+non-Borel analytic projection produces Blackwell's bounded, lower semicontinuous, weakly continuous
+model whose optimal cost is non-Borel and which admits an exact universally measurable stationary
+optimal policy yet no Borel policy within error strictly below the maximum discounted cost,
+together with Blackwell's constant-value uniformization equivalence.
 
-This roadmap builds directly on
+This roadmap builds on
 [PolishProbabilityMeasuresAndSemianalyticSelection](../PolishProbabilityMeasuresAndSemianalyticSelection/README.md)
 for Polish probability measures, disintegration, extended-real integration, universally measurable
 kernels and trajectory laws, lower semianalytic preservation, and measurable selection. It verifies
 specialization against [MarkovDecisionProcesses](../MarkovDecisionProcesses/README.md) and
-complements [OptimalControlAndHamiltonJacobi](../OptimalControlAndHamiltonJacobi/README.md),
-[OptimalStopping](../OptimalStopping/README.md), and
-[LinearQuadraticControl](../LinearQuadraticControl/README.md).
+complements [OptimalControlAndHamiltonJacobi](../OptimalControlAndHamiltonJacobi/README.md)
+(continuous-time deterministic control), [OptimalStopping](../OptimalStopping/README.md) (filtered
+stopping problems), and [LinearQuadraticControl](../LinearQuadraticControl/README.md)
+(discrete-time Riccati control).
 
-Layer 1 builds Borel control models, cost extension, one-step operators, the policy hierarchy,
-trajectory laws, extended cost functionals, and Borel almost-everywhere realization; Layer 2 proves
-finite-horizon Bellman recursion, universally measurable and semicontinuous Borel policy theorems,
-and the discrete MDP bridge; Layer 3 develops infinite-horizon positive, negative, and bounded or
-weighted discounted models; Layer 4 proves infinite-horizon near-optimal policy existence,
-inf-compact value iteration, Borel stationary optimality, and the positive value-iteration
-counterexample; and Layer 5 proves Suslin's non-Borel projection and Blackwell's pathology and
-uniformization equivalence.
+1. Layer 1 defines Borel control models, cost extension, one-step operators, the policy hierarchy,
+   trajectory laws, extended costs, and Borel almost-everywhere realization.
+2. Layer 2 proves finite-horizon Bellman recursion, universally measurable and semicontinuous Borel
+   policy theorems, and the discrete MDP bridge.
+3. Layer 3 develops infinite-horizon positive, negative, and bounded or weighted discounted models.
+4. Layer 4 proves infinite-horizon near-optimal policy existence, inf-compact value iteration, Borel
+   stationary optimality, and the positive value-iteration counterexample.
+5. Layer 5 proves Suslin's non-Borel projection and Blackwell's pathology and uniformization
+   equivalence.
 
 ## Conventions
 
@@ -93,10 +98,6 @@ uniformization equivalence.
 ## Layer 1: Borel stochastic control models, universally measurable policies, and trajectory laws
 
 ### 1.1 Borel stochastic control models and one-step DP operators
-
-This section packages the Borel stochastic control model on Polish Borel spaces, connects
-domain-restricted costs on `Γ` to ambient `S × C`, and establishes the algebraic, order, and
-measurability closure properties of the one-step Bellman optimality and evaluation operators.
 
 **Definitions.**
 
@@ -147,9 +148,11 @@ measurability closure properties of the one-step Bellman optimality and evaluati
 - `universallyMeasurable_evalOp` applies `lintegral_universalCompProd`
   (`PolishProbabilityMeasuresAndSemianalyticSelection §2.2`) to the positive and negative parts of
   `M.bellmanArg J`; `bellmanOp_le_evalOp` integrates the `μ x`-a.e. pointwise inequality
-  `M.bellmanOp J x ≤ M.bellmanArg J (x, u)`; `bellmanOp_add_const` uses `erealIntegral_upperAdd`
-  (`PolishProbabilityMeasuresAndSemianalyticSelection §1.3`) on the constant `c` (handling
-  `⊤ + d = ⊤` and `⊥ + d = ⊥`).
+  `M.bellmanOp J x ≤ M.bellmanArg J (x, u)`. For `bellmanOp_add_const`, on each fiber `M.trans p`
+  case-split on `∫⁻ y, (J y).toENNReal ∂(M.trans p) = ∞` (where `∫⁻ (J + c)⁺ = ∞` as well, so both
+  sides equal `⊤`) versus `< ∞` (where `erealIntegral_upperAdd`,
+  `PolishProbabilityMeasuresAndSemianalyticSelection §1.3`, applies to `J` and the finite constant
+  `c`, handling `⊤ + d = ⊤` and `⊥ + d = ⊥`).
 
 *Needs:* PolishProbabilityMeasuresAndSemianalyticSelection §§1.3, 2.1, 2.2, 3.1, 3.2, 3.3, 4.1;
 Mathlib ProbabilityTheory.Kernel, ProbabilityTheory.IsMarkovKernel, MeasureTheory.AnalyticSet.
@@ -161,13 +164,10 @@ Mathlib ProbabilityTheory.Kernel, ProbabilityTheory.IsMarkovKernel, MeasureTheor
 - When `M.cost ≡ 0` and `J = -1_A` for an analytic non-Borel `A ⊆ S`, `M.bellmanOp J` remains lower
   semianalytic even if `M.trans` is deterministic and `M.constraint` is closed.
 - While `bellmanOp_add_const` holds even on empty fibers (since `⊤ + d = ⊤`), `M.nonempty_section`
-  is essential for policy existence and keeps the admissibility hypothesis of `bellmanOp_le_evalOp`
+  is required for policy existence and keeps the admissibility hypothesis of `bellmanOp_le_evalOp`
   non-vacuous at every state.
 
 ### 1.2 Universally measurable, semi-Markov, Markov, stationary, and Borel policies
-
-This section constructs the nested hierarchy of universally measurable policies, deterministic
-constructors, history-conditioning shifts, and the Borel policy predicate.
 
 **Definitions.**
 
@@ -215,15 +215,11 @@ MeasureTheory.AnalyticSet.exists_measurable_uniformization.
 - Because `PolishSpace C` implies `T2Space C` and hence `MeasurableSingletonClass C`, Dirac
   admissibility `Measure.dirac (f x) {u | (x, u) ∉ M.constraint} = 0` holds for any analytic (even
   non-Borel) `M.constraint` by monotonicity against `({f x} : Set C)ᶜ`.
-- Every `UMStationaryPolicy.toUMPolicy` satisfies `π.shift xu = π` at every stage, and
-  `UMMarkovPolicy.toUMPolicy` satisfies `(μ.toUMPolicy).shift xu = μ.shift.toUMPolicy`.
+- Every stationary policy `μ : UMStationaryPolicy M` satisfies `(μ.toUMPolicy).shift xu = μ.toUMPolicy`,
+  and every Markov policy `μ : UMMarkovPolicy M` satisfies
+  `(μ.toUMPolicy).shift xu = μ.shift.toUMPolicy`.
 
 ### 1.3 Trajectory laws, extended cost functionals, and Borel a.e. realization
-
-Using `UMKernel.umCompProd` and `umTrajMeasure`, this section constructs the trajectory probability
-measure of any universally measurable policy, defines finite- and infinite-horizon extended costs,
-proves one-step shift decompositions under Fubini well-posedness, and establishes Borel
-almost-everywhere policy realization.
 
 **Definitions.**
 
@@ -307,10 +303,6 @@ almost-everywhere policy realization.
 
 ### 2.1 Finite-horizon Bellman recursion and universally measurable policies
 
-This section proves the finite-horizon dynamic programming algorithm, deterministic Markov policy
-sufficiency, and existence of universally measurable `ε`-optimal and exact optimal Markov and
-semi-Markov policies.
-
 **Targets.**
 
 1. **Lower semianalyticity, finite-horizon DP algorithm, and deterministic Markov sufficiency**
@@ -348,7 +340,7 @@ semi-Markov policies.
   induction on `N` gives `(M.bellmanOp)^[N] gN ≤ M.finiteCost N gN π` via `finiteCost_succ_eq_shift`
   (§1.3). For the upper bound, `IsLowerSemianalytic.exists_analyticSigmaAlgebra_measurable_eps_optimal`
   (`PolishProbabilityMeasuresAndSemianalyticSelection §4.1`) with tolerances
-  `ε_k = ε / ((N + 1) * max ((M.discount : ℝ) ^ k) 1)` and fallbacks `b_n ≡ -2 ^ n` gives
+  `ε_k = ε / ((N + 1) * max ((M.discount : ℝ) ^ (N - 1 - k)) 1)` and fallbacks `b_n ≡ -2 ^ n` gives
   `analyticSigmaAlgebra S`-measurable selectors `f_{k,n}`; their stagewise geometric mixture
   `∑' n, 2 ^ (-(n + 1)) • Measure.dirac (f_{k,n} x)` yields a randomized Markov kernel hitting `⊥`
   wherever `(M.bellmanOp)^[k+1] gN x = ⊥` and within `ε_k` elsewhere.
@@ -372,7 +364,7 @@ semi-Markov policies.
 - Randomization, semi-Markov dependence, or `⊥`-avoidance cannot be dropped from
   `exists_eps_optimal_det_markov_finiteHorizon`: on `S = [0, 1] ∪ {⋆}`, `C = [0, ∞)`, `N = 2`,
   `α = 1`, `g_2 = 0`, `g(⋆, u) = -u`, `g(x, u) = 0` for `x ≠ ⋆`, moving `x ∈ [0, 1]` to `⋆` w.p.
-  `x` and to absorbing `0` w.p. `1 - x`, we have `J_2^*(x) = ⊥` for all `x ∈ (0, 1]`, yet any
+  `x` and to absorbing `0` w.p. `1 - x`, gives `J_2^*(x) = ⊥` for all `x ∈ (0, 1]`, yet any
   deterministic Markov `(μ_0, μ_1)` achieves `J_2(π, x) = -x · μ_1(⋆) → 0` as `x → 0⁺`.
 - In `exists_optimal_forall_le_iff_attainment_finiteHorizon`, quantifying over all `k ≤ N` is
   necessary: on `S = {0, 1, 2}` with `g_2(0) = g_2(1) = 10`, `g_2(2) = 0`, `0 → 2` and `2 → 2` at
@@ -380,9 +372,6 @@ semi-Markov policies.
   admits an exact optimal policy (`1 → 0 → 2`) even though `J_1^*(1) = 0` is unattained.
 
 ### 2.2 Semicontinuous finite-horizon models and exact Borel Markov policies
-
-Under weak transition continuity and semicontinuity of costs, universal measurability upgrades to
-Borel measurability via `PolishProbabilityMeasuresAndSemianalyticSelection §§1.3, 4.2`.
 
 **Definitions.**
 
@@ -398,13 +387,13 @@ Borel measurability via `PolishProbabilityMeasuresAndSemianalyticSelection §§1
    `LowerSemicontinuous` with on-`Γ` lower bound `∀ p ∈ M.constraint, (c : EReal) ≤ M.cost p` and
    `∀ x, (c : EReal) ≤ gN x`, `IsInfCompact M.constraint M.cost`, and one-stage finite feasibility
    `∀ x, ∃ u, (x, u) ∈ M.constraint ∧ M.cost (x, u) < ⊤`, then every `(M.bellmanOp)^[k] gN` is
-   `LowerSemicontinuous` and an exact Borel-measurable deterministic Markov optimal policy exists.
+   `LowerSemicontinuous` and an exact Borel deterministic Markov optimal policy exists.
 2. **Compact control space lower semicontinuous finite-horizon model**
    (`exists_borel_optimal_markov_of_compactSpace`, Bertsekas–Shreve, Prop. 8.6): if
    `[CompactSpace C]`, `M.IsWeaklyContinuousTrans`, `IsClosed M.constraint`, and `M.cost`, `gN` are
    `LowerSemicontinuous` with on-`Γ` lower bound `∀ p ∈ M.constraint, (c : EReal) ≤ M.cost p` and
    `∀ x, (c : EReal) ≤ gN x`, then every `(M.bellmanOp)^[k] gN` is `LowerSemicontinuous` and an
-   exact Borel-measurable deterministic Markov optimal policy exists.
+   exact Borel deterministic Markov optimal policy exists.
 3. **Upper semicontinuous open-domain finite-horizon model**
    (`exists_borel_eps_optimal_markov_of_isOpen`, Bertsekas–Shreve, Prop. 8.7): if `[Nonempty C]`,
    `M.IsWeaklyContinuousTrans`, `IsOpen M.constraint`, and `M.cost`, `gN` are `UpperSemicontinuous`
@@ -429,7 +418,7 @@ Borel measurability via `PolishProbabilityMeasuresAndSemianalyticSelection §§1
   one-stage Borel minimizer of `(M.constraint, M.cost)` (from `hfin`) yields exact Borel minimizers
   `f_k`. Under `[CompactSpace C]` and `IsClosed M.constraint`,
   `LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace`
-  (`PolishProbabilityMeasuresAndSemianalyticSelection §4.2`) applies directly.
+  (`PolishProbabilityMeasuresAndSemianalyticSelection §4.2`) applies.
 - In target 3, truncating `min (M.cost p) (c : EReal)` preserves global `UpperSemicontinuous` and
   lets `upperSemicontinuous_erealIntegral_probabilityMeasure_prod_of_bddAbove`
   (`PolishProbabilityMeasuresAndSemianalyticSelection §1.3`) and
@@ -450,11 +439,6 @@ Borel measurability via `PolishProbabilityMeasuresAndSemianalyticSelection §§1
   `IsInfCompact` holds vacuously while no Borel policy exists.
 
 ### 2.3 Verification bridge to countable-state finite-action MDPs
-
-This section verifies that specializing `BorelControlModel` to countable discrete states, finite
-discrete actions, and uniformly bounded negated rewards reproduces the finite-horizon trajectory
-laws, returns, and Bellman iterates of `MarkovDecisionProcesses` (`TauCeti.MDP.finiteReturn`,
-`TauCeti.MDP.bellman`, `TauCeti.HistoryPolicy`).
 
 **Definitions.**
 
@@ -578,7 +562,7 @@ via analyticity of the strategic trajectory measures on `S × ProbabilityMeasure
 
 **Checks.**
 
-- In Model `(P)`, `M.bellmanOp J_μ = J_μ` does NOT imply `μ` is optimal: on `S = Unit`, `C = Bool`,
+- In Model `(P)`, `M.bellmanOp J_μ = J_μ` does not imply `μ` is optimal: on `S = Unit`, `C = Bool`,
   `α = 1`, `g((), false) = 0`, `g((), true) = 1`, stationary `μ ≡ true` gives
   `J_μ = ⊤ = M.bellmanOp J_μ`, whereas `J^* = 0` (attained by `false`).
 - Nonnegative solutions to `M.bellmanOp J = J` need not be unique in `(P)`: on `S = Unit`,
@@ -606,7 +590,7 @@ criterion relative to Model `(P)`.
 2. **Unconditional value iteration convergence in `(N)`**
    (`iInf_iterate_bellmanOp_eq_optimalInfiniteCost_of_neg`, Bertsekas–Shreve, Prop. 9.14): for
    `[Nonempty C]` and `M.IsNegativeModel`,
-   `(fun x ↦ ⨅ k : ℕ, (M.bellmanOp)^[k] 0 x) = M.optimalInfiniteCost` unconditionally.
+   `(fun x ↦ ⨅ k : ℕ, (M.bellmanOp)^[k] 0 x) = M.optimalInfiniteCost`.
 3. **Lower semianalyticity, Bellman optimality equation, deterministic Markov sufficiency, and
    greatest-fixed-point characterization in `(N)`**
    (`isLowerSemianalytic_and_bellmanOp_optimalInfiniteCost_of_neg`,
@@ -627,8 +611,8 @@ criterion relative to Model `(P)`.
   monotone convergence to the nonnegative negated partial sums.
 - For `iInf_iterate_bellmanOp_eq_optimalInfiniteCost_of_neg`, commuting two infima gives
   `J^*(x₀) = ⨅ π, ⨅ k, M.finiteCost k 0 π x₀ = ⨅ k, (M.bellmanOp)^[k] 0 x₀` by §2.1, and
-  deterministic Markov sufficiency in §2.1 together with `J(π) ≤ J_k(π)` directly yields
-  deterministic Markov sufficiency in `(N)`.
+  deterministic Markov sufficiency in §2.1 together with `J(π) ≤ J_k(π)` yields deterministic
+  Markov sufficiency in `(N)`.
 - `IsLowerSemianalytic M.optimalInfiniteCost` follows from `IsLowerSemianalytic.iInf`
   (`PolishProbabilityMeasuresAndSemianalyticSelection §3.1`) on `⨅ k, T^k(0)`. Monotonicity gives
   `T(J^*) ≤ ⨅ k, T^{k+1}(0) = J^*`, while `J^* ≤ T(J^*)` pastes `(x₀, u₀)` with an `ε`-optimal
@@ -643,21 +627,16 @@ criterion relative to Model `(P)`.
 
 **Checks.**
 
-- In Model `(N)`, `M.evalOp μ.rule J^* = J^*` is necessary for optimality of `μ` but NOT
+- In Model `(N)`, `M.evalOp μ.rule J^* = J^*` is necessary for optimality of `μ` but not
   sufficient: on `S = Bool`, `C = Bool`, `α = 1`, absorbing `false` with cost `0`, from `true`
-  action `false` stays at `true` at cost `0` and action `true` jumps to `false` at cost `-1`, we
-  have `J^*(true) = -1`, `J^*(false) = 0`, and `μ ≡ false` satisfies `T_μ(J^*) = J^*` while
+  action `false` stays at `true` at cost `0` and action `true` jumps to `false` at cost `-1`, which
+  gives `J^*(true) = -1`, `J^*(false) = 0`, and `μ ≡ false` satisfies `T_μ(J^*) = J^*` while
   `J_μ(true) = 0 > -1`.
-- Compact control space and continuous bounded cost in `(N)` do NOT guarantee an optimal policy when
+- Compact control space and continuous bounded cost in `(N)` do not guarantee an optimal policy when
   `α = 1`: on `S = Option ℕ`, `C = Bool`, stopping at `some n` yields `-(1 - 2 ^ (-(n + 1)))` and
   continuing moves `some n → some (n + 1)` at cost `0`; `J^*(some n) = -1` is unattained.
 
 ### 3.3 Discounted Borel models `(D)` — bounded and weighted-norm Banach contractions
-
-This section proves pointwise-limit closure of lower semianalytic functions, develops bounded and
-weighted-norm discounted Borel models via Banach's contraction principle on the complete metric
-space of weighted lower semianalytic functions, and verifies infinite-horizon agreement with
-`MarkovDecisionProcesses`.
 
 **Definitions.**
 
@@ -690,8 +669,8 @@ space of weighted lower semianalytic functions, and verifies infinite-horizon ag
    `isOptimal_stationary_iff_of_weightedDiscounted`, Bertsekas–Shreve, Ch. 9): `M.optimalInfiniteCost`
    is lower semianalytic, `w`-bounded by `B / (1 - α · β)`, equals the infimum over deterministic
    universally measurable Markov policies, is the unique `w`-bounded universally measurable fixed
-   point of `M.bellmanOp`, enjoys geometric value-iteration convergence at rate `(α · β)^k`, and in
-   every weighted discounted model satisfies `J_μ = J^* ↔ T_μ(J^*) = J^* ↔ T(J_μ) = J_μ`.
+   point of `M.bellmanOp`, satisfies geometric value-iteration convergence at rate `(α · β)^k`, and
+   in every weighted discounted model satisfies `J_μ = J^* ↔ T_μ(J^*) = J^* ↔ T(J_μ) = J_μ`.
 3. **Infinite-horizon discrete MDP verification bridge**
    (`BorelControlModel.infiniteCost_ofDiscreteMDP_eq_neg_expectedReturn`,
    `BorelControlModel.optimalInfiniteCost_ofDiscreteMDP_eq_neg_optimalValue`): for `γ < 1`,
@@ -702,7 +681,7 @@ space of weighted lower semianalytic functions, and verifies infinite-horizon ag
 
 - `isLowerSemianalytic_of_tendsto` rewrites `g x = ⨅ m : ℕ, ⨆ n ≥ m, f n x` and applies
   `IsLowerSemianalytic.iSup` and `IsLowerSemianalytic.iInf`
-  (`PolishProbabilityMeasuresAndSemianalyticSelection §3.1`), immediately yielding
+  (`PolishProbabilityMeasuresAndSemianalyticSelection §3.1`), yielding
   `isClosed_weightedLowerSemianalytic` since convergence in `lp (fun _ : S ↦ ℝ) ∞` implies pointwise
   convergence of `f_n x * w x`.
 - `memℓp_infty_weightedBellmanOp`, `isLowerSemianalytic_weightedBellmanOp`, and
@@ -713,10 +692,10 @@ space of weighted lower semianalytic functions, and verifies infinite-horizon ag
   the tail bound `(α · β)^N · (B / (1 - α · β)) · w(x₀) → 0`, and selects deterministic stationary
   `ε · w`-optimal policies via `PolishProbabilityMeasuresAndSemianalyticSelection §4.1`
   (`IsLowerSemianalytic.exists_analyticSigmaAlgebra_measurable_eps_optimal`) to obtain deterministic
-  Markov sufficiency. Because `M.evalOp μ.rule`
-  is also an `(α · β)`-contraction on `w`-bounded universally measurable functions, both fixed-point
-  equations uniquely characterize `J_μ = J^*` (`isOptimal_stationary_iff_of_weightedDiscounted`).
-  Setting `w ≡ 1, β = 1` gives the bounded specialization and the discrete MDP bridge via §2.3.
+  Markov sufficiency. Because `M.evalOp μ.rule` is also an `(α · β)`-contraction on `w`-bounded
+  universally measurable functions, both fixed-point equations uniquely characterize `J_μ = J^*`
+  (`isOptimal_stationary_iff_of_weightedDiscounted`). Setting `w ≡ 1, β = 1` gives the bounded
+  specialization and the discrete MDP bridge via §2.3.
 
 *Needs:* §1.3, §2.1, §2.3; PolishProbabilityMeasuresAndSemianalyticSelection §§1.3, 3.1, 3.2, 3.3,
 4.1; Mathlib ContractingWith.fixedPoint, lp; Tau Ceti TauCeti.MDP.expectedReturn,
@@ -734,10 +713,6 @@ TauCeti.MDP.optimalValue.
 
 ### 4.1 Universally measurable `ε`-optimal policies in `(P)`, `(N)`, and `(D)`
 
-This section establishes infinite-horizon universally measurable `ε`-optimal policy existence across
-Models `(P)`, `(N)`, and `(D)`, isolating the structural boundary between stationary, Markov, and
-semi-Markov policies.
-
 **Targets.**
 
 1. **Model `(P)` nonstationary Markov and discounted-`(P)` stationary `ε`-optimal policies**
@@ -749,12 +724,11 @@ semi-Markov policies.
      (`exists_eps_optimal_det_stationary_of_pos_lt_one`).
 2. **Model `(N)` semi-Markov and `p`-Markov `ε`-optimal policies** (Bertsekas–Shreve, Prop. 9.20;
    Strauch, 1966, Thms. 7.1 and 8.1): for `[Nonempty C]`, `M.IsNegativeModel`, and `ε > 0`,
-   - unconditionally for arbitrary `α ≥ 0`, there exists a randomized universally measurable
-     semi-Markov `ε`-optimal policy attaining `⊥` wherever `J^* = ⊥`
-     (`exists_eps_optimal_semiMarkov_of_neg`);
-   - unconditionally for any Borel fallback `b : S → ℝ`, there exists a deterministic universally
-     measurable semi-Markov policy achieving `≤ J^*(x) + ε` where `J^*(x) ≠ ⊥` and `≤ b x` where
-     `J^*(x) = ⊥` (`exists_eps_optimal_det_semiMarkov_of_neg`);
+   - for arbitrary `α ≥ 0`, there exists a randomized universally measurable semi-Markov `ε`-optimal
+     policy attaining `⊥` wherever `J^* = ⊥` (`exists_eps_optimal_semiMarkov_of_neg`);
+   - for any Borel fallback `b : S → ℝ`, there exists a deterministic universally measurable
+     semi-Markov policy achieving `≤ J^*(x) + ε` where `J^*(x) ≠ ⊥` and `≤ b x` where `J^*(x) = ⊥`
+     (`exists_eps_optimal_det_semiMarkov_of_neg`);
    - for any initial law `p : ProbabilityMeasure S`, there exists a deterministic universally
      measurable Markov `p`-`ε`-optimal policy (`exists_p_eps_optimal_det_markov_of_neg`).
 3. **Model `(D)` stationary `analyticSigmaAlgebra`-measurable `ε`-optimal policies**
@@ -775,19 +749,21 @@ semi-Markov policies.
 - In Model `(N)`, `⨅ k, T^k(0) = J^*` (§3.2) partitions `S` into universally measurable level sets
   according to the least horizon `N(x₀)` where `(T^{N(x₀)} 0)(x₀)` approximates `J^*(x₀)` within
   `ε / 2` (or `≤ b(x₀) - 1` on `{J^* = ⊥}`). Running the `N(x₀)`-step deterministic semi-Markov
-  policy of §2.1 (`exists_eps_optimal_det_semiMarkov_finiteHorizon`, Prop. 8.4) on each piece and
-  continuing arbitrarily afterward yields `exists_eps_optimal_det_semiMarkov_of_neg` (since `g ≤ 0`).
-  For `exists_eps_optimal_semiMarkov_of_neg`, choose for each `n : ℕ` a deterministic semi-Markov
-  policy `π_n` achieving `≤ J^*(x₀) + ε` off `{J^* = ⊥}` and `≤ -2^n` on `{J^* = ⊥}`, form the
-  countable trajectory-law mixture `P_{x₀} = ∑' n, 2 ^ (-(n + 1)) • M.trajMeasure π_n.toUMPolicy x₀`,
-  and extract a behavioral randomized semi-Markov policy with the same stage-`k` `(x_k, u_k)`-marginals
-  (uniform Derman–Strauch / Bertsekas–Shreve Prop. 9.1 marginal matching, applying a universal Borel
-  disintegration map `ProbabilityMeasure (S × C) × S → ProbabilityMeasure C` constructed via
-  martingale convergence along a refining countable Borel partition of Polish `S`, Bertsekas–Shreve,
-  Prop. 7.27 and Cor. 7.27.1 and `PolishProbabilityMeasuresAndSemianalyticSelection §1.2`, to the
-  stage-`k` marginal of `P_{x₀}`, patched with an admissible universally measurable selector from
-  §1.2 on the universally measurable null set where admissibility fails). For fixed `p`, monotone
-  convergence chooses one finite horizon `N` so §2.1 gives `exists_p_eps_optimal_det_markov_of_neg`.
+  policy of §2.1 (`exists_eps_optimal_det_semiMarkov_finiteHorizon`, Prop. 8.4) with tolerance
+  `min (ε / 2) 1` and fallback `b` on each piece and continuing arbitrarily afterward yields
+  `exists_eps_optimal_det_semiMarkov_of_neg` (since `g ≤ 0`). For
+  `exists_eps_optimal_semiMarkov_of_neg`, choose for each `n : ℕ` a deterministic semi-Markov
+  policy `π_n` achieving `≤ J^*(x₀) + ε` off `{J^* = ⊥}` and `≤ -2^n` on `{J^* = ⊥}`, and form the
+  countable trajectory-law mixture `P_{x₀} = ∑' n, 2 ^ (-(n + 1)) • M.trajMeasure π_n.toUMPolicy x₀`.
+  Uniform Derman–Strauch / Bertsekas–Shreve Prop. 9.1 marginal matching extracts a behavioral
+  randomized semi-Markov policy with the same stage-`k` `(x_k, u_k)`-marginals: apply a universal
+  Borel disintegration map `ProbabilityMeasure (S × C) × S → ProbabilityMeasure C` (constructed via
+  martingale convergence along a refining countable Borel partition of Polish `S`; Bertsekas–Shreve,
+  Prop. 7.27 and Cor. 7.27.1; `PolishProbabilityMeasuresAndSemianalyticSelection §1.2`) to the
+  stage-`k` marginal of `P_{x₀}`, patching with an admissible universally measurable selector from
+  §1.2 on the universally measurable null set where admissibility fails. For any initial law `p`,
+  monotone convergence chooses one finite horizon `N` so §2.1 gives
+  `exists_p_eps_optimal_det_markov_of_neg`.
 - In weighted Model `(D)`, since `1 ≤ w x`, applying
   `IsLowerSemianalytic.exists_analyticSigmaAlgebra_measurable_eps_optimal`
   (`PolishProbabilityMeasuresAndSemianalyticSelection §4.1`) with constant tolerance `(1 - (M.discount * β : ℝ)) * ε > 0` (or `(1 - (M.discount : ℝ)) * ε` when `α < 1`)
@@ -805,22 +781,17 @@ semi-Markov policies.
 - In Model `(N)` with `α = 1`, additive `ε`-optimal deterministic stationary policies fail in
   general (Ornstein, 1969): on `S = Option ℕ` with absorbing `none`, `g(some n, stop) = -(n : ℝ)`
   jumping to `none`, and `g(some n, go) = 0` moving to `some (n + 1)` w.p. `(n + 1) / (n + 2)` and
-  to `none` w.p. `1 / (n + 2)`, we have `J^*(some n) = -(n + 1)`, yet every deterministic stationary
+  to `none` w.p. `1 / (n + 2)`, giving `J^*(some n) = -(n + 1)`, yet every deterministic stationary
   policy incurs error at least `1` at some state (either never stopping from some `N`, incurring `0`,
   or stopping at some `n`, incurring `-n = J^*(some n) + 1`).
 - In Model `(N)`, even randomized stationary `ε`-optimal policies fail when `0 < α < 1` and `J^*`
   is finite everywhere: on `S = Option ℕ`, `C = Bool`, `α = 1 / 2`, `none` absorbing (`g = 0`),
   `cont` moving `some n → some (n + 1)` at cost `0`, and `stop` moving `some n → none` at cost
-  `-2^n (1 - (n + 1)⁻¹)`, we have `J^*(some n) = -2^n ∈ ℝ`; any stationary policy stopping at
+  `-2^n (1 - (n + 1)⁻¹)`, so `J^*(some n) = -2^n ∈ ℝ`; any stationary policy stopping at
   `some n` w.p. `p_n` with `J_ν ≤ J^* + 1 / 2` must satisfy `p_n ≤ (n + 1) / 2^(n + 1)` (summable),
   forcing `J_ν(some n₀) ≥ -(1 / 4) 2^{n₀} > -2^{n₀} + 1 / 2` for large `n₀`.
 
 ### 4.2 Inf-compact value iteration convergence in `(P)` and exact Borel stationary policies
-
-This section proves value-iteration convergence in Model `(P)` under compactness, upgrades
-stationary optimal and near-optimal policies to Borel measurability under semicontinuity and
-inf-compactness, and exhibits the countable-state counterexample where value iteration fails in `(P)`
-without compactness.
 
 **Definitions.**
 
@@ -842,8 +813,8 @@ without compactness.
    either (`IsInfCompact M.constraint M.cost` and one-stage finite feasibility
    `∀ x, ∃ u, (x, u) ∈ M.constraint ∧ M.cost (x, u) < ⊤`) or (`[CompactSpace C]` and
    `IsClosed M.constraint`), value iteration converges upward to `M.optimalInfiniteCost`,
-   `M.optimalInfiniteCost` is `LowerSemicontinuous`, and an exact Borel-measurable deterministic
-   stationary optimal policy exists.
+   `M.optimalInfiniteCost` is `LowerSemicontinuous`, and an exact Borel deterministic stationary
+   optimal policy exists.
 3. **Exact and `ε`-optimal Borel stationary policies in semicontinuous bounded `(D)`**
    (`exists_borel_stationary_optimal_of_discountedBounded_infCompact`,
    `exists_borel_eps_optimal_stationary_of_discountedBounded_isOpen`): for
@@ -879,7 +850,7 @@ without compactness.
   with the one-stage Borel minimizer of `M.cost` on `{J^* = ⊤}` extracts a Borel stationary `f`
   with `T_f(J^*) = J^*`, optimal by Prop. 9.12 (§3.1); in the compact case,
   `LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace`
-  (`PolishProbabilityMeasuresAndSemianalyticSelection §4.2`) applies directly.
+  (`PolishProbabilityMeasuresAndSemianalyticSelection §4.2`) applies.
 - In bounded `(D)`, truncating `max (M.cost p) (-B)` (resp. `min (M.cost p) B`) preserves global
   lower (resp. upper) semicontinuity without changing `M.bellmanOp`, keeping `J^*` in the closed
   semicontinuous subspace of `lp (fun _ : S ↦ ℝ) ∞`, where
@@ -899,16 +870,11 @@ Mathlib IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed, lower
 - For bounded `(D)` with compact `C` and closed `M.constraint`, `LowerSemicontinuous M.cost`
   implies `IsInfCompact M.constraint M.cost`, so
   `exists_borel_stationary_optimal_of_discountedBounded_infCompact` covers compact control spaces
-  without a separate compactness theorem.
+  as a special case.
 
 ## Layer 5: Measurability pathologies — Blackwell's counterexample
 
 ### 5.1 Non-Borel analytic projections and Blackwell's counterexample
-
-This section constructs Suslin's diagonal closed subset of the Baire plane with non-Borel analytic
-projection and proves Blackwell's counterexample together with its constant-value uniformization
-equivalence, demonstrating that universal measurability and semianalyticity are mathematically
-indispensable even for bounded, lower semicontinuous, weakly continuous Borel control models.
 
 **Definitions.**
 
@@ -932,11 +898,10 @@ indispensable even for bounded, lower semicontinuous, weakly continuous Borel co
    `blackwellModel_pathology`, Blackwell, 1965, Example 2; Bertsekas–Shreve, §§7.6 and 9.1): for
    any Borel `B ⊆ S × C` with `¬ MeasurableSet (Prod.fst '' B)` and any `α : ℝ≥0` with `α < 1`
    (in particular `blackwellModel α`, which also satisfies `LowerSemicontinuous M.cost`), the model
-   is simultaneously `IsPositiveModel`, `IsDiscountedBoundedModel 1`, and `IsWeaklyContinuousTrans`,
-   yet:
+   satisfies `IsPositiveModel`, `IsDiscountedBoundedModel 1`, and `IsWeaklyContinuousTrans`, yet:
    - `M.optimalInfiniteCost` is `IsLowerSemianalytic`, while neither `M.optimalFiniteCost 1 0` nor
      `M.optimalInfiniteCost` is Borel measurable;
-   - for every `0 < ε < (1 - (α : ℝ))⁻¹`, NO Borel policy `π : UMPolicy M` (`π.IsBorel`, even
+   - for every `0 < ε < (1 - (α : ℝ))⁻¹`, no Borel policy `π : UMPolicy M` (`π.IsBorel`, even
      randomized and history-dependent) satisfies `∀ x, M.infiniteCost π x ≤ M.optimalInfiniteCost x + ε`;
    - there exists an exact optimal deterministic stationary policy measurable for
      `analyticSigmaAlgebra S` (hence universally measurable).
@@ -982,37 +947,39 @@ MeasureTheory.AnalyticSet.exists_measurable_uniformization.
   policies fail; the bound `ε < (1 - (α : ℝ))⁻¹` is sharp because any constant Borel policy achieves
   cost `≤ (1 - (α : ℝ))⁻¹` everywhere.
 - Despite admitting no pointwise Borel `ε`-optimal policy for `0 < ε < (1 - α)⁻¹`,
-  `blackwellModel α` admits for every fixed initial probability measure `p` a Borel `p`-optimal
-  policy by `exists_borel_policy_eq_trajMeasureInit` (§1.3).
+  `blackwellModel α` admits for every initial probability measure `p` a Borel `p`-optimal policy by
+  `exists_borel_policy_eq_trajMeasureInit` (§1.3).
 - Unlike `indicatorIdentityModel_pathology` (where `M.optimalInfiniteCost` itself is non-Borel),
   instantiating `indicatorIdentityModel_exists_borelMarkovPolicy_iff_uniformization` on a Borel set
   `B ⊆ (ℕ → ℕ) × (ℕ → ℕ)` with full projection admitting no Borel uniformizer (Blackwell, 1965,
-  Example 2; Kechris, Thm. 18.17) yields a Borel control model whose optimal cost
+  Example 2; Kechris, Ex. 18.17) yields a Borel control model whose optimal cost
   `M.optimalInfiniteCost ≡ 0` is constant and Borel measurable yet admits no deterministic Borel
-  Markov `ε`-optimal policy for `0 < ε < 1`; stating the equivalence for deterministic Borel Markov
-  policies gives an elementary stage-`0` proof without invoking measure-section Borel uniformization
-  (Kechris, Cor. 18.7).
+  Markov `ε`-optimal policy for `0 < ε < 1`. For deterministic Borel Markov policies, any stage-`0`
+  miss costs `1 > ε` and reduces `ε`-optimality to stage-`0` membership `(x, f 0 x) ∈ B` (whereas
+  the randomized Borel counterpart relies on measure-section uniformization, Kechris, Cor. 18.7).
 
 ## Worked examples
 
 1. **Unbounded nonnegative inventory control on Polish spaces (Models `(P)` and `(D)`).** Let
    `S = ℝ` (inventory), `C = [0, ∞)` (order quantity), `M.constraint = {(x, u) | 0 ≤ x + u}`
    (closed), `M.trans (x, u) = (ν : Measure ℝ).map (fun w ↦ x + u - w)` for a demand law
-   `ν : ProbabilityMeasure ℝ` (weakly continuous), and `M.cost (x, u) = c · u + h · max (x + u) 0 + p · max (-(x + u)) 0`
-   with `c > 0, h > 0, p > 0` (continuous, nonnegative, coercive in `u`, with finite one-stage
-   feasible cost). Then `M` satisfies `IsPositiveModel`, `IsInfCompact M.constraint M.cost`, and
-   one-stage finite feasibility, so §4.2 (`exists_borel_stationary_optimal_of_pos_infCompact`) proves
-   that value iteration `T^k(0)` converges upward to a lower semicontinuous `J^*` and yields an
-   exact Borel-measurable deterministic stationary optimal ordering rule (and under `α < 1` with
-   finite first demand moment, `w(x) = 1 + |x|` also places `M` in `IsWeightedDiscountedModel`).
+   `ν : ProbabilityMeasure ℝ` (weakly continuous), and `M.cost (x, u) = c · u + h · (x + u)` with
+   `c > 0, h > 0` (continuous, nonnegative, coercive in `u`, with finite one-stage feasible cost).
+   Then `M` satisfies `IsPositiveModel`, `IsInfCompact M.constraint M.cost`, and one-stage finite
+   feasibility, so §4.2 (`exists_borel_stationary_optimal_of_pos_infCompact`) proves that value
+   iteration `T^k(0)` converges upward to a lower semicontinuous `J^*` and yields an exact Borel
+   deterministic stationary optimal ordering rule (if orders are instead capped at `C = [0, u_max]`
+   on `M.constraint = Set.univ` with backorder cost `p · max (-(x + u)) 0` (`p > 0`) and finite
+   `E|W|`, choosing `K ≥ 1` with `α · (1 + (u_max + E|W|) / K) < 1` places `M` in
+   `IsWeightedDiscountedModel` for `w(x) = K + |x|` for any `α < 1`).
 2. **Unbounded negative total-cost stopping on Polish spaces (Model `(N)`).** Let `S = ℝ × Bool`
    with absorbing `(x, false)`, `C = Bool`, `α = 1`, `M.cost ((x, true), true) = -f x` for a
-   nonnegative lower semicontinuous reward `f : ℝ → [0, ∞]` (stopping) and `0` for continuing under
-   a Borel Markov kernel `q : Kernel ℝ ℝ`. Then `M.IsNegativeModel` holds; by §3.2, value iteration
-   `T^k(0) ↓ J^*` converges unconditionally, `J^*` is lower semianalytic and solves
-   `M.bellmanOp J^* = J^*`, a stationary stopping rule `μ` is optimal iff `M.bellmanOp J_μ = J_μ`,
-   and §4.1 constructs universally measurable semi-Markov `ε`-optimal stopping rules everywhere even
-   when no optimal stopping rule exists.
+   nonnegative Borel (or lower semicontinuous) reward `f : ℝ → [0, ∞]` (stopping), with cost `0` at
+   absorbing `(x, false)` and on continuation under a Borel Markov kernel `q : Kernel ℝ ℝ`. Then
+   `M.IsNegativeModel` holds; by §3.2, value iteration `T^k(0) ↓ J^*` converges, `J^*` is lower
+   semianalytic and solves `M.bellmanOp J^* = J^*`, a stationary stopping rule `μ` is optimal iff
+   `M.bellmanOp J_μ = J_μ`, and §4.1 constructs universally measurable semi-Markov `ε`-optimal
+   stopping rules everywhere even when no optimal stopping rule exists.
 
 ## Downstream consumers
 
@@ -1026,40 +993,30 @@ MeasureTheory.AnalyticSet.exists_measurable_uniformization.
   equations and inequalities via the vanishing-discount limit `α ↑ 1` consumes the discounted Borel
   value function, lower semicontinuity, and Borel stationary optimal policies of §§3.3 and 4.2.
 - **Zero-sum Borel stochastic games and risk-sensitive control:** Borel-space Shapley operators and
-  multiplicative / risk-sensitive dynamic programming build directly on the universally measurable
-  policy hierarchy, trajectory laws, and strategic-measure analyticity of Layers 1 and 3.
+  multiplicative / risk-sensitive dynamic programming build on the universally measurable policy
+  hierarchy, trajectory laws, and strategic-measure analyticity of Layers 1 and 3.
 - **Stochastic shortest path and transient undiscounted control:** positive and negative
   undiscounted (`α = 1`) total-cost problems on uncountable state spaces consume Models `(P)` and
-  `(N)` directly from §§3.1–3.2 and Layer 4.
+  `(N)` from §§3.1–3.2 and Layer 4.
 
 ## Scope and ownership
 
 This roadmap is complete when every target in Layers 1–5 is proved in Tau Ceti at the stated
-generality, every owned definition and structure carries its stated API and instances, and every
-target theorem in `Suggested.lean` is discharged without `sorry`.
+generality with its stated API and instances.
 
 **Owned here.**
 
-- **Layer 1 (§§1.1–1.3):** Borel stochastic control models, domain-restricted cost extension,
-  one-step Bellman and evaluation operators, the nested universally measurable policy hierarchy and
-  Borel predicate, universally measurable trajectory laws, extended finite- and infinite-horizon
-  cost functionals, Fubini well-posedness conditions, and Borel almost-everywhere policy realization.
-- **Layer 2 (§§2.1–2.3):** Finite-horizon Bellman recursion and deterministic Markov sufficiency,
-  universally measurable Markov and semi-Markov `ε`-optimal and exact optimal policy theorems
-  (Bertsekas–Shreve, Props. 8.2–8.5), weakly continuous semicontinuous and inf-compact Borel Markov
-  policy theorems (Props. 8.6–8.7), and the countable-state discrete MDP verification bridge.
-- **Layer 3 (§§3.1–3.3):** Strategic-measure analyticity, infinite-horizon positive `(P)`, negative
-  `(N)`, and bounded or weighted-norm discounted `(D)` models, Bellman optimality equations,
-  extremal and unique fixed-point characterizations, dual stationary optimality criteria, pointwise
-  lower-semianalytic limit closure, and the infinite-horizon discrete MDP bridge.
-- **Layer 4 (§§4.1–4.2):** Infinite-horizon universally measurable Markov, semi-Markov, and
-  stationary `ε`-optimal policies across `(P)`, `(N)`, and `(D)` (Props. 9.19–9.20), finite-horizon
-  sublevel compactness and value-iteration convergence in `(P)` (Prop. 9.17), exact and `ε`-optimal
-  Borel stationary policies in semicontinuous `(P)` and `(D)`, and the non-compact `(P)`
-  value-iteration failure counterexample.
-- **Layer 5 (§5.1):** Suslin's diagonal closed subset of the Baire plane with non-Borel analytic
-  projection, Blackwell's parametric and Baire-space measurability pathology, and Blackwell's
-  constant-value Borel uniformization equivalence.
+This roadmap owns the Borel-space discrete-time stochastic dynamic programming theory of
+`§§1.1–5.1`: Polish Borel control models, domain-restricted cost extension, one-step Bellman and
+evaluation operators, the nested universally measurable and Borel policy hierarchy, trajectory
+laws, extended costs, and Borel a.e. realization (Layer 1); finite-horizon DP recursion,
+universally measurable and semicontinuous/inf-compact Borel policy theorems, and the discrete
+`TauCeti.MDP` bridge (Layer 2); infinite-horizon positive `(P)`, negative `(N)`, and bounded or
+weighted-norm discounted `(D)` models with stationary optimality criteria (Layer 3); universally
+measurable near-optimal policies, compact-sublevel / inf-compact positive value iteration, Borel
+stationary policies, and the non-compact `(P)` counterexample (Layer 4); and Suslin's non-Borel
+projection with Blackwell's measurability pathology and uniformization equivalence (Layer 5;
+Bertsekas–Shreve, Chs. 8–9; Blackwell, 1965).
 
 **Not owned here.**
 
@@ -1068,7 +1025,7 @@ target theorem in `Suggested.lean` is discharged without `sorry`.
   `analyticSigmaAlgebra`, `UMKernel`, `umTrajMeasure`, `IsLowerSemianalytic`, `partialInf`,
   `bellmanInf`, `IsInfCompact`, and all measurable selection theorems belong to
   [PolishProbabilityMeasuresAndSemianalyticSelection](../PolishProbabilityMeasuresAndSemianalyticSelection/README.md)
-  and are consumed directly without duplication.
+  and are consumed without duplication.
 - **Countable-state MDPs and reinforcement learning:** Policy iteration, finite-state linear
   programming, asynchronous stochastic approximation, Q-learning, and TD(0) on countable state
   spaces with finite actions belong to
@@ -1127,14 +1084,16 @@ target theorem in `Suggested.lean` is discharged without `sorry`.
   `IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`, `lowerSemicontinuous_iSup`,
   `Denumerable`, `Denumerable.ofNat`.
 - **Measures, Giry monad, kernels, and Ionescu–Tulcea**
-  (`Mathlib/MeasureTheory/Measure/Dirac/Def.lean`, `Mathlib/MeasureTheory/Measure/GiryMonad.lean`,
+  (`Mathlib/MeasureTheory/Measure/Dirac/Def.lean`,
+  `Mathlib/MeasureTheory/Measure/DiracProba.lean`,
+  `Mathlib/MeasureTheory/Measure/GiryMonad.lean`,
   `Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean`, `Mathlib/MeasureTheory/Measure/Trim.lean`,
   `Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean`, `Mathlib/Probability/Kernel/Defs.lean`,
   `Mathlib/Probability/Kernel/Basic.lean`,
   `Mathlib/Probability/Kernel/Composition/{MapComap,CompProd,MeasureCompProd}.lean`,
   `Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean`): `MeasureTheory.Measure.dirac`,
-  `MeasureTheory.Measure.measurable_dirac`, `MeasureTheory.toMeasurable`,
-  `MeasureTheory.Measure.trim`, `MeasureTheory.trim_measurableSet_eq`,
+  `MeasureTheory.diracProba`, `MeasureTheory.Measure.measurable_dirac`,
+  `MeasureTheory.toMeasurable`, `MeasureTheory.Measure.trim`, `MeasureTheory.trim_measurableSet_eq`,
   `MeasureTheory.ProbabilityMeasure`, `ProbabilityTheory.Kernel`,
   `ProbabilityTheory.IsMarkovKernel`, `ProbabilityTheory.Kernel.deterministic`,
   `ProbabilityTheory.Kernel.comap`, `ProbabilityTheory.Kernel.compProd`,
@@ -1158,19 +1117,19 @@ target theorem in `Suggested.lean` is discharged without `sorry`.
 - **Discrete Markov decision processes (verification bridge targets)**
   (`TauCeti/Probability/MDP/{Basic,Bellman,FiniteHorizon,HistoryPolicy,Return,Trajectory}.lean`):
   `TauCeti.MDP`, `TauCeti.HistoryPolicy`, `TauCeti.HistoryPolicy.trajLaw`,
-  `TauCeti.MDP.finiteReturn`, `TauCeti.MDP.expectedReturn`, `TauCeti.MDP.bellman`,
-  `TauCeti.MDP.optimalValue`, `TauCeti.MDP.finiteReturn_zero`.
+  `TauCeti.MDP.finiteReturn`, `TauCeti.MDP.iSup_finiteReturn`, `TauCeti.MDP.expectedReturn`,
+  `TauCeti.MDP.bellman`, `TauCeti.MDP.optimalValue`, `TauCeti.MDP.finiteReturn_zero`.
 
 ## References
 
 - D. P. Bertsekas and S. E. Shreve, *Stochastic Optimal Control: The Discrete-Time Case*,
   Mathematics in Science and Engineering, vol. 139, Academic Press, New York, 1978 (reprinted by
   Athena Scientific, Belmont, MA, 1996). Used: Chs. 3–6 (positive and negative dynamic programming
-  foundations); Ch. 7 (Prop. 7.37, §7.6, Prop. 7.46, Lem. 7.30, Props. 7.47–7.48, Prop. 7.50);
-  Ch. 8 — §8.1 (model, policies, cost functionals, Prop. 8.1), §8.2 (Props. 8.2–8.5, Cor. 8.3.1),
-  §8.3 (Props. 8.6–8.7); Ch. 9 — §§9.1–9.3 (infinite-horizon models `(P)`, `(N)`, `(D)`, Prop. 9.1,
-  strategic measures Props. 9.3–9.5), §9.4 (Props. 9.8, 9.10–9.13, Cor. 9.12.1), §9.5 (Props. 9.14,
-  9.17, value-iteration counterexample), §9.6 (Props. 9.19–9.20).
+  foundations); Ch. 7 (Prop. 7.27, Cor. 7.27.1, Prop. 7.37, §7.6, Prop. 7.46, Lem. 7.30,
+  Props. 7.47–7.48, Prop. 7.50); Ch. 8 — §8.1 (model, policies, cost functionals, Prop. 8.1), §8.2
+  (Props. 8.2–8.5, Cor. 8.3.1), §8.3 (Props. 8.6–8.7); Ch. 9 — §§9.1–9.3 (infinite-horizon models
+  `(P)`, `(N)`, `(D)`, Prop. 9.1, strategic measures Props. 9.3–9.5), §9.4 (Props. 9.8, 9.10–9.13,
+  Cor. 9.12.1), §9.5 (Props. 9.14, 9.17, value-iteration counterexample), §9.6 (Props. 9.19–9.20).
 - D. Blackwell, *Discounted dynamic programming*, Annals of Mathematical Statistics **36** (1965),
   no. 1, 226–235. Used: §2 and Example 2, pp. 227–233 (non-Borel optimal value, non-existence of
   Borel `ε`-optimal policies, and constant-value uniformization equivalence).
@@ -1182,7 +1141,7 @@ target theorem in `Suggested.lean` is discharged without `sorry`.
   (weighted-norm contracting discounted Borel models).
 - A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics, vol. 156,
   Springer-Verlag, New York, 1995. Used: Thm. 14.2, p. 85 (universal analytic set and non-Borel
-  projection of a closed set in `(ℕ → ℕ)²`); Cor. 18.7 and Thm. 18.17, pp. 122–127 (measure-section
+  projection of a closed set in `(ℕ → ℕ)²`); Cor. 18.7 and Ex. 18.17, pp. 122–127 (measure-section
   uniformization and Borel sets without Borel uniformization); §22.B (inseparable disjoint
   coanalytic sets).
 - D. Ornstein, *On the existence of stationary optimal strategies*, Proceedings of the American

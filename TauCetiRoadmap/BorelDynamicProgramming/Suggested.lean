@@ -13,13 +13,12 @@ public import TauCetiRoadmap.PolishProbabilityMeasuresAndSemianalyticSelection.S
 # Borel-space discrete-time stochastic dynamic programming: target signatures
 
 **This file is not the roadmap and is not an exhaustive checklist.** The definitive specification is
-`README.md`. These declarations give Lean 4 target signatures against the pinned Mathlib, Tau Ceti,
-and `PolishProbabilityMeasuresAndSemianalyticSelection` libraries for the definitions, instances,
-and headline theorems of Layers 1–5; discharging the statements here finishes neither a layer nor
-the roadmap.
+`README.md`. These declarations give Lean 4 target signatures against Mathlib, Tau Ceti, and
+`PolishProbabilityMeasuresAndSemianalyticSelection` for the definitions, instances, and headline
+theorems of Layers 1–5; discharging the statements here finishes neither a layer nor the roadmap.
 
-Consumed Mathlib, Tau Ceti, and upstream roadmap declarations are listed in `README.md` under Exact
-supplier contracts.
+Consumed Mathlib, Tau Ceti, and `PolishProbabilityMeasuresAndSemianalyticSelection` declarations
+are listed in `README.md` under Exact supplier contracts.
 -/
 
 @[expose] public section
@@ -56,9 +55,8 @@ theorem isLowerSemianalytic_extendCost_iff {S : Type u} {C : Type v}
     IsLowerSemianalytic (extendCost Γ g₀) ↔ IsLowerSemianalytic g₀ := by
   sorry
 
-/-- §1.1: discrete-time Borel stochastic control model on Polish Borel `S, C` with analytic
-constraint `constraint ⊆ S × C` having nonempty sections, Borel Markov kernel `trans`, lower
-semianalytic `cost`, and `discount : ℝ≥0` (Bertsekas–Shreve, §8.1 and §9.1). -/
+/-- §1.1: discrete-time Borel stochastic control model on Polish Borel `S, C`
+(Bertsekas–Shreve, §8.1 and §9.1). -/
 structure BorelControlModel (S : Type u) (C : Type v)
     [TopologicalSpace S] [PolishSpace S] [MeasurableSpace S] [BorelSpace S]
     [TopologicalSpace C] [PolishSpace C] [MeasurableSpace C] [BorelSpace C] where
@@ -111,8 +109,8 @@ theorem bellmanOp_eq_partialInf_bellmanArg (M : BorelControlModel S C) (J : S �
     M.bellmanOp J = partialInf M.constraint (M.bellmanArg J) :=
   rfl
 
-/-- §1.1: on a deterministic universally measurable kernel `f : S → C`, `M.evalOp` reduces to
-`M.detEvalOp`. -/
+/-- §1.1: `M.evalOp` on the deterministic kernel of a universally measurable `f : S → C` equals
+`M.detEvalOp f`. -/
 theorem evalOp_deterministic_eq_detEvalOp (M : BorelControlModel S C)
     (f : S → C) (hf : UniversallyMeasurable f) (J : S → EReal) :
     M.evalOp (@Kernel.deterministic S C (universallyMeasurableSpace mS) mC f hf) J =
@@ -770,8 +768,8 @@ theorem exists_optimal_forall_le_iff_attainment_finiteHorizon (M : BorelControlM
 def IsWeaklyContinuousTrans (M : BorelControlModel S C) : Prop :=
   Continuous (fun p : S × C ↦ M.trans.probabilityMeasure p)
 
-/-- §2.2: inf-compact LSC finite-horizon model: lower semicontinuity of `T^k gN` and exact Borel
-deterministic Markov optimal policy (Bertsekas–Shreve, Prop. 8.6;
+/-- §2.2: inf-compact lower semicontinuous finite-horizon model: lower semicontinuity of `T^k gN`
+and exact Borel deterministic Markov optimal policy (Bertsekas–Shreve, Prop. 8.6;
 Feinberg–Kasyanov–Zadoianchuk, Thm. 2.1). -/
 theorem exists_borel_optimal_markov_of_infCompact (M : BorelControlModel S C)
     (hcont : M.IsWeaklyContinuousTrans)
@@ -789,9 +787,8 @@ theorem exists_borel_optimal_markov_of_infCompact (M : BorelControlModel S C)
             hfeas).toUMPolicy x = M.optimalFiniteCost N gN x := by
   sorry
 
-/-- §2.2: compact control space lower semicontinuous finite-horizon model: lower semicontinuity of
-every `T^k gN` and existence of an exact Borel deterministic Markov optimal policy
-(Bertsekas–Shreve, Prop. 8.6). -/
+/-- §2.2: compact-control lower semicontinuous finite-horizon model: lower semicontinuity of
+`T^k gN` and exact Borel deterministic Markov optimal policy (Bertsekas–Shreve, Prop. 8.6). -/
 theorem exists_borel_optimal_markov_of_compactSpace (M : BorelControlModel S C) [CompactSpace C]
     (hcont : M.IsWeaklyContinuousTrans) (hclosed : IsClosed M.constraint)
     (hlsc_c : LowerSemicontinuous M.cost) (N : ℕ) {gN : S → EReal}
@@ -806,9 +803,9 @@ theorem exists_borel_optimal_markov_of_compactSpace (M : BorelControlModel S C) 
             hfeas).toUMPolicy x = M.optimalFiniteCost N gN x := by
   sorry
 
-/-- §2.2: upper semicontinuous open-domain finite-horizon model: upper semicontinuity of every
-`T^k gN` and existence of a Borel randomized Markov `ε`-optimal policy (and deterministic Borel
-Markov when `⊥` is avoided; Bertsekas–Shreve, Prop. 8.7). -/
+/-- §2.2: upper semicontinuous open-domain finite-horizon model: upper semicontinuity of `T^k gN`
+and Borel Markov `ε`-optimal policies (deterministic if `⊥` is avoided; Bertsekas–Shreve,
+Prop. 8.7). -/
 theorem exists_borel_eps_optimal_markov_of_isOpen (M : BorelControlModel S C) [Nonempty C]
     (hcont : M.IsWeaklyContinuousTrans) (hopen : IsOpen M.constraint)
     (husc_c : UpperSemicontinuous M.cost) (N : ℕ) {gN : S → EReal}
@@ -954,7 +951,7 @@ theorem infiniteCost_eq_iSup_finiteCost_of_pos (M : BorelControlModel S C)
     M.infiniteCost π x₀ = ⨆ N : ℕ, M.finiteCost N 0 π x₀ := by
   sorry
 
-/-- §3.1: stationary policy evaluation equation and least nonnegative fixed-point property in
+/-- §3.1: stationary policy evaluation equation and least nonnegative supersolution property in
 Model `(P)` (Bertsekas–Shreve, §9.4). -/
 theorem infiniteCost_stationary_eq_evalOp_of_pos (M : BorelControlModel S C)
     (hP : M.IsPositiveModel) (μ : UMStationaryPolicy M) :
@@ -1018,7 +1015,7 @@ theorem infiniteCost_eq_iInf_finiteCost_of_neg (M : BorelControlModel S C)
     M.infiniteCost π x₀ = ⨅ N : ℕ, M.finiteCost N 0 π x₀ := by
   sorry
 
-/-- §3.2: stationary policy evaluation equation and greatest nonpositive fixed-point property in
+/-- §3.2: stationary policy evaluation equation and greatest nonpositive subsolution property in
 Model `(N)` (Bertsekas–Shreve, §9.4). -/
 theorem infiniteCost_stationary_eq_evalOp_of_neg (M : BorelControlModel S C)
     (hN : M.IsNegativeModel) (μ : UMStationaryPolicy M) :
@@ -1106,8 +1103,8 @@ theorem isWeightedDiscountedModel_of_discountedBounded (M : BorelControlModel S 
     M.IsWeightedDiscountedModel (fun _ ↦ 1) 1 B := by
   sorry
 
-/-- §3.3: Banach subspace of `w`-bounded lower semianalytic functions, represented by their
-rescaled quotients `f = J / w ∈ lp (fun _ : S ↦ ℝ) ∞`. -/
+/-- §3.3: closed metric subspace of `lp (fun _ : S ↦ ℝ) ∞` representing `w`-bounded lower
+semianalytic functions via `f = J / w`. -/
 abbrev WeightedLowerSemianalytic (S : Type u) [TopologicalSpace S] (w : S → ℝ) : Type u :=
   {f : lp (fun _ : S ↦ ℝ) ∞ // IsLowerSemianalytic (fun x ↦ ((f x * w x : ℝ) : EReal))}
 
@@ -1347,9 +1344,9 @@ def HasCompactSublevelsPos (M : BorelControlModel S C) : Prop :=
   ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ (x : S) (c : ℝ),
     IsCompact {u : C | (x, u) ∈ M.constraint ∧ M.bellmanArg ((M.bellmanOp)^[k] 0) (x, u) ≤ (c : EReal)}
 
-/-- §4.2: under `IsPositiveModel M` and `HasCompactSublevelsPos M`, value iteration converges
-`T^k(0) ↑ J^*` and an exact deterministic universally measurable stationary optimal policy exists
-(Bertsekas–Shreve, Prop. 9.17). -/
+/-- §4.2: under `IsPositiveModel M` and `HasCompactSublevelsPos M`, `T^k(0) ↑ J^*` and a
+deterministic universally measurable stationary optimal policy exists (Bertsekas–Shreve,
+Prop. 9.17). -/
 theorem iSup_iterate_bellmanOp_eq_and_exists_stationary_optimal_of_compactSublevels
     (M : BorelControlModel S C) [Nonempty C]
     (hP : M.IsPositiveModel) (hcomp : M.HasCompactSublevelsPos) :
@@ -1359,9 +1356,8 @@ theorem iSup_iterate_bellmanOp_eq_and_exists_stationary_optimal_of_compactSublev
           M.optimalInfiniteCost := by
   sorry
 
-/-- §4.2: LSC inf-compact Model `(P)`: `T^k(0) ↑ J^*`, `LowerSemicontinuous J^*`, and an exact
-Borel stationary optimal policy under one-stage finite feasibility (Bertsekas–Shreve, Prop. 9.17
-and §8.3). -/
+/-- §4.2: lower semicontinuous inf-compact Model `(P)`: `T^k(0) ↑ J^*`, `LowerSemicontinuous J^*`,
+and exact Borel deterministic stationary optimal policy (Bertsekas–Shreve, Prop. 9.17 and §8.3). -/
 theorem exists_borel_stationary_optimal_of_pos_infCompact (M : BorelControlModel S C)
     (hP : M.IsPositiveModel) (hcont : M.IsWeaklyContinuousTrans)
     (hlsc : LowerSemicontinuous M.cost) (hinf : IsInfCompact M.constraint M.cost)
@@ -1374,9 +1370,9 @@ theorem exists_borel_stationary_optimal_of_pos_infCompact (M : BorelControlModel
           M.optimalInfiniteCost := by
   sorry
 
-/-- §4.2: compact control space lower semicontinuous Model `(P)`: value iteration converges
-`T^k(0) ↑ J^*`, `J^*` is lower semicontinuous, and an exact Borel deterministic stationary optimal
-policy exists (Bertsekas–Shreve, Prop. 9.17). -/
+/-- §4.2: compact-control lower semicontinuous Model `(P)`: `T^k(0) ↑ J^*`,
+`LowerSemicontinuous J^*`, and exact Borel deterministic stationary optimal policy
+(Bertsekas–Shreve, Prop. 9.17). -/
 theorem exists_borel_stationary_optimal_of_pos_compactSpace (M : BorelControlModel S C)
     [CompactSpace C] (hP : M.IsPositiveModel) (hcont : M.IsWeaklyContinuousTrans)
     (hclosed : IsClosed M.constraint) (hlsc : LowerSemicontinuous M.cost) :
@@ -1445,8 +1441,8 @@ def suslinClosedSet : Set ((ℕ → ℕ) × (ℕ → ℕ)) :=
       ¬ (p.1 ∈ baireCylinder (Denumerable.ofNat (List ℕ × List ℕ) n).1 ∧
          p.2 ∈ baireCylinder (Denumerable.ofNat (List ℕ × List ℕ) n).2)}
 
-/-- §5.1: first projection `Prod.fst '' suslinClosedSet`, an explicit analytic non-Borel subset of
-Baire space `ℕ → ℕ`. -/
+/-- §5.1: first projection `Prod.fst '' suslinClosedSet`, an analytic non-Borel subset of Baire
+space `ℕ → ℕ`. -/
 def suslinAnalyticSet : Set (ℕ → ℕ) :=
   Prod.fst '' suslinClosedSet
 
@@ -1485,9 +1481,8 @@ theorem analyticSet_and_not_measurableSet_suslinAnalyticSet :
     AnalyticSet suslinAnalyticSet ∧ ¬ MeasurableSet suslinAnalyticSet := by
   sorry
 
-/-- §5.1: Borel control model on `S, C` with `constraint = univ`, deterministic identity transition
-`(x, u) ↦ δ_x`, discount `α : ℝ≥0`, and `{0, 1}` Borel indicator cost `1_{Bᶜ}`
-(Blackwell, 1965, Example 2; Bertsekas–Shreve, §7.6 and §9.1). -/
+/-- §5.1: Borel control model on `S, C` with `constraint = univ`, identity transitions, discount
+`α : ℝ≥0`, and indicator cost `1_{Bᶜ}` (Blackwell, 1965, Example 2; Bertsekas–Shreve, §§7.6, 9.1). -/
 def indicatorIdentityModel {S : Type u} {C : Type v}
     [TopologicalSpace S] [PolishSpace S] [MeasurableSpace S] [BorelSpace S]
     [TopologicalSpace C] [PolishSpace C] [MeasurableSpace C] [BorelSpace C] [Nonempty C]
@@ -1503,15 +1498,14 @@ def indicatorIdentityModel {S : Type u} {C : Type v}
     (Measurable.ite hB measurable_const measurable_const).isLowerSemianalytic
   discount := α
 
-/-- §5.1: Blackwell's counterexample model on Baire space `ℕ → ℕ` with closed zero-cost set
-`suslinClosedSet`, deterministic identity transitions, and discount `α : ℝ≥0`
-(Blackwell, 1965, Example 2; Bertsekas–Shreve, §7.6 and §9.1). -/
+/-- §5.1: Baire-space Blackwell model with closed zero-cost set `suslinClosedSet` and discount
+`α : ℝ≥0` (Blackwell, 1965, Example 2; Bertsekas–Shreve, §§7.6 and 9.1). -/
 def blackwellModel (α : ℝ≥0) : BorelControlModel (ℕ → ℕ) (ℕ → ℕ) :=
   indicatorIdentityModel suslinClosedSet isClosed_suslinClosedSet.measurableSet α
 
-/-- §5.1: parametric Blackwell pathology for Borel `B ⊆ S × C` with non-Borel projection and
-`α < 1`: non-Borel `J_1^*` and `J^*`, `analyticSigmaAlgebra`-measurable optimal stationary policy,
-no Borel `ε`-optimal policy for `ε < (1 - α)⁻¹` (Blackwell, 1965). -/
+/-- §5.1: parametric Blackwell pathology for Borel `B` with non-Borel projection and `α < 1`:
+non-Borel `J_1^*`, `J^*`, `analyticSigmaAlgebra` optimal policy, no Borel `ε`-optimal policy for
+`ε < (1 - α)⁻¹` (Blackwell, 1965). -/
 theorem indicatorIdentityModel_pathology {S : Type u} {C : Type v}
     [TopologicalSpace S] [PolishSpace S] [mS : MeasurableSpace S] [BorelSpace S]
     [TopologicalSpace C] [PolishSpace C] [MeasurableSpace C] [BorelSpace C] [Nonempty C]
@@ -1535,8 +1529,8 @@ theorem indicatorIdentityModel_pathology {S : Type u} {C : Type v}
           M.optimalInfiniteCost := by
   sorry
 
-/-- §5.1: unconditional Blackwell pathology on Baire space `ℕ → ℕ` for every `0 ≤ α < 1`
-(Blackwell, 1965, Example 2; Bertsekas–Shreve, §§7.6 and 9.1). -/
+/-- §5.1: Baire-space Blackwell pathology for every `0 ≤ α < 1` (Blackwell, 1965, Example 2;
+Bertsekas–Shreve, §§7.6 and 9.1). -/
 theorem blackwellModel_pathology {α : ℝ≥0} (hα : α < 1) :
     let M := blackwellModel α
     M.IsPositiveModel ∧ M.IsDiscountedBoundedModel 1 ∧
