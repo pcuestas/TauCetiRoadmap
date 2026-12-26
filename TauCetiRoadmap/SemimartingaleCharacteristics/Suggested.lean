@@ -10,9 +10,8 @@ public import TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess
 public import TauCeti.Probability.InfinitelyDivisible.Exponent
 public import TauCeti.Probability.LevyProcesses.Basic
 public import TauCeti.Probability.PointProcess.Poisson.Basic
-public import TauCeti.Probability.Process.Filtration.AmbientNullAugmentation
-public import TauCeti.Probability.Process.Filtration.Completion
 public import TauCeti.Probability.Process.Filtration.Natural
+public import TauCeti.Probability.Process.Filtration.NullAugmentation
 public import TauCeti.Probability.Process.Poisson.Filtered
 public import TauCeti.Probability.Process.SkorokhodSpace.Basic
 public import TauCetiRoadmap.GeneralTheoryOfProcesses.Suggested
@@ -25,7 +24,7 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 roadmap.
 
 The file follows the six layers of `README.md` (Jacod–Shiryaev, *Limit Theorems for Stochastic
-Processes*, 2nd ed., Chapter II, together with the Chapter I bridges I.4.56 and I.4.61). Time is
+Processes*, 2nd ed., Chapter II, together with Chapter I Theorems I.4.56 and I.4.61). Time is
 `ℝ≥0`, mark spaces `(E, mE)` are nonempty standard Borel spaces, and finite-dimensional state
 spaces are `EuclideanSpace ℝ (Fin d)`. All definitions have real bodies with no `sorry`; target
 theorems are stated with `sorry`.
@@ -670,7 +669,7 @@ theorem inGloc_iff_rmHellingerVar
       (InGloc 𝓕 P μ ν W ↔ IsLocIntegrableIncreasing 𝓕 P (rmHellingerVar ν W)) := by
   sorry
 
-/-- §2.2. **Homogeneous Poisson specialization** (bridge to
+/-- §2.2. **Homogeneous Poisson specialization** (matching
 `StochasticDifferentialEquationsWithJumps`): when `μ` is an extended Poisson random measure of
 intensity `nnvolume.prod F` and `W` has almost surely finite energy
 `∫_{(0, t] × E} W² ds dF < ∞` for all `t`, then `W ∈ G_loc(μ)`,
@@ -781,8 +780,7 @@ variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure 
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- §3.1. **Special semimartingale property of `X(h)`** (Jacod–Shiryaev Lemma II.2.5):
-for any semimartingale `X` and truncation function `h`, `X(h)` has bounded jumps and is a
-special semimartingale. -/
+for any semimartingale `X` and truncation function `h`, `X(h)` is a special semimartingale. -/
 theorem IsSemimartingale.isSpecialSemimartingale_truncatedProcess
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX : IsSemimartingale X 𝓕 P) :
@@ -1093,8 +1091,9 @@ noncomputable def doleansDadeExpReal (X : ℝ≥0 → Ω → ℝ) (𝓕 : Filtra
 open Classical in
 /-- §4.1. The **complex Doléans-Dade stochastic exponential** `ℰ(X)` (Jacod–Shiryaev Theorem
 I.4.61 and I.4.63). Splitting at `‖ΔX_s‖ > 1/2` keeps `1 + ΔX_s` strictly inside the open disk
-`B(1, 1/2)` away from the branch cut of `Complex.log` and handles `1 + ΔX_s = 0` cleanly;
-guarding pathwise on local square-summability of jumps ensures càdlàg paths on every `ω`. -/
+`B(1, 1/2)` away from the branch cut of `Complex.log` and avoids `Complex.log 0` when
+`1 + ΔX_s = 0`; guarding pathwise on local square-summability of jumps ensures càdlàg paths on
+every `ω`. -/
 noncomputable def doleansDadeExpComplex (X : ℝ≥0 → Ω → ℂ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     [IsFiniteMeasure P] [𝓕.IsRightContinuous] [𝓕.IsComplete P] (t : ℝ≥0) (ω : Ω) : ℂ :=
   if ∀ u : ℝ≥0, Summable (fun s : Set.Iic u ↦ ‖Δ (X · ω) s.1‖ ^ 2) then
@@ -1110,11 +1109,8 @@ variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure 
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- §4.1. **Doléans-Dade exponential theorem (real)** (Jacod–Shiryaev Theorem I.4.61):
-for a real semimartingale `X` with `X 0 = 0`, `Y = ℰ(X)` is the unique (up to indistinguishability)
-càdlàg semimartingale solving `Y = 1 + Y₋ ● X`. Moreover: (a) if `X` has finite variation, so has
-`ℰ(X)`; (b) if `X` is a local martingale, so is `ℰ(X)`; (c) with `T = inf {t | ΔX_t = −1}`,
-`ℰ(X) ≠ 0` on `[[0, T[[`, `ℰ(X)₋ ≠ 0` on `[[0, T]]`, and `ℰ(X) = 0` on `[[T, ∞[[` a.s.; and if
-`ΔX > −1` everywhere, `ℰ(X) > 0` and `ℰ(X)₋ > 0` everywhere a.s. -/
+unique càdlàg semimartingale solution of `Y = 1 + Y₋ ● X`, preserving finite variation and local
+martingales, with zero-set behavior at `T = inf {t | ΔX_t = −1}` and positivity when `ΔX > −1`. -/
 theorem doleansDadeExpReal_spec {X : ℝ≥0 → Ω → ℝ} (hX : IsSemimartingale X 𝓕 P)
     (hX0 : ∀ ω, X 0 ω = 0) :
     let E := doleansDadeExpReal X 𝓕 P
@@ -1136,11 +1132,9 @@ theorem doleansDadeExpReal_spec {X : ℝ≥0 → Ω → ℝ} (hX : IsSemimarting
         ∀ᵐ ω ∂P, ∀ t, 0 < E t ω ∧ 0 < leftLimProcess E t ω) := by
   sorry
 
-/-- §4.1. **Doléans-Dade exponential theorem (complex)** (Jacod–Shiryaev Theorem I.4.61 and
-I.4.63): for a complex semimartingale `X` with `X 0 = 0`, `Y = ℰ(X)` is the unique complex
-semimartingale solving `Y = 1 + Y₋ ● X`. Moreover: (a) if `X` has finite variation, so has `ℰ(X)`;
-(b) if `X` is a complex local martingale, so is `ℰ(X)`; (c) with `T = inf {t | ΔX_t = −1}`,
-`ℰ(X) ≠ 0` on `[[0, T[[`, `ℰ(X)₋ ≠ 0` on `[[0, T]]`, and `ℰ(X) = 0` on `[[T, ∞[[` a.s. -/
+/-- §4.1. **Doléans-Dade exponential theorem (complex)** (Jacod–Shiryaev Theorems I.4.61, I.4.63):
+unique complex semimartingale solution of `Y = 1 + Y₋ ● X`, preserving finite variation and
+complex local martingales, with zero-set behavior at `T = inf {t | ΔX_t = −1}`. -/
 theorem doleansDadeExpComplex_spec {X : ℝ≥0 → Ω → ℂ} (hX : IsComplexSemimartingale X 𝓕 P)
     (hX0 : ∀ ω, X 0 ω = 0) :
     let E := doleansDadeExpComplex X 𝓕 P
@@ -1241,13 +1235,9 @@ variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure 
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- §4.2. **Exponential and bounded-`C²` characterization of characteristics** (Jacod–Shiryaev
-Theorem II.2.42): for an adapted càdlàg `X` and an admissible candidate triplet `(B, C, ν)`,
-`(a)` `X` is a semimartingale with characteristics `(B, C, ν)`,
-`(b)` for every `u ∈ ℝ^d`, `e^{i⟪u, X⟫} − e^{i⟪u, X_0⟫} − (e^{i⟪u, X₋⟫} ● A(u))` is a complex
-local martingale, and
-`(c)` for every bounded `C²` function `f` with bounded first and second derivatives,
-`f(X) − f(X_0) − L_{B,C,ν} f(X₋)` is a local martingale,
-are mutually equivalent. -/
+Theorem II.2.42): TFAE for an adapted càdlàg `X` and admissible `(B, C, ν)`: (a) characteristics
+`(B, C, ν)`, (b) Fourier exponential local martingales, (c) bounded-`C²` integro-differential
+local martingales. -/
 theorem isCharacteristics_tfae
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX : StronglyAdapted 𝓕 X)
@@ -1319,13 +1309,13 @@ end ExponentialCharacterization
 
 /-! ### §4.3 Time-changed discrete semimartingales, one-point, and empirical processes -/
 
-/-- Helper: `𝓕.nullAugment P` is complete with respect to `P.completion`. -/
+/-- `𝓕.nullAugment P` is complete with respect to `P.completion`. -/
 scoped instance isComplete_nullAugment {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} :
     (𝓕.nullAugment P).IsComplete P.completion where
   measurableSet_of_null _ hs t := 𝓕.measurableSet_nullAugment_of_null P t hs
 
-/-- Helper: `P.completion` is a finite measure when `P` is. -/
+/-- `P.completion` is a finite measure when `P` is. -/
 scoped instance isFiniteMeasure_completion {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} [IsFiniteMeasure P] :
     @IsFiniteMeasure Ω (eventuallyMeasurableSpace mΩ (ae P)) P.completion where
@@ -1415,14 +1405,9 @@ theorem onePointProcess_compensator {P : Measure Ω} [IsProbabilityMeasure P]
   sorry
 
 /-- §4.3. **Compensator and characteristics of the empirical process** (Jacod–Shiryaev Propositions
-II.3.32 and II.3.36): for i.i.d. positive variables `Z_1, …, Z_n` with continuous distribution `G`
-having density `g` with respect to `nnvolume`, the empirical counting process
-`Y^n_t = ∑_i 1_{Z_i ≤ t}` admits a compensator `A^n` agreeing almost surely with
-`∫_{(0, t]} (n − Y^n_{s−}) g(s) / G([s, ∞)) ds` in its completed natural filtration, and the
-normalized centered empirical process `V^n_t = n^{-1/2}(Y^n_t − n G((0, t]))` has characteristics
-`(B^n, 0, ν^n)` agreeing almost surely with `B^n_t = −∫_{(0, t]} V^n_{s−} g(s) / G([s, ∞)) ds` and
-`ν^n(dt, dx) = (n − Y^n_{t−}) (g(t) / G([t, ∞))) dt ⊗ δ_{n^{-1/2}}(dx)` relative to any
-truncation function agreeing with `id` on `[−1, 1]`. -/
+II.3.32, II.3.36): compensator `A^n` of the empirical counting process `Y^n` and characteristics
+`(B^n, 0, ν^n)` of the normalized empirical process `V^n` for i.i.d. positive variables with
+continuous density `g`. -/
 theorem empiricalProcess_characteristics {P : Measure Ω} [IsProbabilityMeasure P]
     {n : ℕ} (hn : 0 < n) {Z : Fin n → Ω → ℝ≥0} (hZ_meas : ∀ i, Measurable (Z i))
     (hZ_indep : iIndepFun Z P) {G : Measure ℝ≥0} [IsProbabilityMeasure G] {g : ℝ≥0 → ℝ≥0∞}
@@ -1619,10 +1604,11 @@ theorem isFilteredPIIS_iff_linear_characteristics
             Complex.exp ((t : ℂ) * levyKhintchineExponent h b c F u) := by
   sorry
 
-/-- §5.2. **1D bridge to Tau Ceti's `IsLevyProcess` and `HasLevyTriplet`**: for a 1D filtered
-PIIS `X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin 1)` with linear characteristics `(b, c, F)` relative to
-`standardTruncation 1`, the scalar coordinate `t ↦ X t ω 0` is a `TauCeti.IsLevyProcess` whose
-time-`1` law has `TauCeti.LevyTriplet` `(b 0, c 0 0, F.map (· 0))`. -/
+/-- §5.2. **1D identification with Tau Ceti's `IsLevyProcess` and `HasLevyTriplet`**: for a 1D
+filtered PIIS `X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin 1)` with linear characteristics `(b, c, F)`
+relative to `standardTruncation 1`, the scalar coordinate `t ↦ X t ω 0` is a
+`TauCeti.IsLevyProcess` whose time-`1` law has `TauCeti.LevyTriplet`
+`(b 0, c 0 0, F.map (· 0))`. -/
 theorem isFilteredPIIS_bridge_isLevyProcess
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin 1)} (hX : IsFilteredPIIS 𝓕 P X)
     {b : EuclideanSpace ℝ (Fin 1)} {c : Matrix (Fin 1) (Fin 1) ℝ}
@@ -1655,13 +1641,9 @@ theorem continuous_gaussianMartingale_iff
   sorry
 
 /-- §5.2. **Structure of Gaussian martingales with fixed discontinuities** (Jacod–Shiryaev
-Theorem II.4.36): for any càdlàg `d`-dimensional Gaussian martingale `X` (`IsGaussianProcess X P ∧
-Martingale X 𝓕 P`) with `X 0 = 0` a.s. and covariance function `c(t)_{ij} = E[X_t^i X_t^j]`, let
-`J = {t > 0 | Δc(t) ≠ 0}` and let `K_s` (`s ∈ J`) be the centered Gaussian law with covariance
-`Δc(s)`. On its completed right-continuous natural filtration `𝒢`, `X` is a PII with
-characteristics (4.37): `B_t = ∑_{s ≤ t, s ∈ J} ∫ h(x) K_s(dx)`,
-`C_t = c(t) − ∑_{s ≤ t, s ∈ J} Δc(s)`, and `ν = ∑_{s ∈ J} δ_s ⊗ K_s`; and almost every path of
-`X` is continuous outside `J`. -/
+Theorem II.4.36): a càdlàg `d`-dimensional Gaussian martingale `X` with `X 0 = 0` a.s. and
+covariance `c(t)` is a PII on its completed right-continuous natural filtration with
+characteristics (4.37) and paths continuous outside `J = {t > 0 | Δc(t) ≠ 0}`. -/
 theorem gaussianMartingale_structure
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX_cadlag : ∀ ω, IsCadlag (X · ω))
@@ -1753,8 +1735,8 @@ section GeneralPII
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {d : ℕ}
 
 /-- §5.3. **Generalized deterministic PII characteristics** `(B, C, ν)` relative to a truncation
-function `h` (Jacod–Shiryaev II.5.3–5.5): `B` is merely càdlàg (not necessarily of finite
-variation!), `C` is continuous symmetric increasing, and `ν` satisfies (5.5i–v). -/
+function `h` (Jacod–Shiryaev II.5.3–5.5): `B` is càdlàg (not necessarily of finite variation),
+`C` is continuous with positive-semidefinite increments, and `ν` satisfies (5.5i–v). -/
 structure IsGeneralizedPIICharacteristics
     (h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (B : ℝ≥0 → EuclideanSpace ℝ (Fin d)) (C : ℝ≥0 → Matrix (Fin d) (Fin d) ℝ)
@@ -1837,8 +1819,8 @@ theorem generalPII_characteristics_and_canonical_law
 /-- §5.3. **Martingale characterization of a general PII** (Jacod–Shiryaev Theorem II.5.10 and
 Corollary II.5.11): for a generalized triplet `(B, C, ν)` with `C̃` from eq. (5.7), `X` is a
 filtered PII with characteristics `(B, C, ν)` iff `M(h) = X(h) − B`, `M(h)^i M(h)^j − C̃^{ij}`,
-and `g * μ^X − g * ν` (`g ∈ 𝒞_0^+`) are local martingales (equivalently, martingales). Moreover,
-such a PII is a semimartingale iff `B` has locally bounded variation. -/
+and `g * μ^X − g * ν` (`g ∈ 𝒞_0^+`) are local martingales. Moreover, such a PII is a
+semimartingale iff `B` has locally bounded variation. -/
 theorem isFilteredPII_iff_martingales
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX : StronglyAdapted 𝓕 X)
@@ -1890,54 +1872,60 @@ structure IsConditionallyIndependentIncrements (𝓕 : Filtration ℝ≥0 mΩ) (
       P[fun ω ↦ f (X t ω - X s ω) * Z ω | ℋ] =ᵐ[P]
         fun ω ↦ P[fun ω' ↦ f (X t ω' - X s ω') | ℋ] ω * P[Z | ℋ] ω
 
-/-- §5.4. **Regular conditional probability hypothesis** (Jacod–Shiryaev Hypothesis II.6.4):
-existence of a Markov kernel `R` from `(Ω, ℋ)` to `(Ω, mΩ)` disintegrating `P` over `ℋ`
-together with a countably generated filtration decomposition `𝓕_t = ⋂_{s > t} (ℋ ⊔ 𝒢_s)`. -/
-structure HasRegularCondProbBasis (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω)
+/-- §5.4. **Regular conditional probability hypothesis** (Jacod–Shiryaev Hypothesis II.6.4) on a raw
+(uncompleted) filtered probability space `(Ω, mΩ, 𝓕₀, P)`: existence of a Markov kernel `R` from
+`(Ω, ℋ)` to `(Ω, mΩ)` disintegrating `P` over `ℋ` together with a countably generated filtration
+decomposition `𝓕₀ t = ⋂_{s > t} (ℋ ⊔ 𝒢 s)`. -/
+structure HasRegularCondProbBasis (𝓕₀ : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (ℋ : MeasurableSpace Ω) : Prop where
-  le_zero : ℋ ≤ 𝓕 0
+  le_zero : ℋ ≤ 𝓕₀ 0
   exists_kernel : ∃ R : @Kernel Ω Ω ℋ mΩ, IsMarkovKernel R ∧
-    ∀ (A : Set Ω), MeasurableSet A →
+    ∀ (A : Set Ω), MeasurableSet[mΩ] A →
       (fun ω ↦ (R ω A).toReal) =ᵐ[P] P[A.indicator (1 : Ω → ℝ) | ℋ]
   exists_sep_filtration : ∃ 𝒢 : Filtration ℝ≥0 mΩ,
     (∀ t, ∃ S : Set (Set Ω), S.Countable ∧ 𝒢 t = MeasurableSpace.generateFrom S) ∧
-    ∀ t, 𝓕 t = ⨅ (s : ℝ≥0) (_ : t < s), (ℋ ⊔ 𝒢 s)
+    ∀ t, 𝓕₀ t = ⨅ (s : ℝ≥0) (_ : t < s), (ℋ ⊔ 𝒢 s)
 
-variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P]
-  [𝓕.IsRightContinuous] [𝓕.IsComplete P]
-
-/-- §5.4. **Semimartingale criterion for an `ℋ`-PII** (Jacod–Shiryaev Theorem II.6.5): under
-Hypothesis II.6.4, an `ℋ`-PII `X` is a semimartingale iff for every `u ∈ ℝ^d` there is an
-`ℋ`-measurable càdlàg finite-variation version of `t ↦ E[e^{i⟪u, X_t⟫} | ℋ]`. -/
+/-- §5.4. **Semimartingale criterion for an `ℋ`-PII** (Jacod–Shiryaev Theorem II.6.5): on the
+completed basis `(𝓕₀.nullAugment P, P.completion)` of a raw basis satisfying Hypothesis II.6.4,
+an `ℋ`-PII `X` is a semimartingale iff for every `u ∈ ℝ^d` there is an `ℋ`-measurable
+finite-variation version of `t ↦ E[e^{i⟪u, X_t⟫} | ℋ]`. -/
 theorem IsConditionallyIndependentIncrements.isSemimartingale_iff
-    {ℋ : MeasurableSpace Ω} (hbasis : HasRegularCondProbBasis 𝓕 P ℋ)
-    {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
-    (hX : IsConditionallyIndependentIncrements 𝓕 P ℋ X) :
-    IsSemimartingale X 𝓕 P ↔
-      ∀ u : EuclideanSpace ℝ (Fin d), ∃ G : ℝ≥0 → Ω → ℂ,
+    {P : Measure Ω} [IsProbabilityMeasure P] {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
+    {ℋ : MeasurableSpace Ω} (hbasis : HasRegularCondProbBasis 𝓕₀ P ℋ)
+    {X : ℝ≥0 → @NullMeasurableSpace Ω mΩ P → EuclideanSpace ℝ (Fin d)}
+    (hX : IsConditionallyIndependentIncrements (𝓕₀.nullAugment P) P.completion ℋ X) :
+    IsSemimartingale X (𝓕₀.nullAugment P) P.completion ↔
+      ∀ u : EuclideanSpace ℝ (Fin d), ∃ G : ℝ≥0 → @NullMeasurableSpace Ω mΩ P → ℂ,
         (∀ t, Measurable[ℋ] (G t)) ∧ HasFiniteVariation G ∧
-        ∀ t, G t =ᵐ[P] P[fun ω ↦ Complex.exp (Complex.I * (⟪u, X t ω⟫ : ℂ)) | ℋ] := by
+        ∀ t, G t =ᵐ[P.completion]
+          P.completion[fun ω ↦ Complex.exp (Complex.I * (⟪u, X t ω⟫ : ℂ)) | ℋ] := by
   sorry
 
-/-- §5.4. **Characterization of `ℋ`-PII-semimartingales** (Jacod–Shiryaev Theorem II.6.6): under
-Hypothesis II.6.4, a semimartingale `X` with `X 0 = 0` a.s. is an `ℋ`-PII iff it admits an
-`ℋ`-measurable version `(B, C, ν)` of its characteristics, in which case
-`E[e^{i⟪u, X_t − X_s⟫} | ℋ]` is given by `piiCharFunFormula h (B · ω) (C · ω) (ν ω) u s t`. -/
+/-- §5.4. **Characterization of `ℋ`-PII-semimartingales** (Jacod–Shiryaev Theorem II.6.6): on the
+completed basis `(𝓕₀.nullAugment P, P.completion)` of a raw basis satisfying Hypothesis II.6.4,
+a semimartingale `X` with `X 0 = 0` a.s. is an `ℋ`-PII iff it admits an `ℋ`-measurable admissible
+version `(B, C, ν)` of its characteristics, in which case `E[e^{i⟪u, X_t − X_s⟫} | ℋ]` is given
+by `piiCharFunFormula`. -/
 theorem isConditionallyIndependentIncrements_iff_measurable_characteristics
-    {ℋ : MeasurableSpace Ω} (hbasis : HasRegularCondProbBasis 𝓕 P ℋ)
+    {P : Measure Ω} [IsProbabilityMeasure P] {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
+    {ℋ : MeasurableSpace Ω} (hbasis : HasRegularCondProbBasis 𝓕₀ P ℋ)
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
-    {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX : IsSemimartingale X 𝓕 P)
-    (hX0 : ∀ᵐ ω ∂P, X 0 ω = 0) :
-    IsConditionallyIndependentIncrements 𝓕 P ℋ X ↔
-      ∃ (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
-        (C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ)
-        (ν : Ω → Measure (ℝ≥0 × EuclideanSpace ℝ (Fin d))),
+    {X : ℝ≥0 → @NullMeasurableSpace Ω mΩ P → EuclideanSpace ℝ (Fin d)}
+    (hX : IsSemimartingale X (𝓕₀.nullAugment P) P.completion)
+    (hX0 : ∀ᵐ ω ∂P.completion, X 0 ω = 0) :
+    IsConditionallyIndependentIncrements (𝓕₀.nullAugment P) P.completion ℋ X ↔
+      ∃ (B : ℝ≥0 → @NullMeasurableSpace Ω mΩ P → EuclideanSpace ℝ (Fin d))
+        (C : ℝ≥0 → @NullMeasurableSpace Ω mΩ P → Matrix (Fin d) (Fin d) ℝ)
+        (ν : @NullMeasurableSpace Ω mΩ P → Measure (ℝ≥0 × EuclideanSpace ℝ (Fin d))),
         (∀ t, Measurable[ℋ] (B t)) ∧ (∀ t, Measurable[ℋ] (C t)) ∧
         (∀ A : Set (ℝ≥0 × EuclideanSpace ℝ (Fin d)), MeasurableSet A →
           Measurable[ℋ] (fun ω ↦ ν ω A)) ∧
-        IsAdmissibleTriplet 𝓕 h B C ν ∧ IsCharacteristics 𝓕 P h X B C ν ∧
+        IsAdmissibleTriplet (𝓕₀.nullAugment P) h B C ν ∧
+        IsCharacteristics (𝓕₀.nullAugment P) P.completion h X B C ν ∧
         ∀ s t, s ≤ t → ∀ u : EuclideanSpace ℝ (Fin d),
-          P[fun ω ↦ Complex.exp (Complex.I * (⟪u, X t ω - X s ω⟫ : ℂ)) | ℋ] =ᵐ[P]
+          P.completion[fun ω ↦ Complex.exp (Complex.I * (⟪u, X t ω - X s ω⟫ : ℂ)) | ℋ]
+            =ᵐ[P.completion]
             fun ω ↦ piiCharFunFormula h (B · ω) (C · ω) (ν ω) u s t := by
   sorry
 
@@ -1991,7 +1979,7 @@ section StochasticLog
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
 /-- §6.1. The **real stochastic logarithm** `ℒog(Y) = Y₋⁻¹ ● Y` (Jacod–Shiryaev Theorem II.8.3),
-meaningful for a real semimartingale `Y` with `Y_t ≠ 0` and `Y_{t−} ≠ 0` everywhere. -/
+defined for real semimartingales `Y` with `Y_t ≠ 0` and `Y_{t−} ≠ 0` everywhere. -/
 noncomputable def stochasticLogReal (Y : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) :
     ℝ≥0 → Ω → ℝ :=
   semimartIntegral (ContinuousLinearMap.lsmul ℝ ℝ) (fun t ω ↦ (leftLimProcess Y t ω)⁻¹) Y 𝓕 P
@@ -2004,12 +1992,8 @@ noncomputable def stochasticLogComplex (Y : ℝ≥0 → Ω → ℂ) (𝓕 : Filt
 variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P]
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- §6.1. **Inverse relationship between `ℰ` and `ℒog` (real)** (Jacod–Shiryaev Theorem II.8.3
-and Corollary II.8.7):
-(a) if `Y` is a real semimartingale with `Y ≠ 0` and `Y₋ ≠ 0`, then `X = ℒog(Y)` is the unique
-semimartingale with `X 0 = 0` such that `Y = Y_0 · ℰ(X)`, satisfies `ΔX = ΔY / Y₋ ≠ −1`, and
-is a local martingale iff `Y` is;
-(b) if `X` is a real semimartingale with `ΔX ≠ −1` everywhere, then `ℒog(ℰ(X)) = X − X_0`. -/
+/-- §6.1. **Inverse relationship between `ℰ` and `ℒog` (real)** (Jacod–Shiryaev Theorem II.8.3,
+Corollary II.8.7): mutual inverse relation between `ℰ` and `ℒog`, preserving local martingales. -/
 theorem stochasticLogReal_doleansDadeExpReal_inv :
     (∀ Y : ℝ≥0 → Ω → ℝ, IsSemimartingale Y 𝓕 P →
       (∀ ω t, Y t ω ≠ 0 ∧ leftLimProcess Y t ω ≠ 0) →
@@ -2025,11 +2009,8 @@ theorem stochasticLogReal_doleansDadeExpReal_inv :
       ∀ᵐ ω ∂P, ∀ t, stochasticLogReal (doleansDadeExpReal X 𝓕 P) 𝓕 P t ω = X t ω - X 0 ω) := by
   sorry
 
-/-- §6.1. **Inverse relationship between `ℰ` and `ℒog` (complex)**:
-(a) if `Y` is a complex semimartingale with `Y ≠ 0` and `Y₋ ≠ 0`, then `X = ℒog(Y)` is the unique
-complex semimartingale with `X 0 = 0` such that `Y = Y_0 · ℰ(X)`, satisfies `ΔX = ΔY / Y₋ ≠ −1`,
-and is a complex local martingale iff `Y` is;
-(b) if `X` is a complex semimartingale with `ΔX ≠ −1` everywhere, then `ℒog(ℰ(X)) = X − X_0`. -/
+/-- §6.1. **Inverse relationship between `ℰ` and `ℒog` (complex)**: mutual inverse relation
+between complex `ℰ` and `ℒog`, preserving complex local martingales. -/
 theorem stochasticLogComplex_doleansDadeExpComplex_inv :
     (∀ Y : ℝ≥0 → Ω → ℂ, IsComplexSemimartingale Y 𝓕 P →
       (∀ ω t, Y t ω ≠ 0 ∧ leftLimProcess Y t ω ≠ 0) →
@@ -2113,10 +2094,10 @@ variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure 
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- §6.2. **Characteristic transformation between `X` and `X̃ = ℒog(e^X)`** (Jacod–Shiryaev
-Theorem II.8.10 and Corollary II.8.16): for a real semimartingale `X` with `X 0 = 0` and
-characteristics `(B, C, ν)` relative to `h` (viewing `ℝ` as `EuclideanSpace ℝ (Fin 1)`),
-`X̃ = ℒog(e^X)` satisfies `e^X = ℰ(X̃)`, `ΔX̃ = e^{ΔX} − 1 > −1`, and has characteristics
-`B̃ = B + ½ C + (h̃(e^x − 1) − h(x)) * ν`, `C̃ = C`, and `ν̃ = (x ↦ e^x − 1)_* ν`. -/
+Theorem II.8.10): for a real semimartingale `X` with `X 0 = 0` and characteristics `(B, C, ν)`
+relative to `h`, `X̃ = ℒog(e^X)` satisfies `e^X = ℰ(X̃)`, `ΔX̃ = e^{ΔX} − 1 > −1`, and has
+characteristics `B̃ = B + ½ C + (h'(e^x − 1) − h(x)) * ν`, `C̃ = C`, and
+`ν̃ = (x ↦ e^x − 1)_* ν` relative to `h'`. -/
 theorem characteristics_stochasticLog_exp
     {h h' : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)}
     (hh : IsTruncationFunction h) (hh' : IsTruncationFunction h')
@@ -2142,11 +2123,9 @@ theorem characteristics_stochasticLog_exp
   sorry
 
 /-- §6.2. **Multiplicative decomposition of positive special semimartingales** (Jacod–Shiryaev
-Theorem II.8.21): a strictly positive semimartingale `X` with `X 0 = 1`, `X > 0`, `X₋ > 0` admits
-a multiplicative decomposition `X = L · D` (`IsMultiplicativeDecomposition`) iff `X` is a special
-semimartingale. In that case `(L, D)` is unique up to indistinguishability, and in terms of any
-canonical additive decomposition `X = 1 + M + A` one has `X₋ + ΔA > 0` a.s.,
-`L ≡ ℰ((X₋ + ΔA)⁻¹ ● M)`, and `D ≡ (ℰ(−(X₋ + ΔA)⁻¹ ● A))⁻¹`. -/
+Theorem II.8.21): a strictly positive semimartingale `X` (`X 0 = 1`, `X > 0`, `X₋ > 0`) admits a
+unique multiplicative decomposition `X = L · D` iff it is special, with explicit `ℰ` formulas
+from its canonical additive decomposition. -/
 theorem multiplicative_decomposition_iff {X : ℝ≥0 → Ω → ℝ}
     (hX : IsSemimartingale X 𝓕 P) (hX0 : ∀ ω, X 0 ω = 1)
     (hX_pos : ∀ ω t, 0 < X t ω ∧ 0 < leftLimProcess X t ω) :

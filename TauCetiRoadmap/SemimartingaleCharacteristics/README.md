@@ -1,20 +1,17 @@
 # Roadmap: characteristics of semimartingales and processes with independent increments
 
-**Summary.** This roadmap develops the theory of random measures, their predictable compensators
-and compensated stochastic integrals, the predictable characteristics `(B, C, ν)` and canonical
-representation of finite-dimensional semimartingales, the Doléans-Dade stochastic exponential and
-logarithm for processes with jumps, and the characterization of extended Poisson random measures,
-processes with independent increments (PII), Gaussian martingales, conditionally independent
-increments (`ℋ`-PII), multiplicative decompositions, and exponential compensators. It follows
-Chapter II (sections 1–6 and 8) of Jacod and Shiryaev, *Limit Theorems for Stochastic Processes*
-(2nd ed., Springer, 2003), together with the Chapter I bridges on purely discontinuous local
-martingales (Theorem I.4.56) and the Doléans-Dade exponential (Theorem I.4.61).
+**Summary.** This roadmap develops random measures, predictable compensators and compensated
+stochastic integrals, semimartingale characteristics `(B, C, ν)` and canonical representations,
+the Doléans-Dade exponential and stochastic logarithm with jumps, extended Poisson random
+measures, processes with independent increments (PII) and `ℋ`-conditional PIIs, multiplicative
+decompositions, and exponential compensators. It covers Chapter II (§§1–6, §8) and Chapter I
+Theorems I.4.56 and I.4.61 of Jacod and Shiryaev, *Limit Theorems for Stochastic Processes*
+(2nd ed., Springer, 2003).
 
 Time is `ℝ≥0`. Mark spaces `(E, mE)` for random measures are nonempty standard Borel spaces,
 allowing infinite jump activity on bounded time intervals. State spaces for semimartingale
-characteristics and PIIs are `EuclideanSpace ℝ (Fin d)`. Unless stated otherwise, theorems assume
-a probability space `(Ω, mΩ, P)` and a filtration `𝓕` satisfying the usual conditions
-`[𝓕.IsRightContinuous]` and `[𝓕.IsComplete P]`.
+characteristics and PIIs are `ℝ^d`. Unless stated otherwise, theorems assume a filtered
+probability space `(Ω, mΩ, 𝓕, P)` satisfying the usual conditions.
 
 Headline theorems:
 
@@ -50,7 +47,7 @@ Headline theorems:
   II.4.8). A semimartingale `X` with `X_0 = 0` is a filtered PII iff its characteristics admit a
   deterministic version, yielding the inhomogeneous Lévy–Khintchine formula with fixed
   discontinuities (Theorem II.4.15) and law uniqueness from characteristics (Theorem II.4.25).
-  Every general (possibly non-semimartingale) PII decomposes as `Y + A` with `Y` a
+  Every (possibly non-semimartingale) PII decomposes as `Y + A` with `Y` a
   PII-semimartingale and `A` deterministic càdlàg, and is determined by generalized deterministic
   characteristics `(B, C, ν)` and a martingale characterization via the generalized modified
   second characteristic (Theorems II.5.1, II.5.2, II.5.10). Under regular conditional
@@ -66,20 +63,19 @@ Headline theorems:
   `e^{X − X_0 − V} ∈ ℳ_loc` iff `e^x 1_{x > 1} * ν ∈ 𝒜_loc⁺` (Propositions II.8.26, II.8.29).
 
 [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) supplies σ-algebras, random
-times, section theorems, predictable projections of bounded processes, compensators of finite
-variation processes, and the decomposition of local martingales.
+times, section theorems, bounded predictable projections, finite-variation compensators, and
+local-martingale decompositions.
 [SemimartingaleIntegration](../SemimartingaleIntegration/README.md) supplies semimartingales,
-special semimartingales, `semimartIntegral`, `predQuadVariation`, `semimartCovariation`,
-`semimartContinuousPart`, and Itô's formula.
+special semimartingales, stochastic integrals, predictable and optional brackets, continuous
+martingale parts, and Itô's formula.
 [StochasticDifferentialEquationsWithJumps](../StochasticDifferentialEquationsWithJumps/README.md)
-treats homogeneous filtered Poisson random measures and their `L²_loc` integral; Layer 2 recovers
-that integral as the homogeneous Poisson special case.
+treats homogeneous filtered Poisson random measures and their `L²_loc` integral, recovered in
+Layer 2 as a special case.
 [LevyProcesses](../LevyProcesses/README.md) and
 [LevyItoDecomposition](../LevyItoDecomposition/README.md) treat one-dimensional stationary Lévy
-processes; Layer 5 bridges `d = 1` stationary PIIs to `TauCeti.IsLevyProcess` and
-`TauCeti.HasLevyTriplet`.
-[SkorokhodSpace](../SkorokhodSpace/README.md) supplies the Borel σ-algebra on `TauCeti.Cadlag`
-used for canonical PII laws and regular conditional probabilities in Layer 5.
+processes, identified in Layer 5 with `d = 1` stationary PIIs.
+[SkorokhodSpace](../SkorokhodSpace/README.md) supplies the Borel σ-algebra on càdlàg path space
+used in Layer 5.
 
 Layer 1 builds purely discontinuous local martingales, general random measures, compensators,
 integer-valued jump measures, and extended Poisson random measures. Layer 2 builds the slice
@@ -106,8 +102,8 @@ specialized as follows:
   spaces for characteristics and PIIs are `EuclideanSpace ℝ (Fin d)` (so `InnerProductSpace ℝ`,
   `CompleteSpace`, `TauCeti.HasRNP`, and `StandardBorelSpace` hold automatically), with
   coordinates `x i` and inner product `⟪u, x⟫`.
-- **Product σ-algebras.** Following Mathlib's `Filtration.predictable` and
-  GeneralTheoryOfProcesses `Filtration.optional`, time precedes outcome: optional and predictable
+- **Product σ-algebras.** Following Mathlib's `Filtration.predictable` and Tau Ceti's
+  `Filtration.optional`, time precedes outcome: optional and predictable
   functions `W : ℝ≥0 → Ω → E → β` are tested on `(ℝ≥0 × Ω) × E` for `𝓕.optional.prod mE` (`Õ`)
   and `𝓕.predictable.prod mE` (`P̃`), matching `StochasticDifferentialEquationsWithJumps`.
 - **Extended-real integrals vs Bochner integrals.** Because Lean's Bochner integral returns `0`
@@ -133,17 +129,15 @@ specialized as follows:
   `IsCharacteristics` separately to the completed bases `(𝒢.nullAugment P, P.completion)` and
   `(𝒢.nullAugment Q, Q.completion)` so `P`- and `Q`-completions never clash on a single raw
   filtration.
-- **Suggested Lean file.** `Suggested.lean` imports `Mathlib`, `TauCeti`,
+- **Suggested Lean file.** `Suggested.lean` imports `Mathlib`, individual `TauCeti.*` modules,
   `TauCetiRoadmap.GeneralTheoryOfProcesses.Suggested`, and
-  `TauCetiRoadmap.SemimartingaleIntegration.Suggested`, and provides compiled signatures for the
-  definitions and headline theorems of every section below.
+  `TauCetiRoadmap.SemimartingaleIntegration.Suggested`, providing suggested signatures (not an
+  exhaustive checklist) for the definitions and theorems below.
 
 ## Layer 1: Purely discontinuous local martingales and random measures
 
-This layer closes the Chapter I bridge on purely discontinuous local martingales and develops
-sections II.1a–II.1c of Jacod–Shiryaev: general optional and predictable random measures, their
-predictable compensators and kernel disintegrations, integer-valued random measures and jump
-measures of càdlàg adapted processes, quasi-left-continuity, and extended Poisson random measures.
+Purely discontinuous local martingales (Jacod–Shiryaev §I.4e, pp. 56–57) and optional,
+predictable, integer-valued, and extended Poisson random measures (§§II.1a–II.1c, pp. 65–71).
 
 ### 1.1 Purely discontinuous local martingales and jump characterization
 
@@ -225,10 +219,8 @@ Conversely, for any `M ∈ ℳ_loc`, GeneralTheoryOfProcesses §4.9 decomposes `
 
 ### 1.2 Optional and predictable random measures and compensators
 
-General random measures on `ℝ≥0 × E` generalize finite-activity point processes by allowing
-infinite mass on `[0, t] × E` while remaining `P̃`-σ-finite. This section establishes existence,
-almost-sure measure uniqueness, the local-martingale characterization, and kernel disintegration
-of the predictable compensator `ν = μ^p` (Jacod–Shiryaev §§II.1a–II.1b, pp. 65–68).
+Random measures on `ℝ≥0 × E` permit infinite mass on `[0, t] × E` while remaining `P̃`-σ-finite
+(Jacod–Shiryaev §§II.1a–II.1b, pp. 65–68).
 
 **Targets.**
 
@@ -264,21 +256,25 @@ predictable compensator `A^n = (B^n)^p` (GeneralTheoryOfProcesses §4.6) whose D
 `𝓕.predictable` equals `λ_n`; setting `ν_n(ω; dt, dx) = dA^n_t(ω) K_n(t, ω; dx)` and summing
 `ν = ∑_n ν_n` produces a predictable random measure satisfying `E[W * μ_∞] = E[W * ν_∞]` for all
 nonnegative `P̃`-measurable `W`. Reweighting `A = ∑_n c_n A^n` with `c_n > 0` chosen so `A_t < ∞`
-and combining kernels gives Proposition II.1.11. Uniqueness `∀ᵐ ω ∂P, ν ω = ν' ω` holds on any filtration (without usual conditions): since `E` is
-standard Borel, `mE` is countably generated by a π-system `𝒞`, and on each `P̃`-σ-finite piece and
-`C ∈ 𝒞`, the difference `M_t = ν((0, t] × (C ∩ B_k)) − ν'((0, t] × (C ∩ B_k))` is a bounded
-right-continuous `𝓕.predictable`-measurable martingale with `M_0 = 0`; pathwise Stieltjes
-integration by parts `M_t² = ∫_{(0, t]} (M_s + M_{s−}) dM_s` gives `E[M_t²] = 0` for all
-`t ∈ ℚ≥0` (as `M_s + M_{s−}` is `𝓕.predictable`-measurable), hence `M ≡ 0` a.s. by
-right-continuity, and a countable union of null sets plus π-λ uniqueness give `ν ω = ν' ω` a.s. The local-martingale equivalence follows
-from GeneralTheoryOfProcesses §4.6 on `|W| * μ ∈ 𝒜_loc⁺`.
+and combining kernels gives Proposition II.1.11. Uniqueness `∀ᵐ ω ∂P, ν ω = ν' ω` holds on any filtration (without usual conditions): let `𝒞` be a
+countable π-system generating `mE` with `E ∈ 𝒞`, and disjointify a `P̃`-σ-finite cover `(A_n)`
+with finite Doléans measure `M_μ^P(A_n) < ∞`. For each `n` and `C ∈ 𝒞`,
+`X_t = (1_{A_n} 1_C * ν)_t` and `Y_t = (1_{A_n} 1_C * ν')_t` are integrable right-continuous
+`𝓕.predictable`-measurable processes; truncating on the `𝓕.predictable`-measurable set
+`G_m = {(s, ω) : X_s(ω) + Y_s(ω) ≤ m}` gives uniformly bounded `X^m = (1_{G_m} 1_{A_n} 1_C * ν)`,
+`Y^m = (1_{G_m} 1_{A_n} 1_C * ν')`, and `M^m = X^m − Y^m` with `M^m_0 = 0` and `M^m_{s−}`
+`𝓕.predictable`-measurable (via `limsup_k M^m_{(s − 1/k) ∨ 0}`). Pathwise Stieltjes integration
+by parts `((M^m_t)²) = ∫_{(0, t]} (M^m_s + M^m_{s−}) dM^m_s` gives `E[(M^m_t)²] = 0` for all
+`t ∈ ℚ≥0`, hence `M^m ≡ 0` a.s. by right-continuity; letting `m → ∞` gives `X ≡ Y` a.s., and a
+countable union of null sets plus π-λ uniqueness yield `ν ω = ν' ω` a.s. The local-martingale
+equivalence follows from GeneralTheoryOfProcesses §4.6 on `|W| * μ ∈ 𝒜_loc⁺`.
 
 *Needs:* §1.1; GeneralTheoryOfProcesses §1.2, §1.4, §3.3, §4.6; Mathlib
 `MeasureTheory.Measure.condKernel`, `StandardBorelSpace`, `ProbabilityTheory.Kernel`.
 
 **Checks.**
 
-- Deterministic measure `μ(ω; ·) = m` (σ-finite, `m({0} × E) = 0`): `μ` is already predictable and
+- Deterministic measure `μ(ω; ·) = m` (σ-finite, `m({0} × E) = 0`): `μ` is predictable and
   its own compensator `ν = μ`.
 - Infinite-activity Lévy jump measure `μ` with `m(dt, dx) = dt ⊗ x⁻² 1_{0 < |x| ≤ 1} dx`: `μ` is
   `P̃`-σ-finite via `A_n = [0, n] × Ω × {|x| ≥ 1/n}` even though `μ([0, t] × ℝ) = ∞` for every
@@ -288,11 +284,8 @@ from GeneralTheoryOfProcesses §4.6 on `|W| * μ ∈ 𝒜_loc⁺`.
 
 ### 1.3 Integer-valued random measures, jump measures, and extended Poisson measures
 
-An integer-valued random measure counts isolated marked events occurring at most once at any time
-`t > 0`. This section proves the thin-set representation, constructs the jump measure `μ^X` of a
-càdlàg adapted process, constructs good versions of `μ^p` with `ν({t} × E) ≤ 1`, characterizes
-quasi-left-continuity via `ν({t} × ℝ^d) = 0`, and computes the compensator of an extended Poisson
-random measure (Jacod–Shiryaev §§II.1b–II.1c, pp. 68–71).
+An integer-valued random measure counts marked events occurring at most once at any time `t > 0`
+(Jacod–Shiryaev §§II.1b–II.1c, pp. 68–71).
 
 **Targets.**
 
@@ -324,9 +317,10 @@ the full-measure event where `μ(ω; ·)` is finite on every `A_k`, `t ↦ μ(ω
 to `A_k` is an adapted increasing integer-valued càdlàg process with jumps `≤ 1`, so its jump set
 is exhausted by stopping times (GeneralTheoryOfProcesses §1.11). Extracting disjoint stopping
 times `(T_n)` covering `D = {(t, ω) | μ(ω; {t} × E) = 1}` and reading the unique atom of
-`μ(ω; {T_n} × ·)` via a Borel isomorphism `E ≃ ℝ` (or `StandardBorelSpace` measurable selection)
-gives the optional process `β` representing `μ ω` almost surely. Target 2: `D = {ΔX ≠ 0}` is exhausted by stopping times (GeneralTheoryOfProcesses
-§1.11), `t ↦ (X_t − X_{t−})` is optional, and `A_k = {(t, ω, x) | t ≤ k, ‖x‖ ≥ 1/k}` witnesses
+`μ(ω; {T_n} × ·)` via a Borel embedding into `ℝ` (`StandardBorelSpace`) gives the optional
+process `β` representing `μ ω` almost surely. Target 2: `D = {ΔX ≠ 0}` is exhausted by stopping
+times (GeneralTheoryOfProcesses §1.11), `t ↦ (X_t − X_{t−})` is optional, and
+`A_k = {(t, ω, x) | t ≤ k, ‖x‖ ≥ 1/k}` witnesses
 `P̃`-σ-finiteness after localizing `τ_m = inf {t | μ^X((0, t] × {‖x‖ ≥ 1/k}) ≥ m}` since càdlàg
 paths have finitely many jumps of size `≥ 1/k` on `[0, t]`. Target 3: from Proposition II.1.11 and
 GeneralTheoryOfProcesses §4.8, `a_T = E[1_D(T) | 𝓕_{T-}] ≤ 1` a.s. at every predictable time `T`;
@@ -353,12 +347,8 @@ Target 4: test `W = 1_A · 1_{B × (s, t] × C}` with `B ∈ 𝓕_s`, `m(A) < �
 
 ## Layer 2: Stochastic integrals with respect to compensated random measures
 
-This layer develops Jacod–Shiryaev §II.1d (pp. 71–75): the slice integral `Ŵ` and predictable
-projection lemma (Lemma II.1.25), the maximal integrand class `G_loc(μ)` and compensated
-stochastic integral `W * (μ − ν)` (Definition II.1.27), agreement with `(W * μ) − (W * ν)` and
-associativity (Propositions II.1.28 and II.1.30), the predictable variation criteria `C(W)`,
-`C̄(W)`, and `C'(W)` (Theorem II.1.33), and the homogeneous Poisson specialization bridging to
-`StochasticDifferentialEquationsWithJumps`.
+Compensated stochastic integrals `W * (μ − ν)` against integer-valued random measures and their
+predictable integrability criteria (Jacod–Shiryaev §II.1d, pp. 71–75).
 
 ### 2.1 Slice integrals, predictable projection lemma, and `G_loc(μ)`
 
@@ -410,11 +400,8 @@ Theorem I.4.56c (§1.1) therefore produces a purely discontinuous local martinga
 
 ### 2.2 Properties and predictable variation criteria (`C(W)`, `C̄(W)`, `C'(W)`)
 
-This section develops the calculus of `W * (μ − ν)`—agreement with `(W * μ) − (W * ν)` when
-`|W| * μ ∈ 𝒜_loc⁺`, stopping and associativity with predictable integrands, the exact
-predictable criteria characterizing `ℳ²_loc`, `𝒜_loc`, and `G_loc(μ)` (Jacod–Shiryaev Propositions
-II.1.28, II.1.30, Theorem II.1.33, pp. 72–75)—and bridges the homogeneous Poisson case to
-`StochasticDifferentialEquationsWithJumps`.
+Calculus, predictable variation criteria, and homogeneous Poisson specialization of `W * (μ − ν)`
+(Jacod–Shiryaev §II.1d, pp. 72–75).
 
 **Targets.**
 
@@ -438,16 +425,15 @@ II.1.28, II.1.30, Theorem II.1.33, pp. 72–75)—and bridges the homogeneous Po
      (`inGloc_iff`);
    - (d) if `W̃ ≥ −1` identically (and `IsSliceIntegrable P ν W`), then `Ŵ ≤ 1` on `{a < 1}` up to
      evanescence and `W ∈ G_loc(μ)` iff `C'(W) ∈ 𝒜_loc⁺` (`inGloc_iff_rmHellingerVar`).
-4. **Homogeneous Poisson bridge** (`compensatedRMIntegral_of_homogeneous_poisson`). Every
+4. **Homogeneous Poisson specialization** (`compensatedRMIntegral_of_homogeneous_poisson`). Every
    integer-valued filtered Poisson random measure of StochasticDifferentialEquationsWithJumps §1.1
    with intensity `nnvolume.prod F` is an `IsExtendedPoissonRandomMeasure` of intensity
-   `nnvolume.prod F` (the converse is Watanabe's theorem in §5.1). For any extended Poisson random
-   measure `μ` of intensity `nnvolume.prod F` and predictable `W` with almost surely finite energy
-   `∫_{(0, t] × E} W² ds dF < ∞` for every `t`, `compensatedRMIntegral_of_homogeneous_poisson`
-   proves `W ∈ G_loc(μ)`, `W * (μ − ν) ∈ ℳ²_loc`, and
-   `⟨W * (μ − ν)⟩_t = ∫_{(0, t] × E} W² ds dF`. By `L²` elementary approximation in `ℳ²` and
-   localization, `W * (μ − ν)` then coincides up to indistinguishability with
-   `IsCompensatedPoissonIntegral` of StochasticDifferentialEquationsWithJumps §§1.2–1.3.
+   `nnvolume.prod F`. For any extended Poisson random measure `μ` of intensity `nnvolume.prod F`
+   and predictable `W` with almost surely finite energy `∫_{(0, t] × E} W² ds dF < ∞` for every
+   `t`, `compensatedRMIntegral_of_homogeneous_poisson` proves `W ∈ G_loc(μ)`,
+   `W * (μ − ν) ∈ ℳ²_loc`, and `⟨W * (μ − ν)⟩_t = ∫_{(0, t] × E} W² ds dF`. Consequently
+   `W * (μ − ν)` agrees up to indistinguishability with `IsCompensatedPoissonIntegral` of
+   StochasticDifferentialEquationsWithJumps §§1.2–1.3.
 
 *Route.* Target 1: when `|W| * μ ∈ 𝒜_loc⁺`, `(W * μ) − (W * ν)` is a local martingale of locally
 integrable variation (§1.2), hence purely discontinuous (§1.1), with jump `W̃`; uniqueness from
@@ -482,21 +468,14 @@ StochasticDifferentialEquationsWithJumps §1.1, §1.2, §1.3; Mathlib `Real.sqrt
 
 ## Layer 3: Characteristics and canonical representation of semimartingales
 
-This layer develops Jacod–Shiryaev §§II.2a–II.2c (pp. 75–85): truncation functions `𝒞_t^d`, the
-triplet of characteristics `(B(h), C, ν)`, good versions and differential characteristics
-`(A, b, c, K)`, the modified second characteristic `C̃(h)`, the local-martingale criterion
-(Theorem II.2.21), change of truncation (Proposition II.2.24), special and locally
-square-integrable criteria (Proposition II.2.29), characteristics of `X − B` (Proposition
-II.2.32), and the canonical representation (Theorem II.2.34, Corollary II.2.38).
+Semimartingale characteristics `(B(h), C, ν)`, the modified second characteristic, integrability
+criteria, and canonical representation (Jacod–Shiryaev §§II.2a–II.2c, pp. 75–85).
 
 ### 3.1 Truncation functions and the triplet of characteristics
 
-A general semimartingale may have non-integrable large jumps, so it has no unique predictable
-drift without first cutting off large jumps via a truncation function `h ∈ 𝒞_t^d`. This section
-defines `IsTruncationFunction`, `IsAdmissibleTriplet`, and `IsCharacteristics`, proves that the
-truncated process `X(h)` is special, establishes existence of a good version with differential
-characteristics `(A, b, c, K)`, and proves uniqueness of `(B, C, ν)` (Jacod–Shiryaev II.2.3–II.2.15,
-pp. 75–78).
+Because a general semimartingale may have non-integrable large jumps, defining a predictable drift
+requires cutting off large jumps via a truncation function `h ∈ 𝒞_t^d` (Jacod–Shiryaev
+§§II.2a–II.2b, pp. 75–78).
 
 **Targets.**
 
@@ -553,10 +532,9 @@ of the canonical decomposition (SemimartingaleIntegration §3.2), uniqueness of 
 
 ### 3.2 Modified second characteristic and local-martingale characterization
 
-For limit theorems and martingale problems, it is convenient to replace `C` by the modified second
-characteristic `C̃(h) = ⟨M(h)⟩`, which absorbs the small-jump quadratic variation. This section
-proves the formula for `C̃(h)` with its jump-subtraction term `−∑ ΔB^i ΔB^j` and proves the
-local-martingale characterization of characteristics (Jacod–Shiryaev II.2.16–II.2.21, pp. 79–81).
+The modified second characteristic `C̃(h) = ⟨M(h)⟩` absorbs small-jump quadratic variation into `C`
+and enters the local-martingale characterization of characteristics (Jacod–Shiryaev
+II.2.16–II.2.21, pp. 79–81).
 
 **Targets.**
 
@@ -579,7 +557,7 @@ is predictable of finite variation), `[B^i, B^j]_t = ∑_{s ≤ t} ΔB^i_s ΔB^j
 Target 2: `(⇒)` follows from Definition II.2.6, Target 1, and §1.2. `(⇐)`: condition (i) shows
 `X = X_0 + X̌(h) + M(h) + B` is a semimartingale with first characteristic `B`; condition (iii)
 with localization and monotone class identifies `E[W * μ^X_∞] = E[W * ν_∞]` for all nonnegative
-`P̃`-measurable `W` supported away from `{x = 0}`, and since BOTH `μ^X` and `ν` assign mass `0` to
+`P̃`-measurable `W` supported away from `{x = 0}`, and since both `μ^X` and `ν` assign mass `0` to
 `ℝ≥0 × {0}` (by `IsAdmissibleTriplet.ν_no_zero_jump`), `ν` is the compensator of `μ^X`; condition
 (ii) identifies `⟨M(h)^i, M(h)^j⟩ = C̃^{ij}(h)`, which by Target 1 forces
 `⟨X^{c, i}, X^{c, j}⟩ = C^{ij}`.
@@ -598,10 +576,8 @@ with localization and monotone class identifies `E[W * μ^X_∞] = E[W * ν_∞]
 
 ### 3.3 Change of truncation, special/`ℳ²_loc` criteria, and canonical representation
 
-This section proves how characteristics transform under changing the truncation function `h`,
-reads off special and locally square-integrable semimartingales directly from `ν`, computes the
-characteristics of `X − B`, and establishes the canonical representation of every semimartingale
-(Jacod–Shiryaev II.2.24–II.2.38, pp. 81–85).
+Change of truncation, integrability criteria, drift subtraction, and canonical representation
+(Jacod–Shiryaev §§II.2b–II.2c, pp. 81–85).
 
 **Targets.**
 
@@ -648,10 +624,9 @@ combining with Target 2 yields Corollary II.2.38.
 
 ## Layer 4: Doléans-Dade exponential, exponential characterization, and discrete examples
 
-This layer provides the Chapter I bridge on the Doléans-Dade stochastic exponential for general
-real and complex semimartingales with jumps (Theorem I.4.61), establishes the Fourier exponential
-and bounded-`C²` characterizations of characteristics (Jacod–Shiryaev §II.2d), and computes
-characteristics for discrete time-changed, one-point, and empirical processes (Jacod–Shiryaev §II.3).
+The real and complex Doléans-Dade exponential with jumps (Jacod–Shiryaev §I.4f, pp. 58–60),
+Fourier and bounded-`C²` characterizations (§II.2d, pp. 85–91), and discrete/point-process models
+(§II.3, pp. 91–101).
 
 ### 4.1 The Doléans-Dade stochastic exponential
 
@@ -704,10 +679,8 @@ the finitely many times on `[0, t]` with `ΔX_s = −1`. Local-martingale preser
 
 ### 4.2 Exponential and bounded-`C²` characterizations of characteristics
 
-This section proves the Fourier exponential and bounded-`C²` martingale-problem characterizations
-of semimartingale characteristics, the `d`-dimensional Lévy–Khintchine uniqueness lemma, the
-quotient characterization via `e^{i⟪u, X⟫} / ℰ(A(u))`, and the conditional characteristic function
-of jumps at predictable times (Jacod–Shiryaev §II.2d, pp. 85–91).
+Fourier exponential and bounded-`C²` martingale characterizations of semimartingale
+characteristics (Jacod–Shiryaev §II.2d, pp. 85–91).
 
 **Targets.**
 
@@ -768,13 +741,8 @@ SemimartingaleIntegration §3.2, §9.2, §9.4; Mathlib `MeasureTheory.Measure.ex
 
 ### 4.3 Time-changed discrete semimartingales, one-point, and empirical processes
 
-This section computes explicit characteristics for the canonical discrete-time and point-process
-families used in functional limit theorems: time-changed discrete partial sums, one-point
-processes, and normalized empirical processes (Jacod–Shiryaev §§II.3a–II.3d, pp. 91–101). Unlike
-[PointProcessLikelihood](../PointProcessLikelihood/README.md) §3.4 (which states the hazard
-compensator in prose on the canonical `TemporalPointMeasure` carrier), the results here establish
-compiled Lean formulas on `ℝ≥0`-indexed processes and extract the full semimartingale
-characteristics `(B^n, 0, ν^n)` of the normalized empirical process.
+Explicit characteristics for time-changed discrete partial sums, one-point processes, and
+normalized empirical processes on `ℝ≥0` (Jacod–Shiryaev §§II.3a–II.3d, pp. 91–101).
 
 **Targets.**
 
@@ -809,8 +777,9 @@ individual one-point martingales `1_{Z_i ≤ t} − ∫_0^{t ∧ Z_i} g(s) / G([
 independent filtration, project down to `𝓕^{Y^n}`, and rescale `Y^n` to `V^n` using `|ΔV^n| = n^{−1/2} ≤ 1`
 so `h(ΔV^n) = ΔV^n`.
 
-*Needs:* §1.2, §3.1, §3.2; GeneralTheoryOfProcesses §1.3, §4.6, §4.8; Tau Ceti
-`MeasureTheory.Filtration.natural`, `MeasureTheory.Filtration.nullAugment`, `TauCeti.nnvolume`.
+*Needs:* §1.2, §3.1, §3.2; GeneralTheoryOfProcesses §1.3, §4.6, §4.8; Mathlib
+`MeasureTheory.Filtration.natural`; Tau Ceti `MeasureTheory.Filtration.nullAugment`,
+`TauCeti.nnvolume`.
 
 **Checks.**
 
@@ -821,26 +790,19 @@ so `h(ΔV^n) = ΔV^n`.
 
 ## Layer 5: PII, extended Poisson, Gaussian, and conditional PII
 
-This layer develops Jacod–Shiryaev §§II.4–II.6 (pp. 101–127): Watanabe's characterizations of
-extended Poisson random measures and point processes, PII-semimartingales and the inhomogeneous
-Lévy–Khintchine formula, stationary PIIS and the 1D bridge to `TauCeti.IsLevyProcess`, Gaussian
-martingales with and without fixed discontinuities, law uniqueness from deterministic
-characteristics, general non-semimartingale PIIs, and `ℋ`-conditional PIIs.
+Watanabe's theorems, PII-semimartingales, Gaussian martingales, non-semimartingale PIIs, and
+`ℋ`-conditional PIIs (Jacod–Shiryaev §§II.4–II.6, pp. 101–129).
 
 ### 5.1 Watanabe's characterization of extended Poisson random measures and processes
 
-Proposition II.1.21 showed that an extended Poisson random measure has deterministic compensator
-`m`. Watanabe's theorems establish the converse for both random measures and point processes with
+Watanabe's theorems invert Proposition II.1.21 (§1.3) for random measures and point processes with
 arbitrary (possibly discontinuous) deterministic intensities in general filtrations (Jacod–Shiryaev
-Theorems II.4.5 and II.4.8, pp. 103–106), contrasting with
-[PointProcessLikelihood](../PointProcessLikelihood/README.md) §4.4 (which proves canonical-space
-law uniqueness for unit-rate internal intensity `1` on `TemporalPointMeasure E`).
+Theorems II.4.5 and II.4.8, pp. 103–106).
 
 **Targets.**
 
 1. *Point processes and extended Poisson processes.* Define `IsPointProcess` and
-   `IsExtendedPoissonProcess` (including `integrable : ∀ t, Integrable (N t) P` alongside
-   `mean_eq : ∀ t, ∫ ω, N t ω ∂P = A t`).
+   `IsExtendedPoissonProcess` (with `N_t ∈ L¹(P)` and `E[N_t] = A_t` for all `t`).
 2. **Watanabe's theorem for extended Poisson random measures** (JS Theorem II.4.8, p. 104). An
    integer-valued random measure `μ` on `ℝ≥0 × E` is extended Poisson with σ-finite deterministic
    intensity `m` iff `fun _ ↦ m` is the compensator of `μ`; moreover, if `m({t} × E) = 0` for
@@ -876,9 +838,9 @@ Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure`,
 
 ### 5.2 PII-semimartingales, inhomogeneous Lévy–Khintchine formula, and law uniqueness
 
-This section proves the central characterization of semimartingales with independent increments
-(Jacod–Shiryaev §§II.4c–II.4d, Theorems II.4.4, II.4.14, II.4.15, II.4.25, II.4.36, Corollary
-II.4.19, Proposition II.4.26, pp. 102–113) and bridges 1D stationary PIIs to `TauCeti.IsLevyProcess`.
+PII-semimartingales, stationary PIIS (including the `d = 1` identification with
+`TauCeti.IsLevyProcess`), Gaussian martingales, and law uniqueness (Jacod–Shiryaev §§II.4a,
+II.4c–II.4d, pp. 102–113).
 
 **Targets.**
 
@@ -892,8 +854,8 @@ II.4.19, Proposition II.4.26, pp. 102–113) and bridges 1D stationary PIIs to `
    PII iff its characteristics admit a deterministic admissible version `(B, C, ν)`, in which
    case `E[e^{i⟪u, X_t − X_s⟫}] = piiCharFunFormula h B C ν u s t` for all `s ≤ t`, `u`
    (`isFilteredPII_iff_exists_deterministic_characteristics`).
-3. **Stationary PIIS and 1D Lévy bridge** (JS Corollary II.4.19, p. 107). A càdlàg adapted `X`
-   with `X 0 = 0` a.s. is a filtered PIIS iff it is a semimartingale with deterministic linear
+3. **Stationary PIIS and 1D Lévy identification** (JS Corollary II.4.19, p. 107). A càdlàg adapted
+   `X` with `X 0 = 0` a.s. is a filtered PIIS iff it is a semimartingale with deterministic linear
    characteristics `(t • b, t • c, nnvolume.prod F)`, yielding the stationary Lévy–Khintchine
    formula `E[e^{i⟪u, X_t⟫}] = exp(t · ψ(u))` (`isFilteredPIIS_iff_linear_characteristics`). At
    `d = 1` with `standardTruncation 1`, the scalar coordinate is a `TauCeti.IsLevyProcess` whose
@@ -934,10 +896,10 @@ forces all finite-dimensional joint characteristic functions with `1_F` (`F ∈ 
 `P` and `Q`; Proposition II.4.26 applies Itô's formula to `exp(−g * μ^X)` and solves the
 deterministic Doléans-Dade equation.
 
-*Needs:* §1.3, §3.1, §4.1, §4.2; LevyProcesses §1.2; LevyItoDecomposition §4.1; Tau Ceti
-`TauCeti.IsLevyProcess`, `TauCeti.HasLevyTriplet`, `TauCeti.LevyTriplet`,
+*Needs:* §1.3, §3.1, §4.1, §4.2; Tau Ceti `TauCeti.IsLevyProcess`, `TauCeti.HasLevyTriplet`,
+`TauCeti.LevyTriplet`, `MeasureTheory.Filtration.nullAugment`; Mathlib
 `ProbabilityTheory.IsGaussianProcess`, `MeasureTheory.Filtration.natural`,
-`MeasureTheory.Filtration.nullAugment`; Mathlib `MeasureTheory.Measure.ext_of_charFun`, `tprod`.
+`MeasureTheory.Measure.ext_of_charFun`, `tprod`.
 
 **Checks.**
 
@@ -958,11 +920,8 @@ deterministic Doléans-Dade equation.
 ### 5.3 General (non-semimartingale) PIIs and generalized characteristics
 
 Every PII differs from a PII-semimartingale by a deterministic càdlàg drift `A` (possibly of
-unbounded variation). This section builds generalized deterministic characteristics `(B, C, ν)`
-where `B` is merely càdlàg, the generalized modified second characteristic `C̃(h)` (well defined
-even when `|h|² * ν_t = ∞`), canonical path-space existence and uniqueness on `TauCeti.Cadlag`,
-and the martingale characterization of all PIIs (Jacod–Shiryaev §II.5, Theorems II.5.1, II.5.2,
-II.5.10, Corollary II.5.11, pp. 114–124).
+unbounded variation), requiring generalized deterministic characteristics `(B, C, ν)` with càdlàg
+`B` (Jacod–Shiryaev §II.5, pp. 114–124).
 
 **Targets.**
 
@@ -1018,23 +977,30 @@ is a semimartingale iff `B` is one iff `B` has locally bounded variation.
 
 ### 5.4 Conditionally independent increments (`ℋ`-PII)
 
-Processes with increments conditionally independent of the past given an initial σ-algebra
-`ℋ ≤ 𝓕_0` arise as weak limits of semimartingales under stable convergence (mixed Gaussian,
-Cox, and mixed PII limits). Under regular conditional probabilities (Hypothesis II.6.4), every
-result of §5.2 lifts verbatim with "deterministic" replaced by "`ℋ`-measurable" (Jacod–Shiryaev
-§II.6, Theorems II.6.5, II.6.6, II.6.11, pp. 124–129).
+Under regular conditional probabilities on a raw (uncompleted) filtered probability space
+`(Ω, mΩ, 𝓕₀, P)` (Hypothesis II.6.4), the semimartingale criterion, characteristic
+characterization, and law uniqueness of §5.2 extend on the completed basis
+`(𝓕₀.nullAugment P, P.completion)` to processes with increments conditionally independent of the
+past given `ℋ ≤ 𝓕₀ 0` (`ℋ`-PII), replacing deterministic quantities by `ℋ`-measurable ones and
+expectations by conditional expectations given `ℋ` (Jacod–Shiryaev §II.6, pp. 124–129). Formulating
+Hypothesis II.6.4 on the raw basis `(Ω, mΩ, 𝓕₀, P)` avoids the completion obstructions that prevent
+a countably generated filtration decomposition or regular conditional probability kernel on a
+`P`-completed ambient σ-algebra.
 
 **Targets.**
 
-1. *`ℋ`-PII and regular conditional probability basis* (JS Definitions II.6.2, Hypothesis II.6.4,
-   pp. 124–125). Define `IsConditionallyIndependentIncrements` and `HasRegularCondProbBasis`.
-2. **Semimartingale criterion for an `ℋ`-PII** (JS Theorem II.6.5, p. 125). Under Hypothesis
-   II.6.4, an `ℋ`-PII `X` is a semimartingale iff for every `u ∈ ℝ^d` there exists an
-   `ℋ`-measurable finite-variation version of `t ↦ E[e^{i⟪u, X_t⟫} | ℋ]`
+1. *`ℋ`-PII and regular conditional probability basis* (JS Definition II.6.2, Hypothesis II.6.4,
+   pp. 124–125). Define `IsConditionallyIndependentIncrements` and `HasRegularCondProbBasis` on a
+   raw filtered probability space `(Ω, mΩ, 𝓕₀, P)`.
+2. **Semimartingale criterion for an `ℋ`-PII** (JS Theorem II.6.5, p. 125). On the completed basis
+   `(𝓕₀.nullAugment P, P.completion)` of a raw basis satisfying Hypothesis II.6.4, an `ℋ`-PII `X`
+   is a semimartingale iff for every `u ∈ ℝ^d` there exists an `ℋ`-measurable finite-variation
+   version of `t ↦ E[e^{i⟪u, X_t⟫} | ℋ]`
    (`IsConditionallyIndependentIncrements.isSemimartingale_iff`).
-3. **Characterization of `ℋ`-PII-semimartingales** (JS Theorem II.6.6, p. 125). Under Hypothesis
-   II.6.4, a semimartingale `X` with `X 0 = 0` a.s. is an `ℋ`-PII iff it admits an `ℋ`-measurable
-   admissible version `(B, C, ν)` of its characteristics, in which case
+3. **Characterization of `ℋ`-PII-semimartingales** (JS Theorem II.6.6, p. 125). On the completed
+   basis `(𝓕₀.nullAugment P, P.completion)` of a raw basis satisfying Hypothesis II.6.4, a
+   semimartingale `X` with `X 0 = 0` a.s. is an `ℋ`-PII iff it admits an `ℋ`-measurable admissible
+   version `(B, C, ν)` of its characteristics, in which case
    `E[e^{i⟪u, X_t − X_s⟫} | ℋ] = piiCharFunFormula h (B · ω) (C · ω) (ν ω) u s t` a.s.
    (`isConditionallyIndependentIncrements_iff_measurable_characteristics`).
 4. **Uniqueness of the `ℋ`-conditional law** (JS Theorem II.6.11, p. 126). On an ambient
@@ -1044,18 +1010,19 @@ result of §5.2 lifts verbatim with "deterministic" replaced by "`ℋ`-measurabl
    `⨆ t, 𝒢 t` (`conditionalPIISemimartingale_law_unique`).
 
 *Route.* Using the regular conditional probability kernel `R(ω, dω')` of `HasRegularCondProbBasis`
-and the countably generated filtration decomposition `𝓕_t = ⋂_{s > t} (ℋ ⊔ 𝒢_s)`, prove that for
+and the countably generated filtration decomposition `𝓕₀ t = ⋂_{s > t} (ℋ ⊔ 𝒢 s)`, prove that for
 `P`-a.e. `ω`, `X` is a semimartingale (resp. PII, resp. has characteristics `(B(ω), C(ω), ν(ω))`)
-under the disintegrated probability measure `R(ω, ·)` on the filtration `𝒢`, and conversely
-(Jacod–Shiryaev Lemma II.6.13–II.6.15, pp. 127–128). Applying Theorems II.4.14 and II.4.15 (§5.2)
-fiberwise under `R(ω, ·)` and selecting `ℋ`-measurable versions yields Theorems II.6.5 and II.6.6.
-For Theorem II.6.11, note that the canonical path space `Cadlag (EuclideanSpace ℝ (Fin d))` is
-standard Borel (SkorokhodSpace §1.4), verifying Hypothesis II.6.4 automatically (JS Lemma II.6.10,
-p. 126), so Theorem II.6.6 determines all joint expectations `E[1_F exp(i ∑ u_j · (X_{t_j} − X_{t_{j−1}}))]`
-(`F ∈ ℋ`) identically under `P` and `Q`, forcing `P = Q` on `⨆ t, 𝒢 t`.
+under the disintegrated probability measure `R(ω, ·)` on the completed filtration
+`𝒢.rightCont.nullAugment (R ω)`, and conversely (Jacod–Shiryaev Lemmas II.6.13–II.6.15,
+pp. 127–128). Applying Theorems II.4.14 and II.4.15 (§5.2) fiberwise under `R(ω, ·)` and selecting
+`ℋ`-measurable versions yields Theorems II.6.5 and II.6.6. For Theorem II.6.11, the canonical path
+space `Cadlag (EuclideanSpace ℝ (Fin d))` is standard Borel (SkorokhodSpace §1.4), verifying
+Hypothesis II.6.4 on the raw canonical basis (JS Lemma II.6.10, p. 126), so Theorem II.6.6
+determines all joint expectations `E[1_F exp(i ∑ u_j · (X_{t_j} − X_{t_{j−1}}))]` (`F ∈ ℋ`)
+identically under `P` and `Q`, forcing `P = Q` on `⨆ t, 𝒢 t`.
 
 *Needs:* §3.1, §4.2, §5.2; SkorokhodSpace §1.4; Mathlib `ProbabilityTheory.Kernel`,
-`MeasureTheory.condExp`; Tau Ceti `MeasureTheory.Filtration.natural`,
+`MeasureTheory.condExp`, `MeasureTheory.Filtration.natural`; Tau Ceti
 `MeasureTheory.Filtration.nullAugment`.
 
 **Checks.**
@@ -1068,17 +1035,14 @@ p. 126), so Theorem II.6.6 determines all joint expectations `E[1_F exp(i ∑ u_
 
 ## Layer 6: Stochastic logarithm, multiplicative decomposition, and exponential compensators
 
-This layer develops Jacod–Shiryaev §II.8 (pp. 134–141): the stochastic logarithm `ℒog` and its
-inverse relation with `ℰ`, Yor's product formulas, the characteristic transformation of
-`X ↦ ℒog(e^X)`, the multiplicative decomposition of strictly positive special semimartingales,
-and exponentially special semimartingales with their exponential compensators.
+The stochastic logarithm, Yor's identities, multiplicative decompositions, and exponential
+compensators (Jacod–Shiryaev §II.8, pp. 134–141).
 
 ### 6.1 The stochastic logarithm and Yor's formulas
 
-The stochastic logarithm `ℒog(Y) = Y₋⁻¹ ● Y` provides the exact inverse to `ℰ` on semimartingales
-that never touch `0` together with their left limits, and Yor's formulas express products of
-stochastic exponentials and logarithms through covariations (Jacod–Shiryaev §II.8a, Theorem II.8.3,
-Corollary II.8.7, eqs. II.8.19–II.8.20, pp. 134–138).
+The stochastic logarithm `ℒog(Y) = Y₋⁻¹ ● Y` inverts `ℰ` on semimartingales with `Y ≠ 0` and
+`Y₋ ≠ 0`, and Yor's formulas relate products of `ℰ` and `ℒog` to covariations (Jacod–Shiryaev
+§II.8a, pp. 134–138).
 
 **Targets.**
 
@@ -1118,10 +1082,8 @@ uniqueness of `ℰ` (§4.1); invert via `ℒog` for eq. (8.20).
 
 ### 6.2 Characteristics of `ℒog(e^X)` and multiplicative decomposition
 
-This section translates between the ordinary exponential `e^X` and the stochastic exponential
-`ℰ(X̃)` at the level of characteristics, and proves the multiplicative decomposition of strictly
-positive special semimartingales (Jacod–Shiryaev Theorem II.8.10, Corollary II.8.16, Theorem
-II.8.21, pp. 136–140).
+Characteristic transformation under `X ↦ ℒog(e^X)` and multiplicative decomposition of strictly
+positive special semimartingales (Jacod–Shiryaev §II.8a, pp. 136–140).
 
 **Targets.**
 
@@ -1171,11 +1133,8 @@ SemimartingaleIntegration §3.2, §8.5, §9.1.
 
 ### 6.3 Exponentially special semimartingales and exponential compensators
 
-A real semimartingale `X` is exponentially special when `exp(X − X_0)` is special, enabling
-exponential tilting (Esscher transforms) and Laplace-cumulant compensators. This section
-characterizes exponential speciality through `ν` and proves existence, uniqueness, and the
-explicit characteristic formula for the exponential compensator (Jacod–Shiryaev §II.8b,
-Definitions II.8.25, II.8.28, Propositions II.8.26, II.8.29, pp. 140–141).
+A real semimartingale `X` is exponentially special when `exp(X − X_0)` is special (Jacod–Shiryaev
+§II.8b, pp. 140–141).
 
 **Targets.**
 
@@ -1225,36 +1184,31 @@ conversely `D = e^V`. Comparing the canonical additive drift `K` of `X̃ = ℒog
 
 - **Jacod–Shiryaev Chapter III** (martingale problems for semimartingales, Girsanov's theorem for
   general semimartingales with jumps, martingale representation, and progressive conditional
-  continuous PIIs of §II.7 via the matrix-against-vector martingale integral `III.6`): consumes
-  random-measure compensators and `W * (μ − ν)` (Layers 1–2), characteristics and the exponential
-  / bounded-`C²` martingale characterizations (Layers 3–4), Doléans-Dade exponentials and
-  stochastic logarithms (Layers 4 and 6), and exponential compensators (Layer 6).
+  continuous PIIs (§II.7)): consumes random-measure compensators and `W * (μ − ν)` (Layers 1–2),
+  characteristics and the exponential / bounded-`C²` martingale characterizations (Layers 3–4),
+  Doléans-Dade exponentials and stochastic logarithms (Layers 4 and 6), and exponential
+  compensators (Layer 6).
 - **Jacod–Shiryaev Chapters VI–IX** (functional limit theorems for triangular arrays, PIIs, and
   semimartingales, paired with [SkorokhodSpace](../SkorokhodSpace/README.md)): consumes the
   modified second characteristic `C̃(h)` (§3.2), time-changed discrete semimartingale
   characteristics (§4.3), empirical process characteristics (§4.3), general PII characteristics
   and martingale criteria (§§5.2–5.3), and `ℋ`-conditional PIIs for stable convergence to mixed
   limits (§5.4).
-- **[StochasticDifferentialEquationsWithJumps](../StochasticDifferentialEquationsWithJumps/README.md)**
-  and jump-SDE roadmaps with state-dependent or non-homogeneous random-measure noise:
-  consumes general random-measure compensators and `W * (μ − ν)` (Layers 1–2).
+- [StochasticDifferentialEquationsWithJumps](../StochasticDifferentialEquationsWithJumps/README.md)
+  and state-dependent or non-homogeneous jump SDEs: consume random-measure compensators and
+  `W * (μ − ν)` (Layers 1–2).
 
 ## Scope and ownership
 
-Owned here: purely discontinuous local martingales and the Chapter I jump characterization
-(Theorem I.4.56); quasi-left-continuity; general optional and predictable random measures on
-`ℝ≥0 × E` (permitting infinite activity), predictable compensators, and kernel disintegration;
-integer-valued random measures, jump measures `μ^X`, and extended Poisson random measures;
-slice projections, `G_loc(μ)`, compensated stochastic integrals `W * (μ − ν)`, and the `C(W)`,
-`C̄(W)`, and `C'(W)` criteria; truncation functions, semimartingale characteristics `(B, C, ν)`,
-good versions and differential characteristics, modified second characteristics `C̃(h)`,
-local-martingale and exponential/bounded-`C²` characterizations, change of truncation, special and
-locally square-integrable criteria, and canonical representation; real and complex Doléans-Dade
-exponentials (Theorem I.4.61); time-changed discrete, one-point, and empirical process
-characteristics; Watanabe's theorems; PII-semimartingales, `d`-dimensional PIIS, Gaussian
-martingales, general non-semimartingale PIIs, and `ℋ`-conditional PIIs; stochastic logarithms,
-Yor's formulas, characteristic transformation of `ℒog(e^X)`, multiplicative decompositions, and
-exponential compensators.
+Owned here: purely discontinuous local martingales and jump characterization (Theorem I.4.56);
+quasi-left-continuity; general `P̃`-σ-finite optional, predictable, integer-valued, and extended
+Poisson random measures on `ℝ≥0 × E`, compensators, kernel disintegrations, and compensated
+integrals `W * (μ − ν)` on `G_loc(μ)`; `ℝ^d`-valued semimartingale characteristics `(B(h), C, ν)`,
+modified second characteristics, local-martingale and Fourier/bounded-`C²` characterizations,
+canonical representations, and discrete/one-point/empirical examples; real and complex
+Doléans-Dade exponentials (Theorem I.4.61), stochastic logarithms, Yor's formulas, multiplicative
+decompositions, and exponential compensators; Watanabe's theorems, PII-semimartingales,
+`d`-dimensional PIIS, Gaussian martingales, non-semimartingale PIIs, and `ℋ`-conditional PIIs.
 
 Disjoint from neighboring roadmaps:
 
@@ -1269,27 +1223,25 @@ Disjoint from neighboring roadmaps:
   jump SDEs; §2.2 identifies that integral as the homogeneous Poisson special case of `W * (μ − ν)`.
 - [PointProcessLikelihood](../PointProcessLikelihood/README.md) and
   [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md) restrict to
-  locally finite (finite-activity) point measures on canonical point-measure carriers:
-  PointProcessLikelihood owns internal-history hazard compensators in prose (§3.4), Jacod's
-  likelihood and point-process Girsanov (Layer 4), and canonical-space law-uniqueness Watanabe for
-  unit-rate internal intensity `1` (§4.4), excluding general random-measure compensator existence
-  and arbitrary filtrations. This roadmap owns general (possibly infinite-activity) `P̃`-σ-finite
-  random measures and compensators in arbitrary filtrations (Layers 1–2), Lean-formalized one-point
-  and normalized empirical process semimartingale characteristics (§4.3), and Watanabe's
-  characterization of extended Poisson random measures and point processes with arbitrary
-  (possibly discontinuous) deterministic intensities in general filtrations (§5.1).
+  locally finite point measures on canonical point-measure carriers: PointProcessLikelihood owns
+  internal-history hazard compensators (§3.4), Jacod's likelihood and point-process Girsanov
+  (Layer 4), and canonical-space law-uniqueness Watanabe for unit-rate internal intensity `1`
+  (§4.4). This roadmap treats arbitrary filtrations, general (possibly infinite-activity)
+  `P̃`-σ-finite random measures (Layers 1–2), one-point and normalized empirical process
+  semimartingale characteristics on `ℝ≥0` (§4.3), and Watanabe's characterization for arbitrary
+  (possibly discontinuous) deterministic intensities (§5.1).
 - [LevyProcesses](../LevyProcesses/README.md),
   [LevyItoDecomposition](../LevyItoDecomposition/README.md), and
   [InfinitelyDivisibleLawsAndTriangularArrays](../InfinitelyDivisibleLawsAndTriangularArrays/README.md)
   treat one-dimensional stationary Lévy processes and infinitely divisible laws without filtration
-  characteristics; §5.2 bridges `d = 1` stationary PIIS to `TauCeti.IsLevyProcess` and
+  characteristics; §5.2 identifies `d = 1` stationary PIIS with `TauCeti.IsLevyProcess` and
   `TauCeti.HasLevyTriplet`.
 - [StochasticCalculus](../StochasticCalculus/README.md) owns continuous Brownian exponentials
   and the standard Brownian Lévy characterization; §4.1 provides the general jump Doléans-Dade
   exponential and §5.2 derives inhomogeneous Wiener and Gaussian martingales from Theorem II.4.15.
-- [MarkovProcesses](../MarkovProcesses/README.md) owns time-homogeneous operator martingale
-  problems on path space; §4.2 owns the general semimartingale characteristic martingale
-  characterization.
+- [MarkovProcesses](../MarkovProcesses/README.md) owns deterministic (time-homogeneous and
+  time-dependent) Markov operator martingale problems on path space; §4.2 owns the general
+  (random, path-dependent predictable) semimartingale characteristic martingale characterization.
 
 Outside this roadmap: progressive conditional continuous PIIs (Jacod–Shiryaev §II.7, in
 particular `M`-biased processes II.7.8–II.7.12, which depend on the Chapter III matrix-against-vector
@@ -1329,36 +1281,34 @@ martingale part `semimartContinuousPart`, and brackets/continuous parts of integ
 Measures, Lebesgue integrals (`lintegral`), Bochner integrals (`integral`), `Measure.sum`,
 `Measure.completion`, `NullMeasurableSpace`, `StandardBorelSpace`, kernel disintegration
 `MeasureTheory.Measure.condKernel`, `ProbabilityTheory.Kernel`, conditional expectations
-`condExp`, independence `ProbabilityTheory.Indep`, `HasIndepIncrements`, characteristic function
-uniqueness `MeasureTheory.Measure.ext_of_charFun`, `EuclideanSpace`, `Matrix.PosSemidef`,
-`ContDiff`, `fderiv`, `Complex.exp`, `Complex.log`, `Real.sqrt`, `finprod`, and `tprod`.
+`condExp`, filtrations `MeasureTheory.Filtration.natural` and `Filtration.predictable`,
+independence `ProbabilityTheory.Indep`, `HasIndepIncrements`, Gaussian processes
+`ProbabilityTheory.IsGaussianProcess`, characteristic function uniqueness
+`MeasureTheory.Measure.ext_of_charFun`, `EuclideanSpace`, `Matrix.PosSemidef`, `ContDiff`,
+`fderiv`, `Complex.exp`, `Complex.log`, `Real.sqrt`, `finprod`, and `tprod`.
 
 ### From Tau Ceti
 
 Lebesgue measure on `ℝ≥0` (`TauCeti.nnvolume`, `TauCeti.MeasureTheory.Measure.NNReal`); càdlàg
-paths (`TauCeti.Cadlag`, `TauCeti.Probability.Process.SkorokhodSpace.Basic`); Gaussian processes
-(`ProbabilityTheory.IsGaussianProcess`, `TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess`);
-1D Lévy processes and Lévy–Khintchine triplets (`TauCeti.IsLevyProcess`, `TauCeti.LevyTriplet`,
+paths (`TauCeti.Cadlag`, `TauCeti.Probability.Process.SkorokhodSpace.Basic`); optional σ-algebra
+(`MeasureTheory.Filtration.optional`, `TauCeti.Probability.Process.Filtration.Optional`); natural
+filtration lemmas (`TauCeti.Probability.Process.Filtration.Natural`); null augmentation
+(`MeasureTheory.Filtration.nullAugment`, `TauCeti.Probability.Process.Filtration.NullAugmentation`);
+Gaussian process lemmas (`TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess`); 1D Lévy
+processes and Lévy–Khintchine triplets (`TauCeti.IsLevyProcess`, `TauCeti.LevyTriplet`,
 `TauCeti.HasLevyTriplet`, `TauCeti.Probability.LevyProcesses.Basic`,
 `TauCeti.Probability.InfinitelyDivisible.Exponent`); Poisson random measures and filtered Poisson
 processes (`TauCeti.Probability.IsPoissonRandomMeasure`,
 `TauCeti.Probability.IsFilteredPoissonProcess`, `TauCeti.Probability.PointProcess.Poisson.Basic`,
-`TauCeti.Probability.Process.Poisson.Filtered`); natural filtrations and null augmentation
-(`MeasureTheory.Filtration.natural`, `MeasureTheory.Filtration.nullAugment`,
-`MeasureTheory.Filtration.ambientNullAugmentation`, `TauCeti.Probability.Process.Filtration.Natural`,
-`TauCeti.Probability.Process.Filtration.Completion`,
-`TauCeti.Probability.Process.Filtration.AmbientNullAugmentation`).
+`TauCeti.Probability.Process.Poisson.Filtered`).
 
-### From SkorokhodSpace, LevyProcesses, LevyItoDecomposition, and StochasticDifferentialEquationsWithJumps
+### From SkorokhodSpace and StochasticDifferentialEquationsWithJumps
 
 - [SkorokhodSpace](../SkorokhodSpace/README.md) §1.4: identification of the Borel σ-algebra on
   `Cadlag` with the evaluation σ-algebra (used in §§5.3–5.4).
-- [LevyProcesses](../LevyProcesses/README.md) §1.2 and
-  [LevyItoDecomposition](../LevyItoDecomposition/README.md) §4.1: 1D Lévy–Khintchine law at time
-  `t` and Lévy–Itô decomposition (bridged in §5.2).
 - [StochasticDifferentialEquationsWithJumps](../StochasticDifferentialEquationsWithJumps/README.md)
   §§1.1–1.3: homogeneous filtered Poisson random measures and compensated Poisson integrals
-  (bridged in §2.2).
+  (recovered in §2.2).
 
 ## References
 
