@@ -16,10 +16,10 @@ public import TauCetiRoadmap.SemimartingaleIntegration.Suggested
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 roadmap.
 
-The file follows the four layers of `README.md` on the time index `ℝ≥0`, consuming
+The file follows the four layers of `README.md` on `ℝ≥0`, building on
 `TauCetiRoadmap.GeneralTheoryOfProcesses.Suggested` and
-`TauCetiRoadmap.SemimartingaleIntegration.Suggested`. Every `def`, `structure`, `abbrev`, and
-`instance` has a real non-trivial body with no `sorry`; only `theorem` declarations use `sorry`.
+`TauCetiRoadmap.SemimartingaleIntegration.Suggested`. Definitions, structures, and instances have
+explicit bodies; only `theorem` declarations use `sorry`.
 -/
 
 @[expose] public section
@@ -62,9 +62,9 @@ structure HasRawLocallyIntegrableMono (A : ℝ≥0 → Ω → ℝ) (𝓕 : Filtr
   zero_eq : ∀ ω, A 0 ω = 0
   locally : Locally (HasRawIntegrableMono · P) 𝓕 A P
 
-/-- `Ao` is an **optional dual projection** of a raw increasing process `A`: `Ao` is strongly
-adapted, right-continuous, nondecreasing, vanishes at `0`, has locally integrable variation, and
-its Doléans measure agrees with that of `A` on `𝓕.optional`. -/
+/-- `Ao` is an optional dual projection of a raw increasing process `A`: adapted, monotone,
+right-continuous, vanishing at `0`, of locally integrable variation, with the same Doléans measure
+as `A` on `𝓕.optional`. -/
 structure IsOptionalDualProjection (A Ao : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) : Prop where
   stronglyAdapted : StronglyAdapted 𝓕 Ao
@@ -76,7 +76,7 @@ structure IsOptionalDualProjection (A Ao : ℝ≥0 → Ω → ℝ) (𝓕 : Filtr
     doleansMeasureOfMono P A S = doleansMeasureOfMono P Ao S
 
 open scoped Classical in
-/-- The chosen **optional dual projection** `Aᵒ` of a raw increasing process `A`, or `0` if none
+/-- The chosen optional dual projection `Aᵒ` of a raw increasing process `A`, or `0` if none
 exists. -/
 def optionalDualProjection (A : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) :
     ℝ≥0 → Ω → ℝ :=
@@ -85,19 +85,19 @@ def optionalDualProjection (A : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ�
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **Existence of the optional dual projection** (Dellacherie–Meyer VI.73). -/
+/-- Existence of the optional dual projection (Dellacherie–Meyer VI.73). -/
 theorem HasRawLocallyIntegrableMono.exists_isOptionalDualProjection {A : ℝ≥0 → Ω → ℝ}
     (hA : HasRawLocallyIntegrableMono A 𝓕 P) :
     IsOptionalDualProjection A (optionalDualProjection A 𝓕 P) 𝓕 P :=
   sorry
 
-/-- **Uniqueness of the optional dual projection** up to indistinguishability. -/
+/-- Uniqueness of the optional dual projection up to indistinguishability. -/
 theorem IsOptionalDualProjection.indistinguishable {A Ao Ao' : ℝ≥0 → Ω → ℝ}
     (h₁ : IsOptionalDualProjection A Ao 𝓕 P) (h₂ : IsOptionalDualProjection A Ao' 𝓕 P) :
     Ao ≡ᵐ[P] Ao' :=
   sorry
 
-/-- **Doléans integral characterization** of `Aᵒ` on nonnegative optional processes. -/
+/-- Doléans integral characterization of `Aᵒ` on nonnegative optional processes. -/
 theorem IsOptionalDualProjection.lintegral_eq {A Ao : ℝ≥0 → Ω → ℝ}
     (hA : HasRawLocallyIntegrableMono A 𝓕 P) (hAo : IsOptionalDualProjection A Ao 𝓕 P)
     {H : ℝ≥0 × Ω → ℝ≥0∞} (hH : Measurable[𝓕.optional] H) :
@@ -105,7 +105,7 @@ theorem IsOptionalDualProjection.lintegral_eq {A Ao : ℝ≥0 → Ω → ℝ}
       = ∫⁻ ω, ∫⁻ s, H (s, ω) ∂(stieltjesMeasureOfMono (Ao · ω)) ∂P :=
   sorry
 
-/-- **Adjoint duality between optional projection and optional dual projection**
+/-- Adjoint duality between optional projection and optional dual projection
 (Dellacherie–Meyer VI.73): `E[∫_{(0, t]} (ᵒX) dA] = E[∫_{(0, t]} X d(Aᵒ)]`. -/
 theorem IsOptionalDualProjection.integral_stieltjesIntegral_optionalProjection
     {A Ao X Y : ℝ≥0 → Ω → ℝ} {c : ℝ}
@@ -124,14 +124,14 @@ theorem IsOptionalDualProjection.of_stronglyAdapted {A : ℝ≥0 → Ω → ℝ}
     IsOptionalDualProjection A A 𝓕 P :=
   sorry
 
-/-- **Jumps of `Aᵒ` at stopping times** (Dellacherie–Meyer VI.75): `ΔAᵒ_τ = E[ΔA_τ | 𝓕_τ]`. -/
+/-- Jumps of `Aᵒ` at stopping times (Dellacherie–Meyer VI.75): `ΔAᵒ_τ = E[ΔA_τ | 𝓕_τ]`. -/
 theorem IsOptionalDualProjection.jumpAt_ae_eq_condExp {A Ao : ℝ≥0 → Ω → ℝ}
     (hA : HasRawIntegrableMono A P) (hAo : IsOptionalDualProjection A Ao 𝓕 P)
     {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime 𝓕 τ) :
     jumpAt Ao τ =ᵐ[P] P[jumpAt A τ | hτ.measurableSpace] :=
   sorry
 
-/-- **Compatibility with the predictable dual projection** `(Aᵒ)ᵖ = Aᵖ` (Dellacherie–Meyer VI.74–75). -/
+/-- Compatibility with the predictable dual projection `(Aᵒ)ᵖ = Aᵖ` (Dellacherie–Meyer VI.74–75). -/
 theorem IsOptionalDualProjection.doleansMeasure_compensator_eq {A Ao : ℝ≥0 → Ω → ℝ}
     (hAo : IsOptionalDualProjection A Ao 𝓕 P) {S : Set (ℝ≥0 × Ω)}
     (hS : MeasurableSet[𝓕.predictable] S) :
@@ -172,7 +172,7 @@ def potentialOfIncreasing (A : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥
     ℝ≥0 → Ω → ℝ :=
   fun t ω ↦ cadlagModifReal (fun s ↦ P[fun ω' ↦ (increasingLimit A ω').toReal | 𝓕 s]) t ω - A t ω
 
-/-- An adapted increasing process `A` with `A 0 = 0` has **bounded potential** (`BMO` potential) with
+/-- An adapted increasing process `A` with `A 0 = 0` has bounded potential (`BMO` potential) with
 constant `C` if `E[A_∞ - A_{τ-} | 𝓕_τ] ≤ C` a.s. for every stopping time `τ`. -/
 def IsBMOPotential (A : ℝ≥0 → Ω → ℝ) (C : ℝ≥0∞) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) : Prop :=
   StronglyAdapted 𝓕 A ∧ (∀ ω, Monotone (A · ω)) ∧ (∀ ω, IsRightContinuous (A · ω)) ∧
@@ -219,7 +219,7 @@ theorem rpow_increasingLimit_le_stieltjes {f : ℝ≥0 → ℝ} (hf_mono : Monot
         ∂(stieltjesMeasureOfMono (fun t ↦ (f t) ^ (p - 1))) :=
   sorry
 
-/-- **Meyer's energy identity** (Dellacherie–Meyer VI.99) for an adapted increasing process `A`. -/
+/-- Meyer's energy identity (Dellacherie–Meyer VI.99) for an adapted increasing process `A`. -/
 theorem meyer_energy_identity {A : ℝ≥0 → Ω → ℝ}
     (hA_ad : StronglyAdapted 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA_zero : ∀ ω, A 0 ω = 0)
@@ -230,7 +230,7 @@ theorem meyer_energy_identity {A : ℝ≥0 → Ω → ℝ}
         + ∫⁻ ω, ∑' s : ℝ≥0, ‖Δ (A · ω) s‖ₑ ^ 2 ∂P :=
   sorry
 
-/-- **Meyer's energy identity for a predictable increasing process** `A`:
+/-- Meyer's energy identity for a predictable increasing process `A`:
 `E[A_∞²] = E[∫_{(0,∞)} (Z_s + Z_{s-}) dA_s]`. -/
 theorem meyer_energy_identity_predictable {A : ℝ≥0 → Ω → ℝ}
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
@@ -242,7 +242,7 @@ theorem meyer_energy_identity_predictable {A : ℝ≥0 → Ω → ℝ}
         ∂(stieltjesMeasureOfMono (A · ω)) ∂P :=
   sorry
 
-/-- **Meyer's factorial energy inequality**, adapted form (Dellacherie–Meyer VI.99, VI.105):
+/-- Meyer's factorial energy inequality, adapted form (Dellacherie–Meyer VI.99, VI.105):
 under `IsBMOPotential A C 𝓕 P`, `E[(A_∞ - A_{τ-})ⁿ | 𝓕_τ] ≤ n! Cⁿ` and `E[A_∞ⁿ] ≤ n! Cⁿ`. -/
 theorem meyer_energy_factorial_adapted {A : ℝ≥0 → Ω → ℝ} {C : ℝ≥0∞}
     (hA : IsBMOPotential A C 𝓕 P) (n : ℕ) :
@@ -252,7 +252,7 @@ theorem meyer_energy_factorial_adapted {A : ℝ≥0 → Ω → ℝ} {C : ℝ≥0
     ∫⁻ ω, (increasingLimit A ω) ^ n ∂P ≤ (n.factorial : ℝ≥0∞) * C ^ n :=
   sorry
 
-/-- **Meyer's factorial energy inequality**, predictable form: if `A` is predictable with
+/-- Meyer's factorial energy inequality, predictable form: if `A` is predictable with
 integrable limit and `Z_t ≤ C`, then `E[A_∞ⁿ] ≤ n! Cⁿ`. -/
 theorem meyer_energy_factorial_predictable {A : ℝ≥0 → Ω → ℝ} {C : ℝ} (hC0 : 0 ≤ C)
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
@@ -262,14 +262,14 @@ theorem meyer_energy_factorial_predictable {A : ℝ≥0 → Ω → ℝ} {C : ℝ
     ∫⁻ ω, (increasingLimit A ω) ^ n ∂P ≤ (n.factorial : ℝ≥0∞) * (ENNReal.ofReal C) ^ n :=
   sorry
 
-/-- **Meyer's real-exponent energy inequality**, adapted form (Dellacherie–Meyer VI.99–100):
+/-- Meyer's real-exponent energy inequality, adapted form (Dellacherie–Meyer VI.99–100):
 under `IsBMOPotential A (ENNReal.ofReal C) 𝓕 P`, `E[A_∞ᵖ] ≤ Γ(p + 1) Cᵖ` for every `1 ≤ p < ∞`. -/
 theorem meyer_energy_rpow_adapted {A : ℝ≥0 → Ω → ℝ} {C p : ℝ} (hC0 : 0 ≤ C) (hp : 1 ≤ p)
     (hA : IsBMOPotential A (ENNReal.ofReal C) 𝓕 P) :
     ∫⁻ ω, (increasingLimit A ω) ^ p ∂P ≤ ENNReal.ofReal (Real.Gamma (p + 1) * C ^ p) :=
   sorry
 
-/-- **Meyer's real-exponent energy inequality**, predictable form (Dellacherie–Meyer VI.105):
+/-- Meyer's real-exponent energy inequality, predictable form (Dellacherie–Meyer VI.105):
 if `A` is predictable with integrable limit and `Z_t ≤ C`, then `E[A_∞ᵖ] ≤ Γ(p + 1) Cᵖ` for
 every `1 ≤ p < ∞`. -/
 theorem meyer_energy_rpow_predictable {A : ℝ≥0 → Ω → ℝ} {C p : ℝ} (hC0 : 0 ≤ C) (hp : 1 ≤ p)
@@ -296,7 +296,7 @@ def ennrealExp (x : ℝ≥0∞) : ℝ≥0∞ :=
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **Garsia–Neveu inequality**, adapted form (Dellacherie–Meyer VI.102–103): if
+/-- Garsia–Neveu inequality, adapted form (Dellacherie–Meyer VI.102–103): if
 `E[A_∞ - A_{τ-} | 𝓕_τ] ≤ E[X | 𝓕_τ]` for all stopping times `τ`, then `E[A_∞ᵖ] ≤ pᵖ E[Xᵖ]` for
 every `1 ≤ p < ∞`. -/
 theorem garsiaNeveu_adapted {A : ℝ≥0 → Ω → ℝ} {X : Ω → ℝ≥0∞} {p : ℝ} (hp : 1 ≤ p)
@@ -309,7 +309,7 @@ theorem garsiaNeveu_adapted {A : ℝ≥0 → Ω → ℝ} {X : Ω → ℝ≥0∞}
     ∫⁻ ω, (increasingLimit A ω) ^ p ∂P ≤ ENNReal.ofReal (p ^ p) * ∫⁻ ω, (X ω) ^ p ∂P :=
   sorry
 
-/-- **Garsia–Neveu inequality**, predictable form: if `A` is predictable and
+/-- Garsia–Neveu inequality, predictable form: if `A` is predictable and
 `E[A_∞ - A_τ | 𝓕_τ] ≤ E[X | 𝓕_τ]` for all stopping times `τ`, then `E[A_∞ᵖ] ≤ pᵖ E[Xᵖ]` for
 every `1 ≤ p < ∞`. -/
 theorem garsiaNeveu_predictable {A : ℝ≥0 → Ω → ℝ} {X : Ω → ℝ≥0∞} {p : ℝ} (hp : 1 ≤ p)
@@ -322,7 +322,7 @@ theorem garsiaNeveu_predictable {A : ℝ≥0 → Ω → ℝ} {X : Ω → ℝ≥0
     ∫⁻ ω, (increasingLimit A ω) ^ p ∂P ≤ ENNReal.ofReal (p ^ p) * ∫⁻ ω, (X ω) ^ p ∂P :=
   sorry
 
-/-- **Continuous-time John–Nirenberg inequality for bounded potentials**, adapted form
+/-- Continuous-time John–Nirenberg inequality for bounded potentials, adapted form
 (Dellacherie–Meyer VI.105): for `0 ≤ c` and `r * c < 1`,
 `E[exp(r (A_∞ - A_{τ-})) | 𝓕_τ] ≤ (1 - r c)⁻¹`. -/
 theorem johnNirenberg_potential_adapted {A : ℝ≥0 → Ω → ℝ} {c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r)
@@ -342,7 +342,7 @@ theorem johnNirenberg_potential_tail {A : ℝ≥0 → Ω → ℝ} {c t : ℝ} (h
       ≤ᵐ[P] fun _ ↦ ENNReal.ofReal (2 * Real.exp (-t / (2 * c))) :=
   sorry
 
-/-- **Continuous-time John–Nirenberg inequality for bounded potentials**, predictable form: if `A`
+/-- Continuous-time John–Nirenberg inequality for bounded potentials, predictable form: if `A`
 is predictable with integrable limit and `Z_t ≤ c`, then `E[exp(r A_∞)] ≤ (1 - r c)⁻¹` for
 `0 ≤ r`, `r c < 1`. -/
 theorem johnNirenberg_potential_predictable {A : ℝ≥0 → Ω → ℝ} {c r : ℝ} (hc : 0 ≤ c) (hr : 0 ≤ r)
@@ -356,7 +356,7 @@ theorem johnNirenberg_potential_predictable {A : ℝ≥0 → Ω → ℝ} {c r : 
 
 end GarsiaNeveuAndPotentialJN
 
-/-! ## Layer 2: Compensator inequalities, Davis decomposition, and BDG inequalities -/
+/-! ## Layer 2: Compensator inequalities, Davis decomposition, and Burkholder–Davis–Gundy inequalities -/
 
 /-! ### §2.1 Dual and compensator inequalities (Burkholder–Lenglart and Meyer–Yor) -/
 
@@ -389,7 +389,7 @@ theorem runningSup_eq_supInf_stoppedProcess (X : ℝ≥0 → Ω → ℝ) (t : �
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **Dual Doob / Meyer–Yor upper `Lᵖ` compensator inequality** (Dellacherie–Meyer VI.103):
+/-- Dual Doob / Meyer–Yor upper `Lᵖ` compensator inequality (Dellacherie–Meyer VI.103):
 for `1 ≤ p < ∞`, `E[(Aᵖ_∞)ᵖ] ≤ pᵖ E[A_∞ᵖ]`. -/
 theorem lintegral_rpow_compensator_le {A : ℝ≥0 → Ω → ℝ} {p : ℝ} (hp : 1 ≤ p)
     (hA_ad : StronglyAdapted 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
@@ -399,7 +399,7 @@ theorem lintegral_rpow_compensator_le {A : ℝ≥0 → Ω → ℝ} {p : ℝ} (hp
       ≤ ENNReal.ofReal (p ^ p) * ∫⁻ ω, (increasingLimit A ω) ^ p ∂P :=
   sorry
 
-/-- **Reverse `Lᵖ` compensator inequality with jump correction** for `1 ≤ p < ∞`:
+/-- Reverse `Lᵖ` compensator inequality with jump correction for `1 ≤ p < ∞`:
 `E[A_∞ᵖ] ≤ (2p)ᵖ (E[(Aᵖ_∞)ᵖ] + E[((ΔA)^*_∞)ᵖ])`. -/
 theorem lintegral_rpow_le_compensator_add_jumpSupInf {A : ℝ≥0 → Ω → ℝ} {p : ℝ} (hp : 1 ≤ p)
     (hA_ad : StronglyAdapted 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
@@ -411,7 +411,7 @@ theorem lintegral_rpow_le_compensator_add_jumpSupInf {A : ℝ≥0 → Ω → ℝ
           + ∫⁻ ω, (jumpSupInf A ω) ^ p ∂P) :=
   sorry
 
-/-- **Concave Burkholder–Lenglart–Pratelli `Lʳ` inequality** for `0 < r ≤ 1`:
+/-- Concave Burkholder–Lenglart–Pratelli `Lʳ` inequality for `0 < r ≤ 1`:
 `E[A_∞ʳ] ≤ (2 - r) E[(Aᵖ_∞)ʳ]`. -/
 theorem lintegral_rpow_le_compensator_of_le_one {A : ℝ≥0 → Ω → ℝ} {r : ℝ}
     (hr0 : 0 < r) (hr1 : r ≤ 1) (hA_ad : StronglyAdapted 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
@@ -421,7 +421,7 @@ theorem lintegral_rpow_le_compensator_of_le_one {A : ℝ≥0 → Ω → ℝ} {r 
       ENNReal.ofReal (2 - r) * ∫⁻ ω, (increasingLimit (compensator A 𝓕 P) ω) ^ r ∂P :=
   sorry
 
-/-- **Predictable-jump-corrected upper bound on `Aᵖ_∞` for `0 < r ≤ 1`**
+/-- Predictable-jump-corrected upper bound on `Aᵖ_∞` for `0 < r ≤ 1`
 (Lenglart–Lépingle–Pratelli): if `ΔA_t ≤ D_t` a.s. for a predictable process `D`, then
 `E[(Aᵖ_∞)ʳ] ≤ C_r (E[A_∞ʳ] + E[(D^*_∞)ʳ])`. -/
 theorem lintegral_compensator_rpow_le_add_predictableJump {r : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) :
@@ -433,14 +433,14 @@ theorem lintegral_compensator_rpow_le_add_predictableJump {r : ℝ} (hr0 : 0 < r
         C * (∫⁻ ω, (increasingLimit A ω) ^ r ∂P + ∫⁻ ω, (supInf D ω) ^ r ∂P) :=
   sorry
 
-/-- **BMO stability of compensators**: if `IsBMOPotential A C 𝓕 P` with `C ≠ ∞`, then `A` admits a
+/-- BMO stability of compensators: if `IsBMOPotential A C 𝓕 P` with `C ≠ ∞`, then `A` admits a
 monotone predictable compensator `B` satisfying `IsBMOPotential B (2 * C) 𝓕 P`. -/
 theorem isBMOPotential_compensator_of_isBMOPotential {A : ℝ≥0 → Ω → ℝ} {C : ℝ≥0∞}
     (hC : C ≠ ∞) (hA : IsBMOPotential A C 𝓕 P) :
     ∃ B : ℝ≥0 → Ω → ℝ, IsPredictableCompensator A B 𝓕 P ∧ IsBMOPotential B (2 * C) 𝓕 P :=
   sorry
 
-/-- **Reverse BMO potential bound from compensator and `L^∞` jump norm**: if `B` is a monotone
+/-- Reverse BMO potential bound from compensator and `L^∞` jump norm: if `B` is a monotone
 predictable compensator of `A` with `IsBMOPotential B C 𝓕 P`, then
 `IsBMOPotential A (C + ‖(ΔA)^*_∞‖_{L^∞}) 𝓕 P`. -/
 theorem isBMOPotential_of_compensator {A B : ℝ≥0 → Ω → ℝ} {C : ℝ≥0∞}
@@ -451,7 +451,7 @@ theorem isBMOPotential_of_compensator {A B : ℝ≥0 → Ω → ℝ} {C : ℝ≥
     IsBMOPotential A (C + eLpNorm (jumpSupInf A) ⊤ P) 𝓕 P :=
   sorry
 
-/-- **Signed finite-variation compensator `Lᵖ` bound**: for `1 ≤ p < ∞`,
+/-- Signed finite-variation compensator `Lᵖ` bound: for `1 ≤ p < ∞`,
 `E[Var(Aᵖ)_∞ᵖ] ≤ pᵖ E[Var(A)_∞ᵖ]`. -/
 theorem lintegral_rpow_variationProcess_compensator_le {A : ℝ≥0 → Ω → ℝ} {p : ℝ} (hp : 1 ≤ p)
     (hA_ad : StronglyAdapted 𝓕 A) (hA_fv : HasFiniteVariation A) (hA_zero : ∀ ω, A 0 ω = 0)
@@ -499,11 +499,9 @@ theorem davisJumpProcess_hasFiniteVariation_and_var_le {M : ℝ≥0 → Ω → �
       ∀ t ω, eVariationOn (davisJumpProcess M · ω) (Set.Iic t) ≤ 2 * jumpSup M t ω :=
   sorry
 
-/-- **Continuous-time Davis decomposition** (Dellacherie–Meyer VII.90): every adapted càdlàg local
-martingale `M` with `M 0 = 0` decomposes as `M = N + B` where `N ∈ ℳ²_loc` has predictable jump
-bound `|ΔN_t| ≤ 4 (ΔM)^*_{t-}` and `B` is a local martingale of locally integrable variation
-(upgrading to integrable variation whenever `E[(ΔM)^*_∞] < ∞`) satisfying
-`‖Var(B)_∞‖_{Lᵖ} ≤ 2 (p + 1) ‖(ΔM)^*_∞‖_{Lᵖ}` for every `1 ≤ p < ∞`. -/
+/-- Continuous-time Davis decomposition (Dellacherie–Meyer VII.90): `M = N + B` with `N ∈ ℳ²_loc`
+having `|ΔN_t| ≤ 4 (ΔM)^*_{t-}` and `B` a local martingale of locally integrable variation with
+`‖Var(B)_∞‖_{Lᵖ} ≤ 2 (p + 1) ‖(ΔM)^*_∞‖_{Lᵖ}` for `1 ≤ p < ∞`. -/
 theorem exists_davis_decomposition {M : ℝ≥0 → Ω → ℝ}
     (hM : IsLocalMartingale M 𝓕 P) (hM_ad : StronglyAdapted 𝓕 M)
     (hM_cadlag : ∀ ω, IsCadlag (M · ω)) (hM_zero : ∀ ω, M 0 ω = 0) :
@@ -518,7 +516,7 @@ theorem exists_davis_decomposition {M : ℝ≥0 → Ω → ℝ}
         ≤ ENNReal.ofReal ((2 * (p + 1)) ^ p) * ∫⁻ ω, (jumpSupInf M ω) ^ p ∂P :=
   sorry
 
-/-- **Davis's `L¹` upper inequality** (Dellacherie–Meyer VII.91):
+/-- Davis's `L¹` upper inequality (Dellacherie–Meyer VII.91):
 `E[M^*_∞] ≤ C₁ E[([M]^{tot}_∞)^{1/2}]`. -/
 theorem davis_inequality_upper :
     ∃ C₁ : ℝ≥0∞, C₁ ≠ ∞ ∧ ∀ M : ℝ≥0 → Ω → ℝ,
@@ -526,7 +524,7 @@ theorem davis_inequality_upper :
       ∫⁻ ω, supInf M ω ∂P ≤ C₁ * ∫⁻ ω, (quadVariationInf M 𝓕 P ω) ^ (1 / 2 : ℝ) ∂P :=
   sorry
 
-/-- **Davis's `L¹` lower inequality** (Dellacherie–Meyer VII.91):
+/-- Davis's `L¹` lower inequality (Dellacherie–Meyer VII.91):
 `c₁ E[([M]^{tot}_∞)^{1/2}] ≤ E[M^*_∞]`. -/
 theorem davis_inequality_lower :
     ∃ c₁ : ℝ≥0∞, 0 < c₁ ∧ ∀ M : ℝ≥0 → Ω → ℝ,
@@ -534,7 +532,7 @@ theorem davis_inequality_lower :
       c₁ * ∫⁻ ω, (quadVariationInf M 𝓕 P ω) ^ (1 / 2 : ℝ) ∂P ≤ ∫⁻ ω, supInf M ω ∂P :=
   sorry
 
-/-- A càdlàg local martingale with integrable `[M]^{tot}_∞^{1/2}` is a uniformly integrable
+/-- A càdlàg local martingale with integrable `([M]^{tot}_∞)^{1/2}` is a uniformly integrable
 martingale of class D. -/
 theorem isClassD_and_uniformIntegrable_of_lintegral_quadVariationInf_lt_top {M : ℝ≥0 → Ω → ℝ}
     (hM : IsLocalMartingale M 𝓕 P) (hM_ad : StronglyAdapted 𝓕 M)
@@ -559,7 +557,7 @@ def predQuadVariationInf (M : ℝ≥0 → Ω → ℝ) (P : Measure Ω) [IsFinite
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **Burkholder–Davis–Gundy upper inequality** for càdlàg local martingales with jumps
+/-- Burkholder–Davis–Gundy upper inequality for càdlàg local martingales with jumps
 (Dellacherie–Meyer VII.92): for `1 ≤ p < ∞`, `E[(M^*_∞)ᵖ] ≤ C_p E[([M]^{tot}_∞)^{p/2}]`. -/
 theorem bdg_upper {p : ℝ} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ M : ℝ≥0 → Ω → ℝ,
@@ -567,7 +565,7 @@ theorem bdg_upper {p : ℝ} (hp : 1 ≤ p) :
       ∫⁻ ω, (supInf M ω) ^ p ∂P ≤ C * ∫⁻ ω, (quadVariationInf M 𝓕 P ω) ^ (p / 2) ∂P :=
   sorry
 
-/-- **Burkholder–Davis–Gundy lower inequality** for càdlàg local martingales with jumps
+/-- Burkholder–Davis–Gundy lower inequality for càdlàg local martingales with jumps
 (Dellacherie–Meyer VII.92): for `1 ≤ p < ∞`, `c_p E[([M]^{tot}_∞)^{p/2}] ≤ E[(M^*_∞)ᵖ]`. -/
 theorem bdg_lower {p : ℝ} (hp : 1 ≤ p) :
     ∃ c : ℝ≥0∞, 0 < c ∧ ∀ M : ℝ≥0 → Ω → ℝ,
@@ -586,7 +584,7 @@ theorem bdg_stopped {p : ℝ} (hp : 1 ≤ p) :
         ≤ C * ∫⁻ ω, (quadVariationInf (stoppedProcess M τ) 𝓕 P ω) ^ (p / 2) ∂P :=
   sorry
 
-/-- **Predictable bracket upper inequality for `1 ≤ p ≤ 2`**:
+/-- Predictable bracket upper inequality for `1 ≤ p ≤ 2`:
 `E[(M^*_∞)ᵖ] ≤ C_p E[⟨M⟩_∞^{p/2}]` with no jump correction. -/
 theorem bdg_predQuadVariation_upper_of_le_two {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ M : ℝ≥0 → Ω → ℝ,
@@ -595,7 +593,7 @@ theorem bdg_predQuadVariation_upper_of_le_two {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p
       ∫⁻ ω, (supInf M ω) ^ p ∂P ≤ C * ∫⁻ ω, (predQuadVariationInf M P 𝓕 ω) ^ (p / 2) ∂P :=
   sorry
 
-/-- **Predictable bracket lower inequality for `1 ≤ p ≤ 2` with predictable jump majorant**
+/-- Predictable bracket lower inequality for `1 ≤ p ≤ 2` with predictable jump majorant
 (Lenglart–Lépingle–Pratelli): if `|ΔM_t| ≤ W_t` a.s. for a predictable `W`, then
 `E[⟨M⟩_∞^{p/2}] ≤ C_p (E[(M^*_∞)ᵖ] + E[(W^*_∞)ᵖ])`. -/
 theorem bdg_predQuadVariation_lower_of_le_two {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2) :
@@ -607,7 +605,7 @@ theorem bdg_predQuadVariation_lower_of_le_two {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p
         C * (∫⁻ ω, (supInf M ω) ^ p ∂P + ∫⁻ ω, (supInf W ω) ^ p ∂P) :=
   sorry
 
-/-- **Burkholder–Novikov–Rosenthal predictable-bracket equivalence for `2 ≤ p < ∞`**:
+/-- Burkholder–Novikov–Rosenthal predictable-bracket equivalence for `2 ≤ p < ∞`:
 `E[(M^*_∞)ᵖ]` is equivalent to `E[⟨M⟩_∞^{p/2}] + E[((ΔM)^*_∞)ᵖ]` (in particular
 `c_p E[⟨M⟩_∞^{p/2}] ≤ E[(M^*_∞)ᵖ]` holds without jump correction). -/
 theorem bdg_predQuadVariation_equiv_of_two_le {p : ℝ} (hp : 2 ≤ p) :
@@ -676,7 +674,7 @@ def martingaleHpSubmodule (p : ℝ) (hp : 1 ≤ p) (P : Measure Ω) [IsProbabili
   add_mem' := isAEMartingaleHp_add hp
   smul_mem' := isAEMartingaleHp_smul hp
 
-/-- The continuous-time **martingale Hardy space `Hᵖ`** (`1 ≤ p < ∞`) modulo
+/-- The continuous-time martingale Hardy space `Hᵖ` (`1 ≤ p < ∞`) modulo
 indistinguishability. -/
 def MartingaleHp (p : ℝ) (hp : 1 ≤ p) (P : Measure Ω) [IsProbabilityMeasure P]
     (𝓕 : Filtration ℝ≥0 mΩ) [𝓕.IsRightContinuous] [𝓕.IsComplete P] : Type _ :=
@@ -723,7 +721,7 @@ instance instNormedSpaceMartingaleHp {p : ℝ} {hp : 1 ≤ p} :
     NormedSpace ℝ (MartingaleHp p hp P 𝓕) :=
   NormedSpace.ofCore (martingaleHp_normedSpaceCore hp)
 
-/-- **`Hᵖ` is a Banach space** for every `1 ≤ p < ∞` (Dellacherie–Meyer VII.75). -/
+/-- `Hᵖ` is a Banach space for every `1 ≤ p < ∞` (Dellacherie–Meyer VII.75). -/
 theorem completeSpace_martingaleHp {p : ℝ} (hp : 1 ≤ p) :
     CompleteSpace (MartingaleHp p hp P 𝓕) :=
   sorry
@@ -766,13 +764,13 @@ theorem martingaleHpENorm_stoppedProcess_le {p : ℝ} (hp : 1 ≤ p) {M : ℝ≥
     martingaleHpENorm p (stoppedProcess M τ) 𝓕 P ≤ martingaleHpENorm p M 𝓕 P :=
   sorry
 
-/-- **Density of a.s. uniformly bounded martingales** in `Hᵖ` for every `1 ≤ p < ∞`
+/-- Density of a.s. uniformly bounded martingales in `Hᵖ` for every `1 ≤ p < ∞`
 (Dellacherie–Meyer VII.75, VII.84). -/
 theorem dense_bounded_martingaleHp {p : ℝ} (hp : 1 ≤ p) :
     Dense {M : MartingaleHp p hp P 𝓕 | ∃ C : ℝ, ∀ᵐ ω ∂P, ∀ t : ℝ≥0, |M t ω| ≤ C} :=
   sorry
 
-/-- **Density of `ℳ²`** in `H¹`. -/
+/-- Density of `ℳ²` in `H¹`. -/
 theorem dense_squareIntegrable_martingaleH1 :
     Dense {M : MartingaleHp 1 le_rfl P 𝓕 | IsSquareIntegrable M 𝓕 P} :=
   sorry
@@ -844,7 +842,7 @@ def martingaleBMOSubmodule : Submodule ℝ (Ω →ₚ[P, 𝓕] ℝ) where
   smul_mem' := isAEBMOMartingale_smul
 
 variable (P 𝓕) in
-/-- The space **`BMO`** of continuous-time martingales of bounded mean oscillation, equipped with
+/-- The space `BMO` of continuous-time martingales of bounded mean oscillation, equipped with
 the `BMO₂` norm. -/
 def MartingaleBMO : Type _ :=
   martingaleBMOSubmodule P 𝓕
@@ -883,7 +881,7 @@ instance instNormedAddCommGroupMartingaleBMO : NormedAddCommGroup (MartingaleBMO
 instance instNormedSpaceMartingaleBMO : NormedSpace ℝ (MartingaleBMO P 𝓕) :=
   NormedSpace.ofCore martingaleBMO_normedSpaceCore
 
-/-- **`BMO` is a Banach space** (Dellacherie–Meyer VII.64–67). -/
+/-- `BMO` is a Banach space (Dellacherie–Meyer VII.64–67). -/
 theorem completeSpace_martingaleBMO : CompleteSpace (MartingaleBMO P 𝓕) :=
   sorry
 
@@ -896,9 +894,8 @@ theorem MartingaleBMO.norm_mk {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale
     ‖MartingaleBMO.mk M ⟨M, hM, .of_forall fun _ _ ↦ rfl⟩‖ = (bmoENorm 2 M 𝓕 P).toReal :=
   sorry
 
-/-- **Jump and initial-value bounds for `BMO` martingales** (Dellacherie–Meyer VII.65):
-`|ΔM_τ| ≤ ‖M‖_{BMO₁}` a.s. at every stopping time `τ`, simultaneously `|ΔM_t| ≤ ‖M‖_{BMO₁}` for all
-`t` a.s., and `|M_0| ≤ ‖M‖_{BMO₁}` a.s. -/
+/-- Jump and initial-value bounds for `BMO₁` martingales (Dellacherie–Meyer VII.65):
+`|ΔM_τ| ≤ ‖M‖_{BMO₁}`, simultaneously `|ΔM_t| ≤ ‖M‖_{BMO₁}`, and `|M_0| ≤ ‖M‖_{BMO₁}` a.s. -/
 theorem IsBMOMartingale.ae_jumpAt_le {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale 1 M 𝓕 P) :
     (∀ (τ : Ω → WithTop ℝ≥0), IsStoppingTime 𝓕 τ →
       ∀ᵐ ω ∂P, ‖jumpAt M τ ω‖ₑ ≤ bmoENorm 1 M 𝓕 P) ∧
@@ -906,8 +903,8 @@ theorem IsBMOMartingale.ae_jumpAt_le {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMar
     (∀ᵐ ω ∂P, ‖M 0 ω‖ₑ ≤ bmoENorm 1 M 𝓕 P) :=
   sorry
 
-/-- **Quadratic-variation characterization of `BMO₂`**:
-`E[(M_∞ - M_{τ-})² | 𝓕_τ] = E[[M]^{tot}_∞ - [M]^{tot}_{τ-} | 𝓕_τ]`. -/
+/-- Quadratic-variation characterization of `BMO₂` (Dellacherie–Meyer VII.65): `‖M‖_{BMO₂}²` is
+the least `c` with `E[[M]^{tot}_∞ - [M]^{tot}_{τ-} | 𝓕_τ] ≤ c` a.s. for all stopping times `τ`. -/
 theorem bmoENorm_two_sq_eq_quadVariation {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale 2 M 𝓕 P) :
     bmoENorm 2 M 𝓕 P ^ 2 =
       ⨅ (c : ℝ≥0∞) (_ : ∀ τ : Ω → WithTop ℝ≥0, (hτ : IsStoppingTime 𝓕 τ) →
@@ -916,7 +913,7 @@ theorem bmoENorm_two_sq_eq_quadVariation {M : ℝ≥0 → Ω → ℝ} (hM : IsBM
           ≤ᵐ[P] fun _ ↦ c), c :=
   sorry
 
-/-- **Quadratic-variation John–Nirenberg inequality for `BMO₂`** (Dellacherie–Meyer VII.66):
+/-- Quadratic-variation John–Nirenberg inequality for `BMO₂` (Dellacherie–Meyer VII.66):
 for `0 ≤ r` with `r * ‖M‖_{BMO₂}² < 1`,
 `E[exp(r ([M]^{tot}_∞ - [M]^{tot}_{τ-})) | 𝓕_τ] ≤ (1 - r ‖M‖_{BMO₂}²)⁻¹`. -/
 theorem johnNirenberg_bmo_quadVariation {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale 2 M 𝓕 P)
@@ -928,7 +925,7 @@ theorem johnNirenberg_bmo_quadVariation {M : ℝ≥0 → Ω → ℝ} (hM : IsBMO
       ≤ᵐ[P] fun _ ↦ ENNReal.ofReal ((1 - r * (bmoENorm 2 M 𝓕 P).toReal ^ 2)⁻¹) :=
   sorry
 
-/-- **Geometric tail decay (John–Nirenberg)** for `BMO₁` martingales: for every `r > ‖M‖_{BMO₁}`
+/-- Geometric tail decay (John–Nirenberg) for `BMO₁` martingales: for every `r > ‖M‖_{BMO₁}`
 and `n : ℕ`, `P(sup_{t ≥ τ} |M_t - M_{τ-}| > n r | 𝓕_τ) ≤ (‖M‖_{BMO₁} / r)ⁿ`. -/
 theorem johnNirenberg_bmo_tail {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale 1 M 𝓕 P)
     {r : ℝ} (hr : (bmoENorm 1 M 𝓕 P).toReal < r) (n : ℕ)
@@ -939,7 +936,7 @@ theorem johnNirenberg_bmo_tail {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingal
       ≤ᵐ[P] fun _ ↦ ENNReal.ofReal (((bmoENorm 1 M 𝓕 P).toReal / r) ^ n) :=
   sorry
 
-/-- **Exponential John–Nirenberg inequality for `BMO₁`** (Dellacherie–Meyer VII.66):
+/-- Exponential John–Nirenberg inequality for `BMO₁` (Dellacherie–Meyer VII.66):
 for `0 ≤ r` with `r e ‖M‖_{BMO₁} < 1`,
 `E[exp(r sup_{t ≥ τ} |M_t - M_{τ-}|) | 𝓕_τ] ≤ e / (1 - r e ‖M‖_{BMO₁})`. -/
 theorem johnNirenberg_bmo_exp {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale 1 M 𝓕 P)
@@ -952,7 +949,7 @@ theorem johnNirenberg_bmo_exp {M : ℝ≥0 → Ω → ℝ} (hM : IsBMOMartingale
         ENNReal.ofReal (Real.exp 1 / (1 - r * Real.exp 1 * (bmoENorm 1 M 𝓕 P).toReal)) :=
   sorry
 
-/-- **Equivalence of all `BMO_p` norms** (`1 ≤ p < ∞`, Dellacherie–Meyer VII.66–67). -/
+/-- Equivalence of all `BMO_p` norms (`1 ≤ p < ∞`, Dellacherie–Meyer VII.66–67). -/
 theorem bmoENorm_equiv {p : ℝ} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ M : ℝ≥0 → Ω → ℝ,
       Martingale M 𝓕 P → UniformIntegrable M 1 P → (∀ ω, IsCadlag (M · ω)) →
@@ -965,7 +962,7 @@ theorem IsBMOMartingale.isMartingaleHp {M : ℝ≥0 → Ω → ℝ} {p : ℝ} (h
     IsMartingaleHp p M 𝓕 P :=
   sorry
 
-/-- **Exponential oscillation characterization of `BMO`** (Dellacherie–Meyer VI.107, VII.66;
+/-- Exponential oscillation characterization of `BMO` (Dellacherie–Meyer VI.107, VII.66;
 Kazamaki Theorem 2.1). -/
 theorem isBMOMartingale_iff_exists_exp_oscillation {M : ℝ≥0 → Ω → ℝ}
     (hM : Martingale M 𝓕 P) (hUI : UniformIntegrable M 1 P)
@@ -987,9 +984,8 @@ section ReverseHolderAndExponential
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- Interface predicate stating that `Z` is a strictly positive càdlàg stochastic exponential of
-`M`: `Z` is a local martingale with `Z 0 = 1`, `Z_t > 0`, `Z_{t-} > 0`, solving
-`Z_t = 1 + (Z₋ ● M)_t`. -/
+/-- `Z` is a strictly positive càdlàg stochastic exponential of `M`: a local martingale with
+`Z 0 = 1`, `Z_t > 0`, `Z_{t-} > 0`, solving `Z_t = 1 + (Z₋ ● M)_t`. -/
 structure IsStochasticExponential (M Z : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) : Prop where
   isLocalMartingale : IsLocalMartingale Z 𝓕 P
@@ -1009,7 +1005,7 @@ def stoppedLeftLim' (Z : ℝ≥0 → Ω → ℝ) (τ : Ω → WithTop ℝ≥0) (
   if h : τ ω = ⊤ then 𝓕.limitProcess Z P ω
   else leftLimProcess Z ((τ ω).untop h) ω
 
-/-- The **reverse Hölder condition `(R_p)`**: `E[(Z_∞ / Z_{τ-})ᵖ | 𝓕_τ] ≤ C` a.s. for every
+/-- The reverse Hölder condition `(R_p)`: `E[(Z_∞ / Z_{τ-})ᵖ | 𝓕_τ] ≤ C` a.s. for every
 stopping time `τ` (with `Z_{0-} := Z_0` and `Z_{∞-} := Z_∞`). -/
 def SatisfiesReverseHolder (p C : ℝ) (Z : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) : Prop :=
@@ -1018,7 +1014,7 @@ def SatisfiesReverseHolder (p C : ℝ) (Z : ℝ≥0 → Ω → ℝ) (𝓕 : Filt
         (fun ω ↦ (‖𝓕.limitProcess Z P ω‖ₑ / ‖stoppedLeftLim' Z τ 𝓕 P ω‖ₑ) ^ p)
       ≤ᵐ[P] fun _ ↦ ENNReal.ofReal C
 
-/-- The **Muckenhoupt condition `(A_q)`** (`1 < q`):
+/-- The Muckenhoupt condition `(A_q)` (`1 < q`):
 `E[(Z_τ / Z_∞)^{1/(q - 1)} | 𝓕_τ] ≤ C` a.s. for every stopping time `τ`. -/
 def SatisfiesMuckenhouptAp (q C : ℝ) (Z : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ)
     (P : Measure Ω) : Prop :=
@@ -1030,7 +1026,7 @@ def SatisfiesMuckenhouptAp (q C : ℝ) (Z : ℝ≥0 → Ω → ℝ) (𝓕 : Filt
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **`BMO` implies uniform integrability, reverse Hölder `(R_p)`, and Muckenhoupt `(A_q)`** for
+/-- `BMO` implies uniform integrability, reverse Hölder `(R_p)`, and Muckenhoupt `(A_q)` for
 positive stochastic exponentials (Dellacherie–Meyer VII.68–70; Doléans-Dade–Meyer 1979). -/
 theorem isStochasticExponential_uniformIntegrable_and_reverseHolder_of_bmo
     {M Z : ℝ≥0 → Ω → ℝ} {δ : ℝ} (hδ : 0 < δ)
@@ -1042,9 +1038,8 @@ theorem isStochasticExponential_uniformIntegrable_and_reverseHolder_of_bmo
       (∃ q > 1, ∃ C > 0, SatisfiesMuckenhouptAp q C Z 𝓕 P) :=
   sorry
 
-/-- **Converse (`(R_p)` plus lower jump ratio implies `BMO`)** (Doléans-Dade–Meyer 1979;
-Kazamaki Theorem 3.4): if a strictly positive UI stochastic exponential `Z` of `M` satisfies
-`(R_p)` (`p > 1`) and `δ Z_{t-} ≤ Z_t`, then `M ∈ BMO₂`. -/
+/-- Converse from `(R_p)` (Doléans-Dade–Meyer 1979; Kazamaki Theorem 3.4): a strictly positive UI
+stochastic exponential `Z` of `M` satisfying `(R_p)` (`p > 1`) and `δ Z_{t-} ≤ Z_t` has `M ∈ BMO₂`. -/
 theorem isBMOMartingale_of_reverseHolder {M Z : ℝ≥0 → Ω → ℝ} {δ p C : ℝ}
     (hδ : 0 < δ) (hp : 1 < p)
     (hM_loc : IsLocalMartingale M 𝓕 P) (hM_ad : StronglyAdapted 𝓕 M)
@@ -1056,7 +1051,7 @@ theorem isBMOMartingale_of_reverseHolder {M Z : ℝ≥0 → Ω → ℝ} {δ p C 
     IsBMOMartingale 2 M 𝓕 P :=
   sorry
 
-/-- **Converse (`(A_q)` plus bounded jump ratio implies `BMO`)**: if a strictly positive UI
+/-- Converse (`(A_q)` plus bounded jump ratio implies `BMO`): if a strictly positive UI
 stochastic exponential `Z` of `M` satisfies `(A_q)` and `δ Z_{t-} ≤ Z_t ≤ K Z_{t-}`, then
 `M ∈ BMO₂`. -/
 theorem isBMOMartingale_of_muckenhouptAp {M Z : ℝ≥0 → Ω → ℝ} {δ K q C : ℝ}
@@ -1070,7 +1065,7 @@ theorem isBMOMartingale_of_muckenhouptAp {M Z : ℝ≥0 → Ω → ℝ} {δ K q 
     IsBMOMartingale 2 M 𝓕 P :=
   sorry
 
-/-- **Gehring self-improvement for martingale reverse Hölder weights** (Doléans-Dade–Meyer 1979):
+/-- Gehring self-improvement for martingale reverse Hölder weights (Doléans-Dade–Meyer 1979):
 every strictly positive UI càdlàg martingale satisfying `(R_p)` (`p > 1`) satisfies `(R_q)` for
 some `q > p`. -/
 theorem gehring_self_improvement {Z : ℝ≥0 → Ω → ℝ} {p C : ℝ} (hp : 1 < p)
@@ -1096,14 +1091,14 @@ def covariationVarInf (M N : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 
     ℝ≥0∞ :=
   ‖M 0 ω * N 0 ω‖ₑ + eVariationOn (semimartCovariation M N 𝓕 P · ω) Set.univ
 
-/-- The **Fefferman bracket pairing** `E[M_0 N_0 + [M, N]_∞]` using `𝓕.limitProcess`. -/
+/-- The Fefferman bracket pairing `E[M_0 N_0 + [M, N]_∞]` using `𝓕.limitProcess`. -/
 def feffermanPairing (M N : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) : ℝ :=
   ∫ ω, (M 0 ω * N 0 ω + 𝓕.limitProcess (semimartCovariation M N 𝓕 P) P ω) ∂P
 
 variable {P : Measure Ω} [IsProbabilityMeasure P] {𝓕 : Filtration ℝ≥0 mΩ}
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- **Continuous-time Fefferman inequality** (Dellacherie–Meyer VII.82):
+/-- Continuous-time Fefferman inequality (Dellacherie–Meyer VII.82):
 `E[|M_0 N_0| + ∫_{(0,∞)} |d[M, N]_s|] ≤ √2 ‖M‖_{H¹} ‖N‖_{BMO₂}`. -/
 theorem fefferman_inequality {M N : ℝ≥0 → Ω → ℝ}
     (hM : IsMartingaleHp 1 M 𝓕 P) (hN : IsBMOMartingale 2 N 𝓕 P) :
@@ -1111,9 +1106,8 @@ theorem fefferman_inequality {M N : ℝ≥0 → Ω → ℝ}
       ≤ ENNReal.ofReal (Real.sqrt 2) * martingaleHpENorm 1 M 𝓕 P * bmoENorm 2 N 𝓕 P :=
   sorry
 
-/-- **Weighted continuous-time Fefferman inequality** (Dellacherie–Meyer VII.82): for `M ∈ H¹`,
-`N ∈ BMO₂`, and predictable `H`,
-`E[|H_0 M_0 N_0| + ∫_{(0, ∞)} |H_s| |d[M, N]_s|] ≤ √2 E[(H_0² M_0² + ∫_{(0, ∞)} H_s² d[M]_s)^{1/2}] ‖N‖_{BMO₂}`. -/
+/-- Weighted continuous-time Fefferman inequality (Dellacherie–Meyer VII.82):
+`E[|H_0 M_0 N_0| + ∫_{(0, ∞)} |H| |d[M, N]|] ≤ √2 E[(H_0² M_0² + ∫_{(0, ∞)} H² d[M])^{1/2}] ‖N‖_{BMO₂}`. -/
 theorem weighted_fefferman_inequality {M N H : ℝ≥0 → Ω → ℝ}
     (hM : IsMartingaleHp 1 M 𝓕 P) (hN : IsBMOMartingale 2 N 𝓕 P)
     (hH : IsStronglyPredictable 𝓕 H) :
@@ -1198,13 +1192,13 @@ theorem norm_feffermanDualCLM_le (N : MartingaleBMO P 𝓕) :
     ‖feffermanDualCLM P 𝓕 N‖ ≤ Real.sqrt 2 * ‖N‖ :=
   sorry
 
-/-- **Lower `BMO₁` bound of the Fefferman dual map** (Dellacherie–Meyer VII.83–89):
+/-- Lower `BMO₁` bound of the Fefferman dual map (Dellacherie–Meyer VII.83–89):
 `‖N‖_{BMO₁} ≤ 3 ‖feffermanDualCLM P 𝓕 N‖_{(H¹)*}`. -/
 theorem bmoENorm_one_le_three_mul_norm_feffermanDualCLM (N : MartingaleBMO P 𝓕) :
     bmoENorm 1 N 𝓕 P ≤ ENNReal.ofReal (3 * ‖feffermanDualCLM P 𝓕 N‖) :=
   sorry
 
-/-- **Fefferman duality, bijectivity** (Dellacherie–Meyer VII.83–89). -/
+/-- Fefferman duality, bijectivity (Dellacherie–Meyer VII.83–89). -/
 theorem bijective_feffermanDualCLM : Function.Bijective (feffermanDualCLM P 𝓕) :=
   sorry
 
@@ -1214,7 +1208,7 @@ theorem continuous_invFun_feffermanDualCLM :
   sorry
 
 variable (P 𝓕) in
-/-- **Continuous-time Fefferman duality theorem** `BMO ≃L[ℝ] (H¹)*` for càdlàg martingales with
+/-- Continuous-time Fefferman duality theorem `BMO ≃L[ℝ] (H¹)*` for càdlàg martingales with
 jumps (Dellacherie–Meyer VII.83–89). -/
 def feffermanDualEquiv :
     MartingaleBMO P 𝓕 ≃L[ℝ] StrongDual ℝ (MartingaleHp 1 le_rfl P 𝓕) where
@@ -1228,7 +1222,7 @@ theorem feffermanDualEquiv_apply (N : MartingaleBMO P 𝓕) (M : MartingaleHp 1 
     feffermanDualEquiv P 𝓕 N M = feffermanPairing M N 𝓕 P :=
   rfl
 
-/-- **Reflexive duality `(Hᵖ)* ≃ H^q`** for `1 < p < ∞` and conjugate exponent `q = p / (p - 1)`. -/
+/-- Reflexive duality `(Hᵖ)* ≃ H^q` for `1 < p < ∞` and conjugate exponent `q = p / (p - 1)`. -/
 theorem martingaleHp_dual_equiv {p q : ℝ} (hp : 1 < p) (hq : 1 < q) (hpq : p⁻¹ + q⁻¹ = 1) :
     ∃ e : MartingaleHp q hq.le P 𝓕 ≃L[ℝ] StrongDual ℝ (MartingaleHp p hp.le P 𝓕),
       ∀ (N : MartingaleHp q hq.le P 𝓕) (M : MartingaleHp p hp.le P 𝓕),
@@ -1302,7 +1296,7 @@ def semimartingaleHpSubmodule (p : ℝ≥0∞) (hp : 1 ≤ p) (P : Measure Ω) [
   add_mem' := isAESemimartingaleHp_add hp
   smul_mem' := isAESemimartingaleHp_smul hp
 
-/-- The **semimartingale space `ℋᵖ`** (`1 ≤ p ≤ ∞`) modulo indistinguishability. -/
+/-- The semimartingale space `ℋᵖ` (`1 ≤ p ≤ ∞`) modulo indistinguishability. -/
 def SemimartingaleHp (p : ℝ≥0∞) (hp : 1 ≤ p) (P : Measure Ω) [IsProbabilityMeasure P]
     (𝓕 : Filtration ℝ≥0 mΩ) [𝓕.IsRightContinuous] [𝓕.IsComplete P] : Type _ :=
   semimartingaleHpSubmodule p hp P 𝓕
@@ -1350,7 +1344,7 @@ instance instNormedSpaceSemimartingaleHp {p : ℝ≥0∞} {hp : 1 ≤ p} :
     NormedSpace ℝ (SemimartingaleHp p hp P 𝓕) :=
   NormedSpace.ofCore (semimartingaleHp_normedSpaceCore hp)
 
-/-- **`ℋᵖ` is a Banach space** for every `1 ≤ p ≤ ∞` (Dellacherie–Meyer VII.98–100). -/
+/-- `ℋᵖ` is a Banach space for every `1 ≤ p ≤ ∞` (Dellacherie–Meyer VII.98–100). -/
 theorem completeSpace_semimartingaleHp {p : ℝ≥0∞} (hp : 1 ≤ p) :
     CompleteSpace (SemimartingaleHp p hp P 𝓕) :=
   sorry
@@ -1373,7 +1367,7 @@ theorem IsSemimartingaleHp.isSpecialSemimartingale {p : ℝ≥0∞} (hp : 1 ≤ 
     IsSpecialSemimartingale X 𝓕 P :=
   sorry
 
-/-- **Canonical decomposition equivalence for `1 ≤ p < ∞`** (Dellacherie–Meyer VII.99–100):
+/-- Canonical decomposition equivalence for `1 ≤ p < ∞` (Dellacherie–Meyer VII.99–100):
 for the canonical decomposition `X = X_0 + N + B` (`B` predictable),
 `‖X‖_{ℋᵖ} ≤ j_p(N, B) ≤ (2p + 1) ‖X‖_{ℋᵖ}`. -/
 theorem semimartHpENorm_canonical_equiv {p : ℝ} (hp : 1 ≤ p) {X N B : ℝ≥0 → Ω → ℝ}
@@ -1407,14 +1401,14 @@ section EmeryAndPrelocal
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- A property `p` holds **prelocally** for `X` if `X^{τ_n -}` satisfies `p` along a localizing
+/-- A property `p` holds prelocally for `X` if `X^{τ_n -}` satisfies `p` along a localizing
 sequence `τ_n ↑ ∞`. -/
 def Prelocally (p : (ℝ≥0 → Ω → ℝ) → Prop) (𝓕 : Filtration ℝ≥0 mΩ) (X : ℝ≥0 → Ω → ℝ)
     (P : Measure Ω) : Prop :=
   ∃ τ : ℕ → Ω → WithTop ℝ≥0, IsLocalizingSequence 𝓕 τ P ∧
     ∀ n, p (stoppedProcessBefore X (τ n))
 
-/-- The extended **semimartingale `BMO` norm** `‖Y_0 + N‖_{BMO₂} + ‖Var(B)‖_{BMO_pot}` on the
+/-- The extended semimartingale `BMO` norm `‖Y_0 + N‖_{BMO₂} + ‖Var(B)‖_{BMO_pot}` on the
 canonical predictable-drift decomposition `Y = Y_0 + N + B`. -/
 def bmoSemimartENorm (Y : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) : ℝ≥0∞ :=
   ⨅ (N : ℝ≥0 → Ω → ℝ) (B : ℝ≥0 → Ω → ℝ)
@@ -1436,7 +1430,7 @@ theorem semimartHpENorm_stoppedProcess_le {p : ℝ≥0∞} (hp : 1 ≤ p) {X : �
     semimartHpENorm p (stoppedProcess X τ) 𝓕 P ≤ semimartHpENorm p X 𝓕 P :=
   sorry
 
-/-- **Émery's inequality for bounded predictable integrands** (Dellacherie–Meyer VII.101):
+/-- Émery's inequality for bounded predictable integrands (Dellacherie–Meyer VII.101):
 for `1 ≤ p ≤ ∞` and predictable `H` with `|H| ≤ C`, `‖H ● X‖_{ℋᵖ} ≤ C ‖X‖_{ℋᵖ}`. -/
 theorem emery_inequality_bdd {p : ℝ≥0∞} (hp : 1 ≤ p) {X H : ℝ≥0 → Ω → ℝ} {C : ℝ} (hC : 0 ≤ C)
     (hX : IsSemimartingaleHp p X 𝓕 P) (hH : IsStronglyPredictable 𝓕 H)
@@ -1445,7 +1439,7 @@ theorem emery_inequality_bdd {p : ℝ≥0∞} (hp : 1 ≤ p) {X H : ℝ≥0 → 
       semimartHpENorm p (H ●[𝓕, P] X) 𝓕 P ≤ ENNReal.ofReal C * semimartHpENorm p X 𝓕 P :=
   sorry
 
-/-- **Émery's `ℋᵖ`–`L^q` Hölder inequality**: for `1 ≤ p, q, r ≤ ∞` with `1/p + 1/q = 1/r`,
+/-- Émery's `ℋᵖ`–`L^q` Hölder inequality: for `1 ≤ p, q, r ≤ ∞` with `1/p + 1/q = 1/r`,
 `H ∈ L(X)` and `‖H ● X‖_{ℋʳ} ≤ ‖H^*_∞‖_{L^q} ‖X‖_{ℋᵖ}`. -/
 theorem emery_inequality_holder {p q r : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q) (hr : 1 ≤ r)
     (hpqr : p⁻¹ + q⁻¹ = r⁻¹) {X H : ℝ≥0 → Ω → ℝ}
@@ -1456,7 +1450,7 @@ theorem emery_inequality_holder {p q r : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ 
       semimartHpENorm r (H ●[𝓕, P] X) 𝓕 P ≤ eLpNorm (supInf H) q P * semimartHpENorm p X 𝓕 P :=
   sorry
 
-/-- **Stability of `BMO` under bounded predictable stochastic integration**: for `N ∈ BMO₂` and
+/-- Stability of `BMO` under bounded predictable stochastic integration: for `N ∈ BMO₂` and
 predictable `H` with `|H| ≤ C`, `H ● N ∈ BMO₂` and `‖H ● N‖_{BMO₂} ≤ C ‖N‖_{BMO₂}`. -/
 theorem bmoENorm_semimartIntegral_le {N H : ℝ≥0 → Ω → ℝ} {C : ℝ} (hC : 0 ≤ C)
     (hN : IsBMOMartingale 2 N 𝓕 P) (hH : IsStronglyPredictable 𝓕 H)
@@ -1465,10 +1459,9 @@ theorem bmoENorm_semimartIntegral_le {N H : ℝ≥0 → Ω → ℝ} {C : ℝ} (h
       bmoENorm 2 (H ●[𝓕, P] N) 𝓕 P ≤ ENNReal.ofReal C * bmoENorm 2 N 𝓕 P :=
   sorry
 
-/-- **Émery's `BMO` multiplier inequality** (Dellacherie–Meyer VII.103): for `1 ≤ p < ∞` and
-predictable `H` with `H^*_∞ ∈ Lᵖ`, `H` is integrable against any `N ∈ BMO₂` or `BMO`
-semimartingale `Y`, with `‖H ● N‖_{Hᵖ} ≤ C_p ‖H^*_∞‖_{Lᵖ} ‖N‖_{BMO₂}` and
-`‖H ● Y‖_{ℋᵖ} ≤ C_p ‖H^*_∞‖_{Lᵖ} ‖Y‖_{BMO_semimart}`. -/
+/-- Émery's `BMO` multiplier inequality (Dellacherie–Meyer VII.103): for `1 ≤ p < ∞` and
+predictable `H` with `H^*_∞ ∈ Lᵖ`, `H` is integrable against `BMO₂` martingales and `BMO`
+semimartingales with `Hᵖ` / `ℋᵖ` norm bounded by `C_p ‖H^*_∞‖_{Lᵖ}` times the `BMO` norm. -/
 theorem emery_bmo_multiplier_inequality {p : ℝ} (hp : 1 ≤ p) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧
       (∀ (N H : ℝ≥0 → Ω → ℝ), IsBMOMartingale 2 N 𝓕 P → IsStronglyPredictable 𝓕 H →
@@ -1485,7 +1478,7 @@ theorem emery_bmo_multiplier_inequality {p : ℝ} (hp : 1 ≤ p) :
           ≤ C * eLpNorm (supInf H) (ENNReal.ofReal p) P * bmoSemimartENorm Y 𝓕 P) :=
   sorry
 
-/-- **`H¹`–`BMO` stochastic integral bound**: for `M ∈ H¹`, `N ∈ BMO₂`, and predictable `H` with
+/-- `H¹`–`BMO` stochastic integral bound: for `M ∈ H¹`, `N ∈ BMO₂`, and predictable `H` with
 `|H| ≤ C`, `H ● M ∈ H¹` and `E[Var([H ● M, N])_∞] ≤ √2 C ‖M‖_{H¹} ‖N‖_{BMO₂}`. -/
 theorem emery_h1_bmo_estimate {M N H : ℝ≥0 → Ω → ℝ} {C : ℝ} (hC : 0 ≤ C)
     (hM : IsMartingaleHp 1 M 𝓕 P) (hN : IsBMOMartingale 2 N 𝓕 P)
@@ -1495,7 +1488,7 @@ theorem emery_h1_bmo_estimate {M N H : ℝ≥0 → Ω → ℝ} {C : ℝ} (hC : 0
         ≤ ENNReal.ofReal (Real.sqrt 2 * C) * martingaleHpENorm 1 M 𝓕 P * bmoENorm 2 N 𝓕 P :=
   sorry
 
-/-- **Prelocal `ℋ^∞` characterization of semimartingales** (Dellacherie–Meyer VII.102): an
+/-- Prelocal `ℋ^∞` characterization of semimartingales (Dellacherie–Meyer VII.102): an
 adapted càdlàg process `X` with `X 0 = 0` is a semimartingale iff it is prelocally in `ℋ^∞`. -/
 theorem isSemimartingale_iff_prelocally_semimartingaleHInf {X : ℝ≥0 → Ω → ℝ}
     (hX_ad : StronglyAdapted 𝓕 X) (hX_cadlag : ∀ ω, IsCadlag (X · ω))
@@ -1503,7 +1496,7 @@ theorem isSemimartingale_iff_prelocally_semimartingaleHInf {X : ℝ≥0 → Ω �
     IsSemimartingale X 𝓕 P ↔ Prelocally (IsSemimartingaleHp ∞ · 𝓕 P) 𝓕 X P :=
   sorry
 
-/-- **Local `ℋ¹` characterization of special semimartingales**: an adapted càdlàg process `X`
+/-- Local `ℋ¹` characterization of special semimartingales: an adapted càdlàg process `X`
 with `X 0 = 0` is a special semimartingale iff it is locally in `ℋ¹`. -/
 theorem isSpecialSemimartingale_iff_locally_semimartingaleH1 {X : ℝ≥0 → Ω → ℝ}
     (hX_ad : StronglyAdapted 𝓕 X) (hX_cadlag : ∀ ω, IsCadlag (X · ω))
@@ -1527,7 +1520,7 @@ section SemimartingaleH1Duality
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- The **Yor–Émery dual seminorm**
+/-- The Yor–Émery dual seminorm
 `sup_{t ≥ 0} sup_{|H| ≤ 1} E[|H_0 X_0 + (H ● X)_t|]` over bounded predictable integrands `H`. -/
 def yorEmeryENorm (X : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ≥0 mΩ) (P : Measure Ω) : ℝ≥0∞ :=
   ⨆ (t : ℝ≥0) (H : ℝ≥0 → Ω → ℝ) (_ : IsStronglyPredictable 𝓕 H) (_ : ∀ s ω, |H s ω| ≤ 1),
@@ -1544,8 +1537,8 @@ theorem yorEmeryENorm_eq_iSup_limitProcess {X : ℝ≥0 → Ω → ℝ}
         ∫⁻ ω, ‖H 0 ω * X 0 ω + 𝓕.limitProcess (H ●[𝓕, P] X) P ω‖ₑ ∂P :=
   sorry
 
-/-- **Yor–Émery dual norm characterization of `ℋ¹`** (Dellacherie–Meyer VII.104):
-`c ‖X‖_{ℋ¹} ≤ sup_{|H| ≤ 1} E[|H_0 X_0 + (H ● X)_∞|] ≤ C ‖X‖_{ℋ¹}`. -/
+/-- Yor–Émery dual norm characterization of `ℋ¹` (Dellacherie–Meyer VII.104):
+`c ‖X‖_{ℋ¹} ≤ yorEmeryENorm X 𝓕 P ≤ C ‖X‖_{ℋ¹}`. -/
 theorem yorEmeryENorm_equiv_semimartHpENorm :
     ∃ c C : ℝ≥0∞, 0 < c ∧ C ≠ ∞ ∧ ∀ X : ℝ≥0 → Ω → ℝ,
       IsSemimartingale X 𝓕 P →
@@ -1560,9 +1553,8 @@ theorem isSemimartingaleHp_one_iff_yorEmeryENorm_lt_top {X : ℝ≥0 → Ω → 
   sorry
 
 open scoped TauCetiRoadmap.GeneralTheoryOfProcesses.SimpleProcess in
-/-- **Elementary-integral `L¹` characterization of `ℋ¹`** (Dellacherie–Meyer VII.104): an adapted
-càdlàg process `X` belongs to `ℋ¹` iff `E[|V_0 X_0 + (V ● X)_t|]` is uniformly bounded over all
-simple processes `V` with `|V| ≤ 1` and all `t : ℝ≥0`. -/
+/-- Elementary-integral `L¹` characterization of `ℋ¹` (Dellacherie–Meyer VII.104): adapted càdlàg
+`X` lies in `ℋ¹` iff `E[|V_0 X_0 + (V ● X)_t|]` is uniformly bounded over simple `|V| ≤ 1` and `t`. -/
 theorem isSemimartingaleHp_one_iff_simpleProcess_L1_bdd {X : ℝ≥0 → Ω → ℝ}
     (hX_ad : StronglyAdapted 𝓕 X) (hX_cadlag : ∀ ω, IsCadlag (X · ω)) :
     IsSemimartingaleHp 1 X 𝓕 P ↔
@@ -1570,10 +1562,8 @@ theorem isSemimartingaleHp_one_iff_simpleProcess_L1_bdd {X : ℝ≥0 → Ω → 
         ∀ t : ℝ≥0, ∫⁻ ω, ‖V 0 ω * X 0 ω + (V ● X) t ω‖ₑ ∂P ≤ C :=
   sorry
 
-/-- **Semimartingale Fefferman bracket inequality on `ℋ¹ × BMO`** (Dellacherie–Meyer VII.104):
-for `X ∈ ℋ¹` with canonical decomposition `X = X_0 + M + A` (`A` predictable) and `N ∈ BMO₂`,
-`E[|X_0 N_0| + ∫_{(0, ∞)} |d[X, N]_s|] ≤ √2 ‖X‖_{ℋ¹} ‖N‖_{BMO₂}`, and
-`feffermanPairing X N 𝓕 P = feffermanPairing (X_0 + M) N 𝓕 P`. -/
+/-- Semimartingale Fefferman bracket inequality on `ℋ¹ × BMO` (Dellacherie–Meyer VII.104):
+`E[covariationVarInf X N] ≤ √2 ‖X‖_{ℋ¹} ‖N‖_{BMO₂}` and `feffermanPairing X N = feffermanPairing (X_0 + M) N`. -/
 theorem semimart_fefferman_inequality {X M A N : ℝ≥0 → Ω → ℝ}
     (hX : IsSemimartingaleHp 1 X 𝓕 P)
     (hdecomp : IsSemimartingaleDecomposition X M A 𝓕 P) (hA_pred : IsStronglyPredictable 𝓕 A)
@@ -1583,7 +1573,7 @@ theorem semimart_fefferman_inequality {X M A N : ℝ≥0 → Ω → ℝ}
     feffermanPairing X N 𝓕 P = feffermanPairing (fun t ω ↦ X 0 ω + M t ω) N 𝓕 P :=
   sorry
 
-/-- **Complemented martingale summand of `ℋ¹`**: the canonical decomposition `X = X_0 + M + A`
+/-- Complemented martingale summand of `ℋ¹`: the canonical decomposition `X = X_0 + M + A`
 yields a continuous linear projection `ℋ¹ → H¹` with a continuous right inverse `H¹ ↪ ℋ¹` of norm
 at most `1`. -/
 theorem semimartingaleH1_martingale_projection :
@@ -1595,10 +1585,8 @@ theorem semimartingaleH1_martingale_projection :
         (π X : ℝ≥0 → Ω → ℝ) ≡ᵐ[P] fun t ω ↦ X 0 ω + M t ω) :=
   sorry
 
-/-- **Continuous-time `ℋ¹`–`BMO` pairing** (Dellacherie–Meyer VII.103–105): every `N ∈ BMO` and
-bounded predictable `K` (`|K| ≤ C`) induce a continuous linear functional on `ℋ¹` acting on
-canonical decompositions `X = X_0 + M + A` by
-`feffermanPairing (X_0 + M) N 𝓕 P + E[∫_{(0, ∞)} K dA]`. -/
+/-- Continuous-time `ℋ¹`–`BMO` pairing (Dellacherie–Meyer VII.103–105): every `N ∈ BMO` and
+predictable `|K| ≤ C` induce `φ ∈ (ℋ¹)*` with `‖φ‖ ≤ C₀ (‖N‖ + C)` acting on canonical `X = X_0 + M + A`. -/
 theorem semimartingaleH1_bmo_dual_functional :
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ (N : MartingaleBMO P 𝓕) (K : ℝ≥0 → Ω → ℝ) (C : ℝ),
       0 ≤ C → IsStronglyPredictable 𝓕 K → (∀ t ω, |K t ω| ≤ C) →
@@ -1611,10 +1599,8 @@ theorem semimartingaleH1_bmo_dual_functional :
                 (stieltjesIntegralProcess (ContinuousLinearMap.mul ℝ ℝ) K A) P ω ∂P :=
   sorry
 
-/-- **Norming and duality of `ℋ¹` against `BMO` and bounded predictable processes**: for every
-`X ∈ ℋ¹`, some pair `(N, K)` with `‖N‖_{BMO₂} ≤ 1` and `|K| ≤ 1` achieves `c ‖X‖ ≤ |φ X|`, and
-every functional in `(ℋ¹)*` restricts on the complemented martingale subspace `H¹` to a unique
-`N ∈ BMO`. -/
+/-- Norming and dual restriction of `ℋ¹`: unit pairs `(N, K)` in `BMO × L^∞_pred` norm `ℋ¹`, and
+every `ψ ∈ (ℋ¹)*` restricts on `H¹` to a unique `N ∈ BMO` with `‖N‖ ≤ C ‖ψ‖`. -/
 theorem semimartingaleH1_normed_by_bmo_and_predictable :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
       (∀ X : SemimartingaleHp 1 le_rfl P 𝓕,
