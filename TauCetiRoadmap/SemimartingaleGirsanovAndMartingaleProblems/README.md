@@ -2,62 +2,39 @@
 
 **Summary.** This roadmap develops the measure-change, uniqueness, representation, and
 characteristic-calculus theory of general discontinuous semimartingales on the nonnegative
-half-line. It formulates martingale problems for general families of processes, random measures,
-multivariate point processes, and multidimensional semimartingales with path-dependent candidate
-triplets, establishing convexity of solution sets, equivalence between weak jump-diffusion
-solutions and canonical martingale problems, and local uniqueness at strict stopping times via
-Markov-type pasting. It then develops local absolute continuity and the density process on raw
-right-continuous filtrations, proves the Girsanov–Meyer and Lenglart theorems for local
-martingales, random measures, semimartingales with jumps, and convex combinations of measures, and
-proves sharp uniformly integrable martingale criteria for Doléans-Dade exponentials with jumps due
-to Lépingle–Mémin, Protter–Shimbo, Kazamaki, and Yan, yielding constructive equivalent changes of
-measure. Building on stable subspaces and orthogonal projections onto continuous martingale parts
-and jump measures, it proves the Douglas–Dellacherie and Jacod–Yor equivalences between the
-predictable representation property and extremality of a martingale-problem solution, derives
-representation theorems for conditionally independent increments, Wiener processes, and
-multivariate point processes, and computes the density process explicitly as a stochastic
-exponential on its predictable Hellinger domain both under representation and under local
-uniqueness. Finally, it characterizes vector stochastic integrability and sigma-martingales
-directly through differential characteristics and develops Laplace cumulant processes and Esscher
-changes of measure.
+half-line, covering martingale problems and local uniqueness, local absolute continuity and
+Girsanov theorems with jumps, uniformly integrable martingale criteria for Doléans-Dade
+exponentials with jumps, martingale representation and extremal measures, Hellinger-domain density
+formulas, and characteristic criteria for vector stochastic integrals, sigma-martingales, and
+Esscher changes of measure.
 
 [SemimartingaleCharacteristics](../SemimartingaleCharacteristics/README.md) supplies random
-measures, predictable compensators, compensated random-measure integrals, semimartingale
-characteristics, Doléans-Dade exponentials, stochastic logarithms, multiplicative decompositions,
-exponential compensators, Watanabe characterizations, and processes with independent or
-conditionally independent increments.
+measures, compensators, semimartingale characteristics, Doléans-Dade exponentials, stochastic
+logarithms, and processes with independent or conditionally independent increments.
 [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) supplies predictable and
-optional sigma-algebras, random times, announcing sequences, section theorems, localization,
-Doob–Meyer decompositions, Stieltjes integrals, and finite-variation compensators.
+optional sigma-algebras, random times, section theorems, localization, Doob–Meyer decompositions,
+and Stieltjes compensators.
 [SemimartingaleIntegration](../SemimartingaleIntegration/README.md) supplies square-integrable
-martingales, predictable and optional brackets, continuous martingale parts, abstract vector
-stochastic integration, abstract sigma-martingales, and Itô's formula.
-[SkorokhodSpace](../SkorokhodSpace/README.md) supplies the Borel and evaluation sigma-algebras
-together with path shifts and concatenation on canonical càdlàg path space.
-This roadmap leaves continuous Brownian Girsanov and continuous Novikov–Kazamaki criteria to
-[StochasticCalculus](../StochasticCalculus/README.md), bounded mean oscillation martingales and
-reverse Hölder exponential criteria to
-[ContinuousTimeHpBMOAndBDG](../ContinuousTimeHpBMOAndBDG/README.md), internal-history
-finite-intensity point process likelihood ratios to
-[PointProcessLikelihood](../PointProcessLikelihood/README.md), and deterministic Markov generator
-martingale problems to [MarkovProcesses](../MarkovProcesses/README.md).
+martingales, quadratic brackets, continuous martingale parts, abstract vector stochastic
+integration, sigma-martingales, and Itô's formula.
+[SkorokhodSpace](../SkorokhodSpace/README.md) supplies canonical càdlàg path-space measurability,
+shifts, and concatenation.
 
 Layer 1 formulates general, random-measure, multivariate point-process, and semimartingale
 martingale problems, proves convexity and canonical jump-diffusion equivalences, and establishes
 local uniqueness via strict stopping times and Markov pasting. Layer 2 builds local absolute
 continuity and the density process under joint null augmentation and proves the Girsanov–Meyer and
 Lenglart theorems for local martingales, random measures, semimartingales, and convex combinations.
-Layer 3 proves the supermartingale class-D characterization, Lépingle–Mémin, Protter–Shimbo, and
+Layer 3 proves the supermartingale class (D) characterization, Lépingle–Mémin, Protter–Shimbo, and
 jump Kazamaki uniform-integrability criteria for Doléans-Dade exponentials and derives constructive
 equivalent measure changes. Layer 4 develops stable subspaces, multidimensional continuous
 integrals, projections onto continuous martingale parts and jump measures, the Jacod–Yor
 extremal-measure theorem, and representation for conditionally independent increments, Wiener
-processes, random measures, and multivariate point processes. Layer 5 computes the explicit
-Doléans-Dade density process on its predictable Hellinger domain under representation and under
-local uniqueness, specializing to independent increments, generalized diffusions, and point
-processes. Layer 6 characterizes vector stochastic integrability and sigma-martingales through
-differential characteristics and develops Laplace cumulant processes and Esscher changes of
-measure.
+processes, random measures, and multivariate point processes. Layer 5 expresses the Doléans-Dade
+density process on its predictable Hellinger domain under representation and under local
+uniqueness, specializing to independent increments, generalized diffusions, and point processes.
+Layer 6 characterizes vector stochastic integrability and sigma-martingales through differential
+characteristics and develops Laplace cumulant processes and Esscher changes of measure.
 
 ## Conventions
 
@@ -77,34 +54,31 @@ instance on dyadic product filtrations approaching `t = 1`). Accordingly, all tw
 in Layers 1, 2, 4, and 5 work on a **raw** right-continuous filtration `𝓕₀`, complete each measure
 separately as `(𝓕₀.nullAugment P, P.completion)` and `(𝓕₀.nullAugment P', P'.completion)`, and use
 the **joint null augmentation** `𝓕_Q := 𝓕₀.nullAugment (P + P')` for density processes and common
-adapted or predictable versions of brackets and compensators (eliminating `Classical.choose`
-leakage on `P`-null `P'`-full sets). Single-measure theorems in Layers 3, 4, and 6 work on a usual
-basis `(𝓕, P)` with `[𝓕.IsRightContinuous]` and `[𝓕.IsComplete P]`; when `P'` is globally
-equivalent to `P` (`P' ~ P`), `Filtration.IsComplete.of_absolutelyContinuous` preserves completeness
-of `𝓕` directly under `P'`.
+adapted or predictable versions of brackets and compensators (so versions agree across `P`-null
+sets of positive `P'`-measure). Single-measure theorems in Layers 3, 4, and 6 work on a usual basis
+`(𝓕, P)` with `[𝓕.IsRightContinuous]` and `[𝓕.IsComplete P]`; when `P'` is globally equivalent to
+`P` (`P' ~ P`), `Filtration.IsComplete.of_absolutelyContinuous` preserves completeness of `𝓕`
+directly under `P'`.
 
 Jump-intensity weights `Y` in Layers 2, 3, and 5 are nonnegative real-valued functions
-(`0 ≤ Y t ω x`) combined with `weightedRandomMeasure`, eliminating `ENNReal.toReal ⊤ = 0` hazards.
-Integrability and exponential moment hypotheses are stated in `ℝ≥0∞` (using `lintegral`,
+(`0 ≤ Y t ω x`) combined with `weightedRandomMeasure`, avoiding the `ENNReal.toReal ⊤ = 0`
+convention. Integrability and exponential moment hypotheses are stated in `ℝ≥0∞` (using `lintegral`,
 `lintegralRandomMeasure`, and `ennrealExp` sending `∞ ↦ ∞`) so divergent integrals never collapse
 to `0`.
 
-`Suggested.lean` provides suggested Lean 4 signatures that typecheck directly against
+`Suggested.lean` provides suggested Lean 4 signatures (not an exhaustive checklist) importing
 `TauCetiRoadmap.SemimartingaleCharacteristics.Suggested`, `SemimartingaleIntegration.Suggested`,
 and `GeneralTheoryOfProcesses.Suggested`; `README.md` is the definitive roadmap.
 
 ## Layer 1: Martingale problems and local uniqueness
 
-Martingale problems for general families of processes, random measures, multivariate point
-processes, and semimartingales, together with convexity, jump-diffusion equivalences, strict
-stopping times, and local uniqueness (Jacod–Shiryaev Chapter III §§1–2, pp. 142–163).
+Martingale problems for processes, random measures, and semimartingales, weak jump-SDE equivalence,
+and local uniqueness (Jacod–Shiryaev Chapter III §§1–2, pp. 142–163).
 
 ### 1.1 General and random-measure martingale problems
 
-Formulation of general and random-measure martingale problems on a raw filtered space `(Ω, mΩ, 𝓕₀)`,
-reduction to process martingale problems and convexity, extended Poisson uniqueness, and explicit
-compensators and uniqueness for multivariate point processes (Jacod–Shiryaev §§III.1a–III.1c,
-pp. 142–154).
+Process, random-measure, and multivariate point-process martingale problems on a raw filtered space
+`(Ω, mΩ, 𝓕₀)` (Jacod–Shiryaev §§III.1a–III.1c, pp. 142–154).
 
 **Targets.**
 
@@ -168,10 +142,9 @@ III.1.26), uniquely determining `P` on `mΩ`.
 
 ### 1.2 Semimartingale martingale problems, convexity, and jump-diffusion equivalence
 
-Semimartingale martingale problems `𝒮(ℋ, X | P_H; B, C, ν)`, reduction to a general martingale
-problem and convexity, PII and `ℋ`-PII existence and uniqueness, and full equivalence between weak
-solutions of jump SDEs and canonical jump-diffusion martingale problems (Jacod–Shiryaev
-§§III.2a–III.2c, pp. 154–159).
+Semimartingale martingale problems on a raw right-continuous space `(Ω, mΩ, 𝓕₀)` and canonical
+jump-diffusion path space `Cadlag (EuclideanSpace ℝ (Fin d))` (Jacod–Shiryaev §§III.2a–III.2c,
+pp. 154–159).
 
 **Targets.**
 
@@ -197,12 +170,12 @@ solutions of jump SDEs and canonical jump-diffusion martingale problems (Jacod�
    `(B, C, ν)` and any initial probability `η` on `ℝ^d`, prove existence and uniqueness
    (`isSemimartingaleProblemSolution_pii_and_conditionalPII`).
 5. **Equivalence of weak jump-SDE solutions and canonical jump-diffusion martingale problems**
-   (JS Theorem III.2.26, pp. 158–159). For arbitrary `m : ℕ`, a standard Borel mark space `E`, and
-   an atomless infinite σ-finite measure `F` on `E`, prove that a probability measure `P` on
+   (JS Theorem III.2.26, pp. 158–159). For arbitrary `m : ℕ`, a standard Borel mark space `E`, an
+   atomless infinite σ-finite measure `F` on `E`, and locally integrable `(β, γ)` with admissible
+   `jumpDiffusionTriplet coeff F`, prove that a probability measure `P` on
    `Cadlag (EuclideanSpace ℝ (Fin d))` with initial law `η` solves the canonical jump-diffusion
-   martingale problem for `jumpDiffusionTriplet coeff F` iff `P` is the path law of a solution
-   process `Y` satisfying `IsJumpSDEStrongSolution` on some stochastic basis
-   (`jumpSDEWeakSolution_iff_martingaleProblem`).
+   martingale problem iff `P` is the path law of a solution-process `Y` satisfying
+   `IsJumpSDEStrongSolution` on some stochastic basis (`jumpSDEWeakSolution_iff_martingaleProblem`).
 
 *Route.* Target 3: equivalence with `IsMartingaleProblemSolution` applies
 SemimartingaleCharacteristics §3.2 on `(𝓕₀.nullAugment P, P.completion)`; convexity takes common
@@ -239,8 +212,8 @@ Mathlib `MeasureTheory.Measure.map`, `MeasureTheory.Filtration.natural`; Tau Cet
 
 ### 1.3 Strict stopping times, stopped martingale problems, and local uniqueness
 
-Strict stopping times relative to the raw filtration `𝓕_raw`, stopped martingale problems, local
-uniqueness, and the Markov-type pasting criterion (Jacod–Shiryaev §III.2d, pp. 160–163).
+Strict stopping times on an unright-continuous filtration `𝓕_raw` and local uniqueness via Markov
+pasting (Jacod–Shiryaev §III.2d, pp. 160–163).
 
 **Targets.**
 
@@ -288,17 +261,13 @@ Tau Ceti `TauCeti.Cadlag.ofFun`.
 
 ## Layer 2: Local absolute continuity and general Girsanov theorems
 
-Local absolute continuity, the density process under joint null augmentation, the Girsanov–Meyer
-and Lenglart theorems for local martingales, and Girsanov's theorems for random measures,
-semimartingales, and convex combinations (Jacod–Shiryaev Chapter III §3, pp. 163–178;
-Dellacherie–Meyer Part B VII.48–50, pp. 235–240).
+Density processes and Girsanov transformations on a raw right-continuous filtration `𝓕₀`
+(Jacod–Shiryaev Chapter III §3, pp. 163–178; Dellacherie–Meyer Part B VII.48–50, pp. 235–240).
 
 ### 2.1 Local absolute continuity and the density process
 
-Local absolute continuity `P' ≪_loc P`, local equivalence `P' ~_loc P`, existence and uniqueness
-of the càdlàg density martingale `Z` under the joint null augmentation `𝓕_Q = 𝓕₀.nullAugment (P + P')`,
-stopping-time Radon–Nikodym identities, absorption at zero, uniform integrability, and predictable
-transfer (Jacod–Shiryaev §III.3a, pp. 164–167).
+Local absolute continuity, local equivalence, and the càdlàg density martingale under joint null
+augmentation `𝓕_Q = 𝓕₀.nullAugment (P + P')` (Jacod–Shiryaev §III.3a, pp. 164–167).
 
 **Targets.**
 
@@ -355,10 +324,9 @@ Tau Ceti `MeasureTheory.Filtration.nullAugment`.
 
 ### 2.2 Girsanov–Meyer and Lenglart theorems for local martingales
 
-Bayes transfer of martingales and local martingales, the predictable-bracket Girsanov–Meyer
-theorem, the Lenglart optional-bracket transform (`Z⁻¹ 1_{Z > 0}`), and local-absolute-continuity
-invariance of semimartingales and quadratic covariation (Jacod–Shiryaev §III.3b, pp. 167–170;
-Dellacherie–Meyer VII.48–50, pp. 235–240).
+Martingale transfer, predictable- and optional-bracket Girsanov transforms, and semimartingale
+invariance under `P' ≪_loc P` on a raw right-continuous filtration `𝓕₀` (Jacod–Shiryaev §III.3b,
+pp. 167–170; Dellacherie–Meyer VII.48–50, pp. 235–240).
 
 **Targets.**
 
@@ -389,10 +357,12 @@ Dellacherie–Meyer VII.48–50, pp. 235–240).
 *Route.* Target 2: martingale equivalence and the generalized Bayes formula are direct from
 `P'|_{𝓕₀ t} = Z_t · P|_{𝓕₀ t}`; for local martingales, `S_n ↑ ∞` `P`-a.s. implies `S_n ↑ ∞`
 `P'`-a.s. by `P' ≪_loc P`, and `T_n = inf {t : Z_t < (n + 1)⁻¹}` increases to `⊤` `P'`-a.s. (§2.1)
-while optional sampling gives `(M'^{T_n} Z) ∈ ℳ_loc(P) ↔ (M' Z)^{T_n} ∈ ℳ_loc(P)`. Target 3: on
-each `[0, n]`, `𝓕_Q` has the same null sets as `𝓕₀.nullAugment P`, so `⟨M, Z⟩` and `⟨Mᶜ⟩` have
-`𝓕_Q`-predictable versions `A, C_M` by patching across `n ∈ ℕ`. Setting `B = (Z₋⁻¹ 1_{Z₋ > 0}) ● A`,
-integration by parts (SemimartingaleIntegration §8.2) gives
+while optional sampling gives `(M'^{T_n} Z) ∈ ℳ_loc(P) ↔ (M' Z)^{T_n} ∈ ℳ_loc(P)`. Target 3:
+every `(𝓕₀.nullAugment P)`-predictable process has a raw `𝓕₀`-predictable (hence `𝓕_Q`-predictable)
+`P`-indistinguishable version, and `P'|_{𝓕₀ n} ≪ P|_{𝓕₀ n}` makes any two right-continuous
+`𝓕_Q`-adapted `P`-versions `P'`-indistinguishable; thus `⟨M, Z⟩` and `⟨Mᶜ⟩` have `𝓕_Q`-predictable
+versions `A, C_M`. Setting `B = (Z₋⁻¹ 1_{Z₋ > 0}) ● A`, integration by parts
+(SemimartingaleIntegration §8.2) gives
 `((M − B) Z)^{T_n} = (M − B)₋ ● Z + Z₋ ● M + ([M, Z] − A) − [B, Z]` stopped at `T_n`, which is a
 `P`-local martingale because `[B, Z] = ∑ ΔB ΔZ ∈ ℳ_loc(P)` (GeneralTheoryOfProcesses §4.5);
 Target 2 yields `M' ∈ ℳ_loc(P')`, and `B` having finite variation preserves the continuous bracket
@@ -412,23 +382,21 @@ requiring `[M, Z] ∈ 𝒜_loc(P)`.
 **Checks.**
 
 - Rate-`1` to rate-`2` Poisson process (`M_t = N_t − t`, `Z_t = 2^{N_t} e^{−t}`, `P' ~_loc P`):
-  `[M, Z]_t = ∑_{T_k ≤ t} Z_{T_k−}`, so `Z⁻¹ ● [M, Z]_t = ½ N_t` and
-  `girsanovOptionalTransform` yields `M_t − ½ N_t = ½ N_t − t = ½(N_t − 2 t)` (a `P'`-martingale!),
-  whereas substituting `Z₋⁻¹` on `[M, Z]` would give `(N_t − t) − N_t = −t` (not a martingale!).
+  `[M, Z]_t = ∑_{T_k ≤ t} Z_{T_k−}`, so `Z⁻¹ ● [M, Z]_t = ½ N_t` and `girsanovOptionalTransform`
+  yields `M_t − ½ N_t = ½(N_t − 2 t)` (a `P'`-martingale), whereas substituting `Z₋⁻¹` on `[M, Z]`
+  gives `(N_t − t) − N_t = −t` (not a martingale).
 - Negative control for Lenglart's optional transform when `Z` jumps to `0` simultaneously with `M`:
   for a rate-`1` Poisson process `N`, `P' = e · 1_{N_1 = 0} · P` (globally `P' ≪ P`),
   `Z_t = e^{t ∧ 1} 1_{N_{t ∧ 1} = 0}`, and `M_t = N_{t ∧ 1} − (t ∧ 1)`, `[M, Z]` jumps only at
   `T_1 ≤ 1` where `Z_{T_1} = 0`, so `(Z⁻¹ 1_{Z > 0}) ● [M, Z] ≡ 0` and
-  `M − (Z⁻¹ 1_{Z > 0}) ● [M, Z] = −(t ∧ 1)` `P'`-a.s. (not a `P'`-local martingale!), whereas the
+  `M − (Z⁻¹ 1_{Z > 0}) ● [M, Z] = −(t ∧ 1)` `P'`-a.s. (not a `P'`-local martingale), whereas the
   predictable transform uses `A_t = −∫_0^{t ∧ 1} Z_{s−} ds` and yields `M_t + (t ∧ 1) = N_{t ∧ 1} = 0`
   `P'`-a.s.
 
 ### 2.3 Girsanov theorems for random measures, semimartingales, and convex combinations
 
-The Doléans integral `M_μ^P`, predictable conditional expectations `M_μ^P(W | P̃)`, Girsanov's
-theorem for integer-valued random measures (`ν' = Y · ν`), the general semimartingale Girsanov
-theorem (`B' = B + (c β) ● A + h(x)(Y − 1) * ν`, `C' = C`, `ν' = Y · ν`), and characteristics of
-convex combinations of probability measures (Jacod–Shiryaev §§III.3c–III.3e, pp. 170–178).
+Random-measure and semimartingale Girsanov theorems and convex combinations on a raw
+right-continuous filtration `𝓕₀` (Jacod–Shiryaev §§III.3c–III.3e, pp. 170–178).
 
 **Targets.**
 
@@ -445,15 +413,16 @@ convex combinations of probability measures (Jacod–Shiryaev §§III.3c–III.3
    exists preserving `{a = 1} ⊆ {a' = 1}` identically (`girsanov_randomMeasure`).
 3. **Girsanov's theorem for semimartingales** (JS Theorem III.3.24 and Lemma III.3.31,
    pp. 172–176). For an `𝓕_Q`-adapted `P`-semimartingale `X` with `𝓕_Q`-admissible characteristics
-   `(B, C, ν)` (`C = c ● A`), prove the existence and full `↔` characterization of `𝓕_Q`-predictable
-   `(β, Y)` (`Y ≥ 0`) with `‖(Y − 1) • h(x)‖ * ν ∈ 𝒜_loc⁺(P')`, `∫ ‖c β‖ dA < ∞` and
-   `∫ (βᵀ c β) dA < ∞` `P'`-a.s., and a `P'`-first characteristic `B'` equal `P'`-a.s. to
-   `B + (c β) ● A + h(x)(Y − 1) * ν`, giving `P'`-characteristics `(B', C, Y · ν)`, characterized by
-   `Y Z₋ = M_{μ^X}^P(Z | P̃)` and `⟨Zᶜ, X^{i, c}⟩ = ((c β)^i Z₋) ● A` (`girsanov_semimartingale`).
+   `(B, C, ν)` and locally `dA`-integrable `C = c ● A`, prove the existence and `↔` characterization
+   of `𝓕_Q`-predictable `(β, Y)` (`Y ≥ 0`) with `‖(Y − 1) • h(x)‖ * ν ∈ 𝒜_loc⁺(P')`,
+   `∫ ‖c β‖ dA < ∞` and `∫ (βᵀ c β) dA < ∞` `P'`-a.s., and a `P'`-first characteristic `B'` equal
+   `P'`-a.s. to `B + (c β) ● A + h(x)(Y − 1) * ν`, giving `P'`-characteristics `(B', C, Y · ν)`,
+   characterized by `Y Z₋ = M_{μ^X}^P(Z | P̃)`, local `dA`-integrability of `‖c β‖ Z₋`, and
+   `⟨Zᶜ, X^{i, c}⟩ = ((c β)^i Z₋) ● A` (`girsanov_semimartingale`).
 4. **Characteristics of a convex combination** (JS Theorem III.3.40 and Lemma III.3.38,
-   pp. 176–178). For `P = α' • P' + α'' • P''` (`α', α'' > 0`, `α' + α'' = 1`), prove that `X` is a
-   `P`-semimartingale with characteristics weighted by `α' Z'₋` and `α'' Z''₋`
-   (`characteristics_convexCombination`).
+   pp. 176–178). For `P = α' • P' + α'' • P''` (`α', α'' > 0`, `α' + α'' = 1`) and
+   `𝓕₀.nullAugment (P' + P'')`-adapted `X`, prove that `X` is a `P`-semimartingale with
+   characteristics weighted by `α' Z'₋` and `α'' Z''₋` (`characteristics_convexCombination`).
 
 *Route.* Target 2: restricting `P`-exhausting predictable sets of `μ` to `{Z₋ ≥ 1/n}` shows
 `P̃`-σ-finiteness under `P'` (using `R = ⊤` `P'`-a.s., §2.1). Optional sampling at the jump times
@@ -487,17 +456,13 @@ GeneralTheoryOfProcesses §4.3, §4.6; SemimartingaleIntegration §2.2, §8.3; M
 
 ## Layer 3: Uniformly integrable criteria for Doléans-Dade exponentials with jumps
 
-Uniformly integrable martingale criteria for Doléans-Dade exponentials `ℰ(M)` with jumps—beyond
-the continuous-only Novikov/Kazamaki criteria of `StochasticCalculus` §5.4 and disjoint from the
-`BMO`/reverse-Hölder theory of `ContinuousTimeHpBMOAndBDG` §§3.2–3.3—together with the constructive
-equivalent Girsanov change of measure (Lépingle–Mémin 1978; Kazamaki 1979; Yan 1982;
-Protter–Shimbo 2008).
+Uniform-integrability criteria for `ℰ(M)` with jumps and constructive equivalent measure changes
+(Lépingle–Mémin 1978; Kazamaki 1979; Yan 1982; Protter–Shimbo 2008).
 
 ### 3.1 Supermartingale property, Lépingle–Mémin, and Protter–Shimbo criteria
 
-Supermartingale and class-`(D)` characterization of `ℰ(M)`, Lépingle–Mémin predictable and optional
-entropy criteria, and the Protter–Shimbo predictable-bracket criterion for `ℰ(M)` with jumps
-`ΔM > −1` (Lépingle–Mémin 1978, §§II–III; Protter–Shimbo 2008, Theorem 9).
+Supermartingale class (D), Lépingle–Mémin entropy, and Protter–Shimbo bracket criteria on a usual
+basis `(𝓕, P)` (Lépingle–Mémin 1978, §§II–III; Protter–Shimbo 2008, Theorem 9).
 
 **Targets.**
 
@@ -506,7 +471,7 @@ entropy criteria, and the Protter–Shimbo predictable-bracket criterion for `�
    `−1`), `lepingleMeminPredictable` (`B^M_t = ½ ⟨Mᶜ⟩_t + (lepingleMeminJumpFun * ν^M)_t`), and
    `lepingleMeminOptional`
    (`A^M_t = ½ ⟨Mᶜ⟩_t + ∑_{s ≤ t} (log(1 + ΔM_s) − ΔM_s / (1 + ΔM_s))`).
-2. **Supermartingale property and class-`(D)` / `E[Z_∞] = 1` equivalence** (Lépingle–Mémin 1978,
+2. **Supermartingale property and class (D) / `E[Z_∞] = 1` equivalence** (Lépingle–Mémin 1978,
    §II). For a real local martingale `M` with `M 0 = 0` and `ΔM ≥ −1`, prove that `Z = ℰ(M)` is a
    nonnegative supermartingale converging a.s. to an integrable `Z_∞` with `E[Z_∞] ≤ 1`, and that
    `Z` is a uniformly integrable martingale iff `TauCeti.IsClassD Z 𝓕 P` iff `E[Z_∞] = 1`
@@ -531,13 +496,13 @@ and the elementary bound `log(1 + a x) − a log(1 + x) ≤ (1 − a)(log(1 + x)
 `1/(1 − a)` across stopping times `τ` yields
 `E[ℰ(a M)_τ] ≤ E[ℰ(M)_τ]^a · E[exp(A^M_∞)]^{1 − a} ≤ E[exp(A^M_∞)]^{1 − a}` and uniform
 integrability of `ℰ(a M)` for every `a ∈ (0, 1)`; letting `a ↑ 1` gives `E[ℰ(M)_∞] = 1` (Target 2).
-For `lepingleMemin_predictable`: localize on `τ_n = inf {t : B^M_t ≥ n}` and consider the
-tilted measure `dQ_n = ℰ(M)_{τ_n} dP`, under which `μ^M` has compensator `(1 + x) · ν` (§2.3) and
-the `Q_n`-expectation of `log ℰ(M)_{τ_n}` is bounded by `E_{Q_n}[B^M_{τ_n}]`; pairing this with
-the `a ∈ (0, 1)` Hölder bound on `a M` (Lépingle–Mémin 1978, §III) yields `E[ℰ(M)_∞] = 1`.
-Target 4 (`protterShimbo_ui`): because `M` is a local martingale, `ΔM^p = 0` identically
+For `lepingleMemin_predictable`: localize on `τ_n = inf {t : B^M_t ≥ n}` and consider the tilted
+measure `dQ_n = ℰ(M)_{τ_n} dP`, under which `μ^M` has compensator `(1 + x) · ν` (§2.3) and the
+`Q_n`-expectation of `log ℰ(M)_{τ_n}` is bounded by `E_{Q_n}[B^M_{τ_n}]`; pairing this with the
+`a ∈ (0, 1)` Hölder bound on `a M` (Lépingle–Mémin 1978, §III) yields `E[ℰ(M)_∞] = 1`. Target 4
+(`protterShimbo_ui`): because `M` is a local martingale, `ΔM^p = 0` identically
 (GeneralTheoryOfProcesses §4.5), so `⟨Mᵈ⟩ = x² * ν^M` even when `M` has predictable jumps; since
-`lepingleMeminJumpFun(x) ≤ x²` for all `x > −1`, we have `B^M_t ≤ ½ ⟨Mᶜ⟩_t + ⟨Mᵈ⟩_t` pointwise,
+`lepingleMeminJumpFun(x) ≤ x²` for all `x > −1`, `B^M_t ≤ ½ ⟨Mᶜ⟩_t + ⟨Mᵈ⟩_t` holds pointwise,
 reducing directly to Target 3.
 
 *Needs:* §2.2, §2.3; SemimartingaleCharacteristics §1.2, §2.1, §4.1; GeneralTheoryOfProcesses
@@ -550,17 +515,16 @@ reducing directly to Target 3.
   Novikov's condition `E[exp(½ ⟨Mᶜ⟩_∞)] < ∞`.
 - Compensated Poisson martingale `M_t = c(N_t − λ t)` on `[0, T]` with `c > −1`:
   `B^M_T = λ T ((1 + c) log(1 + c) − c)` is deterministic and finite for every `c > −1`, even as
-  `c ↓ −1` where `B^M_T → λ T` (whereas `A^M_T = N_T (log(1 + c) − c / (1 + c))` blows up as
-  `c ↓ −1`, showing `B^M` is strictly sharper than `A^M` near `ΔM = −1`).
+  `c ↓ −1` where `B^M_T → λ T`, showing `B^M` stays finite while
+  `A^M_T = N_T (log(1 + c) − c / (1 + c))` diverges as `c ↓ −1`.
 - Negative control for `ΔM > −1`: for `M_t = −(N_t − t)` on `[0, ∞)` (`ΔM = −1`),
   `ℰ(M)_t = e^t 1_{t < T_1}` is a martingale with `E[ℰ(M)_t] = 1` for every `t`, yet `ℰ(M)_∞ = 0`
   a.s., so `ℰ(M)` is not uniformly integrable.
 
 ### 3.2 Kazamaki criteria with jumps and constructive Girsanov change of measure
 
-Lépingle–Mémin jump-penalized Kazamaki criteria, the sharp Yan–Kazamaki criterion for lower-bounded
-jumps, and the constructive equivalent Girsanov change of measure from a uniformly integrable
-Doléans-Dade exponential (Lépingle–Mémin 1978, §III; Kazamaki 1979; Yan 1982; Sokol 2013).
+Jump Kazamaki criteria and constructive equivalent measure changes on a usual basis `(𝓕, P)`
+(Lépingle–Mémin 1978, §III; Kazamaki 1979; Yan 1982; Sokol 2013).
 
 **Targets.**
 
@@ -573,21 +537,21 @@ Doléans-Dade exponential (Lépingle–Mémin 1978, §III; Kazamaki 1979; Yan 19
    `sup_{τ bdd} E[exp(½ M_τ)] < ∞`; (c) `ΔM ≥ −1 + δ` (`δ ∈ (0, 1]`) and
    `sup_{τ bdd} E[exp(½ M_τ + ((1 − δ)/(2 δ²)) ∑_{s ≤ τ, ΔM_s < 0} (ΔM_s)²)] < ∞`
    (`doleansDadeExpReal_ui_of_kazamaki_jumps`).
-3. **Sharp Yan–Kazamaki criterion with lower-bounded jumps** (Lépingle–Mémin 1978, §III; Kazamaki
-   1979; Yan 1982). Prove that if `M` has `M 0 = 0`, `ΔM ≥ −1 + δ` (`δ ∈ (0, 1]`), and
+3. **Yan–Kazamaki criterion with lower-bounded jumps** (Lépingle–Mémin 1978, §III; Kazamaki 1979;
+   Yan 1982). Prove that if `M` has `M 0 = 0`, `ΔM ≥ −1 + δ` (`δ ∈ (0, 1]`), and
    `sup_{τ bdd} E[exp((1 + δ)⁻¹ M_τ)] < ∞`, then `ℰ(M)` is a uniformly integrable martingale
    (`kazamaki_lowerBounded_jumps`).
 4. **Constructive Girsanov change of measure with jumps.** Given `X` with characteristics
-   `(B, C, ν)` (`C = c ● A`), predictable `(β, Y)` with `0 < Y`, `Ŷ ≤ 1`, **`a = 1 ↔ Ŷ = 1`**,
-   `W = Y − 1 + (Ŷ − a)/(1 − a) 1_{a < 1} ∈ G_loc(μ^X)`, and `N = β ● Xᶜ + W * (μ^X − ν)` whose
-   exponential `Z = ℰ(N)` is a uniformly integrable martingale, prove that `Z` converges a.s. to a
-   strictly positive `Z_∞` with `E[Z_∞] = 1`, `P' = Z_∞ · P` is an equivalent probability measure on
-   the same complete filtration `𝓕` with density process `Z`, and `X` has `P'`-characteristics
+   `(B, C, ν)` and locally `dA`-integrable `C = c ● A`, predictable `(β, Y)` with `0 < Y`,
+   `Ŷ ≤ 1`, `a = 1 ↔ Ŷ = 1`, `W = Y − 1 + (Ŷ − a)/(1 − a) 1_{a < 1} ∈ G_loc(μ^X)`, and
+   `N = β ● Xᶜ + W * (μ^X − ν)` whose exponential `Z = ℰ(N)` is a uniformly integrable martingale
+   converging a.s. to a strictly positive `Z_∞ > 0`, prove `E[Z_∞] = 1`, `P' = Z_∞ · P` is an
+   equivalent probability measure on `𝓕` with density process `Z`, and `X` has `P'`-characteristics
    `(B', C, Y · ν)` with `B' = B + (c β) ● A + h(Y − 1) * ν` `P'`-a.s.
    (`girsanov_measure_change_from_ui_exp`).
 
 *Route.* Target 2: for `a ∈ (0, 1)`, set `p = a²` and compare `ℰ(a M)_t` against
-`ℰ(M)_t^{a²} exp(2 a / (1 + a) · K^M_t)^{1 − a²}` using the elementary bound
+`ℰ(M)_t^{a²} exp(2 a / (1 + a) · K^M_t)^{1 − a²}` using
 `log(1 + a x) − a² log(1 + x) − (a − a²) x ≤ (1 − a²)(2 a / (1 + a)) ψ(x)` for all `x > −1` (where
 `ψ(x) = 0` for `x ≥ 0` and `ψ(x) ≤ ((1 − δ)/(2 δ²)) x²` for `−1 + δ ≤ x < 0`); Hölder's inequality
 yields uniform integrability of `ℰ(a M)`, and Fatou's lemma plus `[M]_∞ < ∞` a.s. on
@@ -598,9 +562,8 @@ of `g(x) = log(1 + a x) − p log(1 + x) − (a − p) x` gives
 `g(x) ≤ 0` for all `x ≥ −1 + δ`, so `ℰ(a M)_t ≤ ℰ(M)_t^p exp(q M_t)^{1 − p}` pointwise; Hölder's
 inequality yields uniform integrability of `ℰ(a M)` and `[M]_∞ < ∞` a.s. on `{ℰ(a M)_∞ > 0}`
 closes `a ↑ 1` via §3.1. Target 4: uniform integrability gives `E[Z_∞] = 1` (§3.1), while `Y > 0`
-and `a = 1 ↔ Ŷ = 1` guarantee `ΔN = W(ΔX) 1_{ΔX ≠ 0} − Ŵ > −1` everywhere (including on
-`{ΔX = 0, a < 1}` where `1 − Ŵ = (1 − Ŷ)/(1 − a) > 0`), so `Z_∞ > 0` a.s.
-(SemimartingaleCharacteristics §4.1), giving `P ~ P'` and `[𝓕.IsComplete P']` via
+and `a = 1 ↔ Ŷ = 1` ensure `ΔN > −1` everywhere (so `Z_t > 0` on every finite horizon), and the
+hypothesis `Z_∞ > 0` `P`-a.s. yields global equivalence `P ~ P'` and `[𝓕.IsComplete P']` via
 `Filtration.IsComplete.of_absolutelyContinuous`; computing `⟨Zᶜ, X^{i, c}⟩` and `M_{μ^X}^P(Z | P̃)`
 applies §2.3 to yield `(B', C, Y · ν)`.
 
@@ -614,27 +577,23 @@ GeneralTheoryOfProcesses §2.1, §2.3, §2.6; SemimartingaleIntegration §5.3, �
 - Nonnegative jumps `ΔM ≥ 0` (`δ = 1`): `ψ(ΔM) = 0` and `(1 + δ)⁻¹ = 1/2`, recovering the classical
   Kazamaki exponent `1/2`.
 - Negative control for naive exponent `1/2` with negative jumps (`δ = 0.01`): for
-  `M_t = −(1 − δ)(N_t − t)` stopped at `τ = inf {t : M_t ≤ −L}` or unbounded horizons, `ψ(−1 + δ)`
-  diverges like `(2 δ)⁻¹` as `δ ↓ 0`, and `a / (1 + a δ) → (1 + δ)⁻¹ > 1/2`, explaining why either
-  the penalty `ψ` or the sharp exponent `(1 + δ)⁻¹` is indispensable.
+  `M_t = −(1 − δ)(N_t − t)` stopped at `τ = inf {t : M_t ≤ −L}` on `[0, ∞)`, `ψ(−1 + δ)` diverges
+  like `(2 δ)⁻¹` as `δ ↓ 0` and `a / (1 + a δ) → (1 + δ)⁻¹ > 1/2`, showing why either the penalty
+  `ψ` or the exponent `(1 + δ)⁻¹` is required.
 - Negative control for `a < 1 → Ŷ < 1` in `girsanov_measure_change_from_ui_exp`: for
   `X_t = ξ 1_{t ≥ 1}` with `P(ξ = 1) = 1/2` (`a_1 = 1/2`) and `Y(1, 1) = 2` (`Ŷ_1 = 1`), on
-  `{ξ = 0}` (`P`-probability `1/2`) we get `ΔN_1 = −Ŵ_1 = −1` and `Z_1 = 0`, violating `P ≪ P'`.
+  `{ξ = 0}` (`P`-probability `1/2`), `ΔN_1 = −Ŵ_1 = −1` and `Z_1 = 0`, violating `P ≪ P'`.
 
 ## Layer 4: Stable subspaces, martingale representation, and extremal measures
 
-Stable subspaces of `ℳ²` and `ℳ¹`, multidimensional continuous stochastic integrals and
-projections, projections onto integer-valued random measures, the Jacod–Yor extremal-measure
-theorem, and representation theorems for `ℋ`-PIIs, Wiener processes, random measures, and
-multivariate point processes (Jacod–Shiryaev Chapter III §4, pp. 178–194; Dellacherie–Meyer Part B
-VIII.46–58, pp. 354–367).
+Stable subspaces, projections onto `(Xᶜ, μ^X)`, the Jacod–Yor theorem, and canonical
+representations (Jacod–Shiryaev Chapter III §4, pp. 178–194; Dellacherie–Meyer Part B VIII.46–58,
+pp. 354–367).
 
 ### 4.1 Stable subspaces, multidimensional continuous integrals, and projections
 
-Hilbert-space stable subspaces of `ℳ²`, stable subspaces of `ℳ¹` and the Douglas–Dellacherie
-extremality theorem, the multidimensional continuous local-martingale integral `H ● Xᶜ` on
-`L²_loc(Xᶜ)` and orthogonal projection onto `Xᶜ`, and projection onto an integer-valued random
-measure `μ` (Jacod–Shiryaev §§III.4a–III.4b, pp. 178–186; Dellacherie–Meyer VIII.46–57,
+Stable subspaces in `ℳ²` and `ℳ¹`, continuous vector integrals, and random-measure projections on a
+usual basis `(𝓕, P)` (Jacod–Shiryaev §§III.4a–III.4b, pp. 178–186; Dellacherie–Meyer VIII.46–57,
 pp. 354–366).
 
 **Targets.**
@@ -654,9 +613,9 @@ pp. 354–366).
    is extremal in `{Q ≪ P : Q|_{𝓕 0} = P|_{𝓕 0} ∧ ∀ M ∈ G, Martingale M 𝓕 Q}`
    (`stableSubspaceM1_douglasDellacherie_tfae`).
 4. **Multidimensional continuous integral and projection onto `X`** (JS Theorems III.4.5 and
-   III.4.11, pp. 179–182). For a continuous `d`-dimensional local martingale `X` with
-   `⟨X^i, X^j⟩ = c^{ij} ● A` (`A` right-continuous increasing predictable), prove that every
-   `H ∈ L²_loc(X)` lies in `L(X)` with `⟨H ● X, K ● X⟩ = (Hᵀ c K) ● A` and
+   III.4.11, pp. 179–182). For a continuous `d`-dimensional local martingale `X` with locally
+   `dA`-integrable `⟨X^i, X^j⟩ = c^{ij} ● A` (`A` right-continuous increasing predictable), prove
+   that every `H ∈ L²_loc(X)` lies in `L(X)` with `⟨H ● X, K ● X⟩ = (Hᵀ c K) ● A` and
    `H ● X ∈ ℳ² ↔ (Hᵀ c H) ● A ∈ 𝒜⁺`, and every real local martingale `Z` decomposes as
    `Z = H ● X + Y` with `H ∈ L²_loc(X)`, `⟨Yᶜ, X^i⟩ = 0`, and `H ● X` unique up to
    indistinguishability (`contLocalMartIntegral_spec_and_projection`).
@@ -683,8 +642,8 @@ bounding `C'(W)` via SemimartingaleCharacteristics §2.2 places `W ∈ G_loc(μ)
 `M_μ^P(ΔZ − W̃ | P̃) = U − (W − Ŵ) = 0`.
 
 *Needs:* §2.3; SemimartingaleCharacteristics §1.2, §1.3, §2.1, §2.2; GeneralTheoryOfProcesses
-§2.1, §2.3, §4.5; SemimartingaleIntegration §2.1, §2.2, §2.3, §5.3, §7.3, §7.5, §8.3; Mathlib
-`Submodule.orthogonal`, `WeakDual`, `Matrix.PosSemidef`.
+§2.1, §2.3, §4.5; SemimartingaleIntegration §2.1, §2.2, §2.3, §2.4, §5.3, §7.3, §7.5, §8.3;
+Mathlib `Submodule.orthogonal`, `WeakDual`, `Matrix.PosSemidef`.
 
 **Checks.**
 
@@ -697,9 +656,9 @@ bounding `C'(W)` via SemimartingaleCharacteristics §2.2 places `W ∈ G_loc(μ)
 
 ### 4.2 Predictable representation property and the Jacod–Yor theorem
 
-Canonical orthogonal projection relative to `(Xᶜ, μ^X)`, the predictable representation property,
-and the Jacod–Yor fundamental equivalence with extremal points of `𝒮(ℋ, X | P_H; B, C, ν)`
-(Jacod–Shiryaev §III.4c, pp. 186–190; Dellacherie–Meyer VIII.57–58, pp. 365–367).
+Canonical projection onto `(Xᶜ, μ^X)` and the Jacod–Yor extremality equivalence on a raw
+right-continuous space `(Ω, mΩ, 𝓕₀)` (Jacod–Shiryaev §III.4c, pp. 186–190; Dellacherie–Meyer
+VIII.57–58, pp. 365–367).
 
 **Targets.**
 
@@ -721,31 +680,31 @@ and the Jacod–Yor fundamental equivalence with extremal points of `𝒮(ℋ, X
 
 *Route.* Target 2 combines the continuous projection onto `Xᶜ` and the random-measure projection
 onto `μ^X` from §4.1 (continuous and purely discontinuous local martingales are orthogonal,
-SemimartingaleCharacteristics §1.1); if every bounded orthogonal martingale vanishes, any
-orthogonal local martingale `N` is localized to bounded-jump martingales and annihilated via
-`stableSubspaceM1_douglasDellacherie_tfae` (§4.1). Target 3: `(i) ⇒ (iii)` uses §2.3: if
-`Q ∈ 𝒮` has `Q ≪_loc P` with density `Z`, unchanged characteristics force `⟨Zᶜ, Xᶜ⟩ = 0` and
-`M_{μ^X}^P(ΔZ | P̃) = 0`, while `𝓕₀ 0 = ℋ` mod `P` forces `Z_0 = 1`, so `(i)` yields `Z ≡ 1` and
-`Q = P`. `(iii) ⇒ (iv) ⇒ (ii)` is immediate from `P = α Q + (1 − α) R ⇒ Q ≪ P, R ≪ P`. For
-`(ii) ⇒ (i)`, any nonzero bounded martingale `N` with `|N| ≤ 1/2` that is either orthogonal to
-`(Xᶜ, μ^X)` with `N_0 = 0` or an `𝓕₀ 0`-martingale with `E[N_0 | ℋ] = 0` produces distinct
-solutions `P^± = (1 ± N_∞) · P ∈ 𝒮` (by §2.3) with `P = ½ P^+ + ½ P^−`, contradicting extremality.
+SemimartingaleCharacteristics §1.1); if a nonzero orthogonal local martingale `N` exists, stopping
+`Nᶜ` (if `Nᶜ ≠ 0`) or compensating `1_{ΔN_T > 0} − M_{μ^X}^P(1_{ΔN_T > 0} | P̃)` at a jump time `T`
+and stopping at `|·| ≥ 1` constructs a nonzero bounded orthogonal martingale (JS Corollary III.4.27,
+pp. 187–188). Target 3: `(i) ⇒ (iii)` uses §2.3: if `Q ∈ 𝒮` has `Q ≪_loc P` with density `Z`,
+unchanged characteristics force `⟨Zᶜ, Xᶜ⟩ = 0` and `M_{μ^X}^P(ΔZ | P̃) = 0`, while `𝓕₀ 0 = ℋ` mod
+`P` forces `Z_0 = 1`, so `(i)` yields `Z ≡ 1` and `Q = P`. `(iii) ⇒ (iv) ⇒ (ii)` is immediate from
+`P = α Q + (1 − α) R ⇒ Q ≪ P, R ≪ P`. For `(ii) ⇒ (i)`, any nonzero bounded martingale `N` with
+`|N| ≤ 1/2` that is either orthogonal to `(Xᶜ, μ^X)` with `N_0 = 0` or an `𝓕₀ 0`-martingale with
+`E[N_0 | ℋ] = 0` produces distinct solutions `P^± = (1 ± N_∞) · P ∈ 𝒮` (by §2.3) with
+`P = ½ P^+ + ½ P^−`, contradicting extremality.
 
 *Needs:* §1.2, §2.1, §2.3, §4.1; SemimartingaleCharacteristics §1.1, §2.1, §3.1;
 GeneralTheoryOfProcesses §4.9; Mathlib `MeasureTheory.Measure.withDensity`, `List.TFAE`.
 
 **Checks.**
 
-- Uniqueness of `𝒮(ℋ, X | P_H; B, C, ν)` trivially implies (iii), yielding `HasRepresentationProperty`
-  and `𝓕₀ 0 = ℋ` mod `P` as an immediate corollary (JS Corollary III.4.31).
+- Uniqueness of `𝒮(ℋ, X | P_H; B, C, ν)` implies (iii), yielding `HasRepresentationProperty` and
+  `𝓕₀ 0 = ℋ` mod `P` (JS Corollary III.4.31).
 - Negative control for `𝓕₀ 0 = ℋ` mod `P`: if `𝓕₀ 0 = σ(U)` with a fair coin `U` independent of
   Brownian motion `W` and `ℋ = ⊥`, then `P = ½ P(· | U = 0) + ½ P(· | U = 1)` is not extremal in
   `𝒮(⊥, W | δ_0; 0, t, 0)` and the martingale `M_t = U − 1/2` is not representable as `H ● W`.
 
 ### 4.3 Representation theorems for conditionally independent increments, Wiener processes, random measures, and multivariate point processes
 
-Specializations of the Jacod–Yor theorem to `ℋ`-PIIs, Lévy and Wiener processes, general
-integer-valued random measures, and multivariate point processes (Jacod–Shiryaev §III.4d,
+Specializations of Jacod–Yor on generated filtrations `(Ω, mΩ, 𝓕₀)` (Jacod–Shiryaev §III.4d,
 pp. 190–194; Dellacherie–Meyer VIII.62).
 
 **Targets.**
@@ -787,17 +746,13 @@ Tau Ceti `MeasureTheory.Filtration.nullAugment`.
 
 ## Layer 5: Explicit computation of the density process
 
-Explicit Doléans-Dade representation of the density process `Z` on its predictable Hellinger domain
-`Δ` both under the martingale representation property and under local uniqueness, with canonical
-applications to PIIs, one-dimensional generalized diffusions, and point processes
-(Jacod–Shiryaev Chapter III §5, pp. 194–206).
+Doléans-Dade density formulas on the predictable Hellinger domain `Δ` under representation and
+local uniqueness (Jacod–Shiryaev Chapter III §5, pp. 194–206).
 
 ### 5.1 Hellinger domain and density process under the representation property
 
-The predictable compatibility time `σ`, generalized Hellinger process `H` (equal to `∞` for
-`t ≥ σ`), domain `Δ`, log-density local martingale `N`, explicit density formula `Z = Z_0 · ℰ(N)`
-on `Δ` (`Z = 0` outside `Δ`), and stability of representation and extremality under `P' ≪_loc P`
-(Jacod–Shiryaev §§III.5a–III.5b, pp. 194–198).
+Hellinger domain `Δ`, log-density martingale `N`, Doléans-Dade representation of `Z`, and transfer
+of representation and extremality under `P' ≪_loc P` (Jacod–Shiryaev §§III.5a–III.5b, pp. 194–198).
 
 **Targets.**
 
@@ -848,9 +803,9 @@ GeneralTheoryOfProcesses §1.1; SemimartingaleIntegration §8.2; Mathlib `Real.s
 
 ### 5.2 Density process under local uniqueness and canonical examples
 
-Strict domain exhaustion, sufficient conditions for `P' ≪_loc P` and explicit density process under
-local uniqueness, and canonical formulas for PIIs, 1D generalized diffusions, and quasi-left-continuous
-point processes (Jacod–Shiryaev §§III.5c–III.5d, pp. 198–206; Liptser–Shiryaev 1977).
+Sufficient criteria for `P' ≪_loc P` under local uniqueness and canonical density formulas for
+PIIs, 1D generalized diffusions, and point processes (Jacod–Shiryaev §§III.5c–III.5d, pp. 198–206;
+Liptser–Shiryaev 1977).
 
 **Targets.**
 
@@ -859,8 +814,8 @@ point processes (Jacod–Shiryaev §§III.5c–III.5d, pp. 198–206; Liptser–
    times `σ_n` of `𝓕_raw`.
 2. **Explicit density and `P' ≪_loc P` under local uniqueness** (JS Theorems III.5.32 and
    III.5.34, Lemmas III.5.27 and III.5.30, pp. 198–200). When `(B', C, Y · ν)` is given identically
-   by the Girsanov formulas from `(B, C, ν)` and `(β, Y)` (with finite integrals),
-   `HasStrictDomainExhaustion` holds, and `HasLocalUniqueness` holds for
+   by the Girsanov formulas from `(B, C, ν)` and `(β, Y)` (with locally `dA`-integrable `c` and
+   finite integrals), `HasStrictDomainExhaustion` holds, and `HasLocalUniqueness` holds for
    `𝒮(ℋ, X | P'_H; B', C, Y · ν)` with solution `P'`, prove that `P'_H ≪ P_H`, `σ = ⊤` `P'`-a.s.,
    and `P'(H_t < ∞) = 1` for all `t` imply `P' ≪_loc P`, with `Z_t = (dP'_H/dP_H) ℰ(N^S)_t` on
    `[[0, S]] ⊆ Δ` and `Z = 0` outside `Δ` (`densityProcess_of_localUniqueness`).
@@ -877,21 +832,25 @@ point processes (Jacod–Shiryaev §§III.5c–III.5d, pp. 198–206; Liptser–
      (d) `∀ ω, T ω = ⊤` implies `HasLocalUniqueness` for `P'`.
    - *Quasi-left-continuous point processes* (`densityProcess_multivariatePointProcess`): for a
      point process `N` under `IsGeneratedByRM 𝓕₀ ℋ (jumpMeasure N)` with continuous `P`-compensator
-     `A` and `P'`-compensator `y ● A`, prove that `P' ≪_loc P` yields
+     `A` and `P'`-compensator `y ● A` (`∫_0^t y dA < ∞` `P'`-a.s.), prove that `P' ≪_loc P` yields
      `Z_t = Z_0 exp(−((y − 1) ● A)_t) ∏_{T_n ≤ t} y_{T_n}` for `t < inf {s : y ● A_s = ∞}` and `0`
      thereafter.
 
-*Route.* Target 2: build `Z_n = (dP'_H / dP_H) ℰ(N^{σ_n})` via §5.1 where `σ_n` strictly exhausts
-`Δ`. Because `H_{σ_n} ≤ n`, Lépingle–Mémin (§3.1, JS Lemma III.5.27) proves `Z_n` is a uniformly
-integrable martingale, defining `Q_n = Z_{n, ∞} · P`. Constructive Girsanov (§3.2) shows `Q_n`
-solves the stopped martingale problem for `(B'^{σ_n}, C^{σ_n}, (ν')^{σ_n})`, so `HasLocalUniqueness`
-forces `Q_n = P'` on `(𝓕_raw)_{σ_n}`. Because `P'(σ = ⊤) = 1` and `P'(H_t < ∞) = 1` imply
-`σ_n ↑ ∞` `P'`-a.s., §2.1 gives `P' ≪_loc P` with density `Z = Z_n` on `[[0, σ_n]]` and `Z = 0`
-outside `Δ`. Target 3: `densityProcess_pii` combines §1.3 (`hasLocalUniqueness_pii`), §4.3, and
-§5.1 with SemimartingaleCharacteristics §5.2; `densityProcess_generalizedDiffusion` applies Target 2
-and §5.1 using Brownian representation (§4.3) and `H_t = ∫_0^t b_s² ds`;
-`densityProcess_multivariatePointProcess` applies §4.3 (multivariate point-process representation)
-and §5.1 with `a = 0`, `Y = y`, `V = y − 1`, expanding `ℰ((y − 1) ● (N − A))` via
+*Route.* Target 2: let `H⁰` denote the uncutoff `𝓕₀`-predictable Hellinger sum (without setting
+`∞` on `t ≥ σ`) and intersect the exhausting strict `𝓕_raw`-stopping times `σ_n` with
+`T_k = inf {t : H⁰_t ≥ k}` to obtain strict `𝓕_raw`-stopping times `S_{n,k} = σ_n ∧ T_k`
+satisfying `[[0, S_{n,k}]] ⊆ Δ` and `H_{S_{n,k}} ≤ k + 3` `P`-a.s. (since `ΔH ≤ 3` on `[0, σ)`).
+Build `Z_{n,k} = (dP'_H / dP_H) ℰ(N^{S_{n,k}})` via §5.1; the uniform Hellinger bound implies
+`Z_{n,k}` is a uniformly integrable martingale by the Hellinger-bound UI lemma (JS Lemma III.5.27;
+Lépingle–Mémin 1978, §III), defining `Q_{n,k} = Z_{n,k,∞} · P`. Constructive Girsanov (§3.2) shows
+`Q_{n,k}` solves the stopped martingale problem for `(B'^{S_{n,k}}, C^{S_{n,k}}, (ν')^{S_{n,k}})`,
+so `HasLocalUniqueness` forces `Q_{n,k} = P'` on `(𝓕_raw)_{S_{n,k}}`. Because `P'(σ = ⊤) = 1` and
+`P'(H_t < ∞) = 1` imply `⨆_{n,k} S_{n,k} = ⊤` `P'`-a.s., §2.1 gives `P' ≪_loc P` with `Z = Z_{n,k}`
+on `[[0, S_{n,k}]]` and `Z = 0` outside `Δ`. Target 3: `densityProcess_pii` combines §1.3
+(`hasLocalUniqueness_pii`), §4.3, and §5.1 with SemimartingaleCharacteristics §5.2;
+`densityProcess_generalizedDiffusion` applies Target 2 and §5.1 using Brownian representation
+(§4.3) and `H_t = ∫_0^t b_s² ds`; `densityProcess_multivariatePointProcess` applies §4.3 and §5.1
+with `a = 0`, `Y = y`, `V = y − 1`, expanding `ℰ((y − 1) ● (N − A))` via
 SemimartingaleCharacteristics §4.1.
 
 *Needs:* §1.1, §1.3, §2.1, §3.1, §3.2, §4.3, §5.1; SemimartingaleCharacteristics §4.1, §5.2;
@@ -905,32 +864,31 @@ Mathlib `MeasureTheory.Measure.rnDeriv`, `Real.exp`, `finprod`; Tau Ceti `TauCet
   `densityProcess_multivariatePointProcess` gives `Z_t = Z_0 exp(−(λ' − λ) t) (λ'/λ)^{N_t}`.
 - Negative control for `σ = ⊤` `P'`-a.s. (and `H_t = ∞` on `t ≥ σ`): for the deterministic jump
   `X_t = 1_{t ≥ 1}` under `P` (`a_1 = 1`), setting `Y ≡ 0` gives `ν' = 0`, `B' = 0`, and `P' = δ_0`
-  with `σ ≡ 1` and `P'|_{𝓕₀ 1} ⊥ P|_{𝓕₀ 1}`—confirming that `H_t = ∞` for `t ≥ σ` (equivalently
-  `σ = ⊤` `P'`-a.s.) is essential in `densityProcess_of_localUniqueness`.
+  with `σ ≡ 1` and `P'|_{𝓕₀ 1} ⊥ P|_{𝓕₀ 1}`; thus `σ = ⊤` `P'`-a.s. (equivalently `H_t = ∞` for
+  `t ≥ σ`) cannot be dropped in `densityProcess_of_localUniqueness`.
 - Negative control for `P(T = ∞) = 1` in `densityProcess_generalizedDiffusion`: for a 3D Bessel
   drift `b_t(ω) = 1 / ω_t` started at `0`, `P'(T = ∞) = 1` while `P(T < ∞) = 1`, giving
   `P' ≪_loc P` without `P ≪_loc P'`.
 
 ## Layer 6: Vector integrals via characteristics, σ-martingale criteria, and Esscher change of measure
 
-Predictable characteristic criteria for `H ∈ L(X)` and the characteristics of `H ● X`,
-characteristic criteria and Σ-localization for σ-martingales, and Laplace cumulant processes and
-Esscher changes of measure (Jacod–Shiryaev Chapter III §§6–7, pp. 206–226; Kallsen–Shiryaev 2002).
+Characteristic criteria for vector integrals and σ-martingales, plus Laplace cumulants and Esscher
+changes of measure (Jacod–Shiryaev Chapter III §§6–7, pp. 206–226; Kallsen–Shiryaev 2002).
 
 ### 6.1 Predictable characteristic criterion for vector integrals and characteristics of stochastic integrals
 
-Good differential factorizations, explicit characterization of the vector stochastic integrability
-class `L(X)` in terms of `(A, b, c, K)`, and explicit characteristics of the real semimartingale
-`H ● X` (Jacod–Shiryaev §III.6d Theorem III.6.30, Proposition III.6.22a, and §III.7a eq. III.7.13,
-pp. 210–214, 219–220).
+Differential characteristic integrability of `H ∈ L(X)` and characteristics of `H ● X` on a usual
+basis `(𝓕, P)` (Jacod–Shiryaev §III.6d Theorem III.6.30, Proposition III.6.22a, §III.7a eq.
+III.7.13, pp. 210–214, 219–220).
 
 **Targets.**
 
 1. *Good differential factorizations and integrability functional `v(H)`* (JS Proposition II.2.9,
-   Theorem III.6.30, p. 212). Bundle the differential factorization properties of
-   `SemimartingaleCharacteristics` §3.1 into `IsGoodFactorization` (`A, b, c, K` with `K({0}) = 0`,
-   `∫ (‖x‖² ∧ 1) dK ≤ 1`, `ΔA > 0 → b = ∫ h dK`, `ΔA · K(ℝ^d) ≤ 1`, `B = b ● A`, `C = c ● A`,
-   `ν = dA ⊗ K`). Define `vectorIntegralCharVar` in `ℝ≥0∞` with `D_s = {x : |⟪H_s, x⟫| ≤ 1}`:
+   Theorem III.6.30, p. 212). Define `IsGoodFactorization` for differential characteristics
+   `(A, b, c, K)` from `SemimartingaleCharacteristics` §3.1 (including local `dA`-integrability of
+   `b` and `c`, `K({0}) = 0`, `∫ (‖x‖² ∧ 1) dK ≤ 1`, `ΔA > 0 → b = ∫ h dK`, `ΔA · K(ℝ^d) ≤ 1`,
+   `B = b ● A`, `C = c ● A`, `ν = dA ⊗ K`). Define `vectorIntegralCharVar` in `ℝ≥0∞` with
+   `D_s = {x : |⟪H_s, x⟫| ≤ 1}`:
    `v(H)_s = H_sᵀ c_s H_s + (∫ (1 ∧ |⟪H_s, x⟫|²) K_s(dx) − ΔA_s (∫_{D_s} ⟪H_s, x⟫ K_s(dx))²) + |⟪H_s, b_s⟫ + ∫ (1_{D_s}(x) ⟪H_s, x⟫ − ⟪H_s, h(x)⟫) K_s(dx)|`
    (guarding divergent `driftInt` to `∞`).
 2. **Predictable characteristic criterion for `H ∈ L(X)` and continuous-part identity** (JS
@@ -970,9 +928,8 @@ GeneralTheoryOfProcesses §0.3, §4.1, §4.3; SemimartingaleIntegration §5.3, �
 
 ### 6.2 Characteristic criterion for σ-martingales and Σ-localization
 
-Equivalence of σ-martingales, Σ-localized martingales, and `ℋ¹`-martingale transforms, stability
-under Σ-localization and vector stochastic integration, and the characteristic criterion for
-σ-martingales and local martingales (Jacod–Shiryaev §III.6e, pp. 214–217; Ansel–Stricker 1994).
+Σ-localization, `ℋ¹`-integrator characterization, and differential characteristic criteria for
+σ-martingales on a usual basis `(𝓕, P)` (Jacod–Shiryaev §III.6e, pp. 214–217; Ansel–Stricker 1994).
 
 **Targets.**
 
@@ -1021,10 +978,8 @@ follows from SemimartingaleCharacteristics §3.3; Ansel–Stricker uses Fatou's 
 
 ### 6.3 Laplace cumulant processes and Esscher change of measure
 
-Laplace cumulant density `κ(θ)`, Laplace cumulant process `K̃^X(θ)`, modified Laplace cumulant
-`K^X(θ)`, Doléans-Dade representation and Girsanov characteristics of the Esscher density
-`Z^θ = exp(θ ● X − K^X(θ))`, and Esscher martingale criteria for `e^{X^i − X_0^i}` and `X − X_0`
-(Jacod–Shiryaev §§III.7a–III.7b, pp. 217–226; Kallsen–Shiryaev 2002).
+Laplace cumulant processes, Esscher density exponentials, and martingale criteria on a usual basis
+`(𝓕, P)` (Jacod–Shiryaev §§III.7a–III.7b, pp. 217–226; Kallsen–Shiryaev 2002).
 
 **Targets.**
 
@@ -1088,7 +1043,7 @@ Mathlib `MeasureTheory.Measure.withDensity`,
   `Z^θ_t = exp(θ N_t − λ(e^θ − 1) t)`.
 - Negative control for `X_0` in `esscher_martingale_criteria`: if `X_t = X_0 + W_t` with
   `E[e^{X_0}] = ∞`, then `e^{X_t}` is not integrable at `t = 0` and fails to be a local martingale,
-  whereas `e^{X_t − X_0} = e^{W_t}` satisfies the Esscher criterion cleanly.
+  whereas `e^{X_t − X_0} = e^{W_t}` satisfies the Esscher criterion.
 
 ## Downstream consumers
 
@@ -1111,22 +1066,13 @@ Mathlib `MeasureTheory.Measure.withDensity`,
 
 ## Scope and ownership
 
-**Owned here.** General, random-measure, multivariate point-process, and semimartingale martingale
-problems, convexity, weak jump-SDE equivalence, strict stopping times, and local uniqueness
-(Jacod–Shiryaev §§III.1–III.2); local absolute continuity, local equivalence, the density process
-under joint null augmentation, Girsanov–Meyer and Lenglart theorems for local martingales, random
-measures, semimartingales, and convex combinations (JS §III.3; Dellacherie–Meyer VII.48–50);
-uniformly integrable martingale criteria for Doléans-Dade exponentials with jumps (supermartingale
-class-`(D)` characterization, Lépingle–Mémin predictable and optional criteria, Protter–Shimbo,
-and jump Kazamaki / Yan–Kazamaki criteria) and constructive equivalent measure change; stable
-subspaces of `ℳ²` and `ℳ¹`, Douglas–Dellacherie, multidimensional continuous integrals,
-projections onto `(Xᶜ, μ^X)`, the Jacod–Yor extremal-measure theorem, and representation for
-`ℋ`-PIIs, Wiener processes, random measures, and multivariate point processes (JS §III.4; D&M
-VIII.46–58); explicit Doléans-Dade density computation on the Hellinger domain under representation
-and under local uniqueness with PII, 1D generalized diffusion, and point-process specializations
-(JS §III.5); predictable characteristic criteria for `H ∈ L(X)`, characteristics of `H ● X`,
-Σ-localization and characteristic criteria for σ-martingales, and Laplace cumulant processes and
-Esscher changes of measure (JS §§III.6–III.7; Kallsen–Shiryaev 2002).
+**Owned here.** Semimartingale and random-measure martingale problems with local uniqueness
+(Jacod–Shiryaev §§III.1–III.2), local absolute continuity and general jump Girsanov theorems
+(JS §III.3; Dellacherie–Meyer VII.48–50), entropy, Protter–Shimbo, and jump Kazamaki
+uniform-integrability criteria for `ℰ(M)`, stable subspaces, Jacod–Yor martingale representation,
+and extremal measures (JS §III.4; D&M VIII.46–58), Hellinger-domain density formulas (JS §III.5),
+and characteristic criteria for vector integrals, σ-martingales, and Esscher changes of measure
+(JS §§III.6–III.7; Kallsen–Shiryaev 2002).
 
 Disjoint from neighboring roadmaps:
 
@@ -1142,14 +1088,14 @@ Disjoint from neighboring roadmaps:
   compensators, `W * (μ − ν)`, semimartingale characteristics `(B, C, ν)`, Doléans-Dade
   exponentials, stochastic logarithms, multiplicative decompositions, exponential compensators,
   Watanabe characterizations, and PII/`ℋ`-PII theory; this roadmap builds Chapter III directly on
-  those objects without re-stating any Chapter II theorem.
+  those objects.
 - [StochasticCalculus](../StochasticCalculus/README.md): continuous-only Novikov/Kazamaki criteria
   (§5.4) and continuous Brownian Girsanov (§7.4); Layers 2–3 supply the general jump Girsanov
   theory and jump UI criteria.
 - [ContinuousTimeHpBMOAndBDG](../ContinuousTimeHpBMOAndBDG/README.md): `BMO` martingales,
   John–Nirenberg inequalities, reverse Hölder `(R_p)` / Muckenhoupt `(A_p)` weights, and the
-  Doléans-Dade–Meyer `BMO` exponential UI criterion (§§3.2–3.3); Layer 3 excludes `BMO` and
-  reverse Hölder weights completely.
+  Doléans-Dade–Meyer `BMO` exponential UI criterion (§§3.2–3.3); Layer 3 covers entropy,
+  Protter–Shimbo, and jump Kazamaki criteria.
 - [PointProcessLikelihood](../PointProcessLikelihood/README.md): spatial Poisson likelihood ratios
   (Layers 1–2) and internal-history finite-intensity likelihood and Girsanov relative to unit-rate
   Poisson `P_0` on `TemporalPointMeasure E` (Layer 4); Layers 1, 2, 4, and 5 treat general
@@ -1194,7 +1140,7 @@ Jumps `Function.jump` (`Δ`), left limits `leftLimProcess`, and Stieltjes measur
 `stieltjesMeasureOfMono` (§§0.2–0.3); `stoppedProcess`, `stoppedValue`, `stochIcc`,
 `IsStronglyPredictable`, `leftMeasurableSpace`, `IsPredictableTime`, announcing sequences, and
 section theorems (§§1.1–1.8); optional sampling, uniform integrability, càdlàg modifications,
-`IsLocalizingSequence`, `IsLocalMartingale`, and class `(D)` (§§2.1–2.7); `stieltjesIntegral`,
+`IsLocalizingSequence`, `IsLocalMartingale`, and class (D) (§§2.1–2.7); `stieltjesIntegral`,
 `HasFiniteVariation`, `HasLocallyIntegrableVariation`, `stieltjesIntegralProcess`, martingales at
 predictable times, `IsPredictableCompensator`, `compensator`, and fundamental decomposition of
 local martingales (§§4.1–4.9).
@@ -1203,7 +1149,7 @@ local martingales (§§4.1–4.9).
 
 Hilbert space `SquareIntegrable`, `IsSquareIntegrable`, `IsAESquareIntegrable`,
 `IsLocallySquareIntegrable`, `IsStronglyOrthogonal`, `predQuadVariation`, `predQuadCovariation`
-(§§2.1–2.3); `IsSemimartingale`, `IsSemimartingaleDecomposition`, `IsSpecialSemimartingale`
+(§§2.1–2.4); `IsSemimartingale`, `IsSemimartingaleDecomposition`, `IsSpecialSemimartingale`
 (§§3.1–3.2); `IsSemimartIntegrable`, `semimartIntegral`, `IsSigmaMartingale`, and vector
 integration (§§5.3–5.6, §§7.3–7.5); `semimartQuadVariation`, `semimartCovariation`,
 `semimartContinuousPart`, and brackets of integrals (§§8.1–8.5); Itô's formula (§§9.1–9.2).
@@ -1218,16 +1164,16 @@ shift, stopping, and concatenation on `Cadlag` (§1.5).
 Measures, `lintegral`, Bochner `integral`, `Measure.sum`, `Measure.withDensity`,
 `withDensity_absolutelyContinuous'`, `Measure.map`, `Measure.restrict`, `Measure.trim`,
 `Measure.rnDeriv`, `Measure.completion`, `NullMeasurableSpace`, `eventuallyMeasurableSpace`,
-`StandardBorelSpace`, `ProbabilityTheory.Kernel`, `IsMarkovKernel`, `Measure.condKernel`,
-`condExp`, `Filtration.const`, `Filtration.natural`, `Filtration.rightCont`,
-`Filtration.predictable`, `Filtration.IsComplete.of_absolutelyContinuous`, `IsStoppingTime`,
-`MeasureTheory.Martingale`, `Submartingale`, `UniformIntegrable`, `IsGaussianProcess`,
-`EuclideanSpace`, `innerSL`, `Matrix.PosSemidef`, `Submodule.orthogonal`, `Lp`, `MemLp`,
-`Real.exp`, `Real.log`, `Real.sqrt`, `finprod`, and `List.TFAE`.
+`StandardBorelSpace`, `MeasurableSpace.generateFrom`, `ProbabilityTheory.Kernel`,
+`IsMarkovKernel`, `Measure.condKernel`, `condExp`, `Filtration.const`, `Filtration.natural`,
+`Filtration.rightCont`, `Filtration.predictable`, `Filtration.IsComplete.of_absolutelyContinuous`,
+`IsStoppingTime`, `MeasureTheory.Martingale`, `Submartingale`, `UniformIntegrable`,
+`IsGaussianProcess`, `EuclideanSpace`, `innerSL`, `Matrix.PosSemidef`, `Submodule.orthogonal`,
+`WeakDual`, `Lp`, `MemLp`, `Real.exp`, `Real.log`, `Real.sqrt`, `finprod`, and `List.TFAE`.
 
 ### From Tau Ceti
 
-Lebesgue measure on `ℝ≥0` (`TauCeti.nnvolume`, `TauCeti.MeasureTheory.Measure.NNReal`); class `(D)`
+Lebesgue measure on `ℝ≥0` (`TauCeti.nnvolume`, `TauCeti.MeasureTheory.Measure.NNReal`); class (D)
 martingales (`TauCeti.IsClassD`, `TauCeti.Probability.Martingale.ClassD`); càdlàg paths and
 `Cadlag.ofFun` (`TauCeti.Cadlag`, `TauCeti.Probability.Process.SkorokhodSpace.Basic`); natural
 filtration lemmas (`TauCeti.Probability.Process.Filtration.Natural`); null augmentation and

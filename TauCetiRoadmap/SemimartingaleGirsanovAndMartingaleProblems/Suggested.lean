@@ -113,10 +113,8 @@ structure IsGeneratedByRM (𝓕₀ : Filtration ℝ≥0 mΩ) (ℋ : MeasurableSp
 
 /-- §1.1. **Reduction of a random-measure martingale problem to a process martingale problem and
 convexity** (Jacod–Shiryaev Propositions III.1.10 and III.1.13): under
-`HasUniformPredictableBound 𝓕₀ μ`, there exists a strictly positive `P̃`-measurable weight `V` with
-`(V * μ)_∞ < ∞` everywhere such that `P ∈ 𝒮(ℋ, μ | P_H; ν)` (with `(V * ν)_t < ∞` everywhere) iff
-`P` solves the general martingale problem for `{(W V) * μ − (W V) * ν}` over bounded nonnegative
-`P̃`-measurable `W`; moreover `𝒮(ℋ, μ | P_H; ν)` is convex. -/
+`HasUniformPredictableBound 𝓕₀ μ`, a positive `P̃`-measurable weight `V` reduces
+`𝒮(ℋ, μ | P_H; ν)` to a general martingale problem, and `𝒮(ℋ, μ | P_H; ν)` is convex. -/
 theorem isRMMartingaleProblemSolution_iff_and_convex
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {ℋ : MeasurableSpace Ω} (hℋ : ℋ ≤ 𝓕₀ 0) {P_H : @Measure Ω ℋ}
@@ -410,12 +408,9 @@ theorem isSemimartingaleProblemSolution_pii_and_conditionalPII
   sorry
 
 /-- §1.2. **Equivalence of weak jump-SDE solutions and canonical jump-diffusion martingale
-problems** (Jacod–Shiryaev Theorem III.2.26): on canonical path space
-`Cadlag (EuclideanSpace ℝ (Fin d))`, for an atomless infinite σ-finite mark measure `F` on a
-standard Borel mark space `E` and `m`-dimensional driving Brownian motion, a probability measure
-`P` with initial law `η` solves the jump-diffusion martingale problem for
-`jumpDiffusionTriplet coeff F` iff `P` is the path law of a solution-process `Y` on some
-stochastic basis `(Ω', mΩ', 𝓕', P')`. -/
+problems** (Jacod–Shiryaev Theorem III.2.26): for an atomless infinite σ-finite mark measure `F`
+and locally integrable `(β, γ)` with admissible `jumpDiffusionTriplet coeff F`, a canonical path
+law `P` solves the jump-diffusion martingale problem iff `P` is the law of a solution-process `Y`. -/
 theorem jumpSDEWeakSolution_iff_martingaleProblem {m : ℕ} {E : Type*} [MeasurableSpace E]
     [StandardBorelSpace E] [Nonempty E]
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
@@ -434,6 +429,10 @@ theorem jumpSDEWeakSolution_iff_martingaleProblem {m : ℕ} {E : Type*} [Measura
     let 𝓕c : Filtration ℝ≥0 mD := (Filtration.natural X hX_meas).rightCont
     let T := jumpDiffusionTriplet coeff F
     IsAdmissibleTriplet 𝓕c h T.1 T.2.1 T.2.2 →
+    (∀ (ω : Cadlag (EuclideanSpace ℝ (Fin d))) (t : ℝ≥0),
+      ∫⁻ s in Set.Iic t, ‖coeff.drift s (Function.leftLim (⇑ω) s)‖ₑ ∂nnvolume < ∞) →
+    (∀ (ω : Cadlag (EuclideanSpace ℝ (Fin d))) (t : ℝ≥0) (i : Fin d) (k : Fin m),
+      ∫⁻ s in Set.Iic t, ‖coeff.diffusion s (Function.leftLim (⇑ω) s) i k‖ₑ ^ 2 ∂nnvolume < ∞) →
     ∀ P : @Measure (Cadlag (EuclideanSpace ℝ (Fin d))) mD,
       (letI : MeasurableSpace (Cadlag (EuclideanSpace ℝ (Fin d))) := mD
        ∃ hP : IsProbabilityMeasure P,
@@ -642,11 +641,8 @@ def IsLocallyEquivalent (𝓕₀ : Filtration ℝ≥0 mΩ) (P' P : @Measure Ω m
   IsLocallyAbsCont 𝓕₀ P' P ∧ IsLocallyAbsCont 𝓕₀ P P'
 
 /-- §2.1. The **density process** `Z` of `P'` relative to `P` on a raw filtration `𝓕₀`
-(Jacod–Shiryaev Theorem III.3.4): a nonnegative càdlàg process adapted to the joint null
-augmentation `𝓕₀.nullAugment (P + P')` that is a `(𝓕₀.nullAugment P, P.completion)`-martingale
-representing `dP'|_{𝓕₀ t} / dP|_{𝓕₀ t}` for every `t : ℝ≥0`. Joint `(P + P')`-augmentation
-preserves singular-tail `P' ≪_loc P`, yields unconditional càdlàg existence, and enforces
-uniqueness up to both `P`- and `P'`-indistinguishability. -/
+(Jacod–Shiryaev Theorem III.3.4): a nonnegative càdlàg `𝓕₀.nullAugment (P + P')`-adapted
+`(𝓕₀.nullAugment P, P.completion)`-martingale representing `dP'|_{𝓕₀ t} / dP|_{𝓕₀ t}`. -/
 structure IsDensityProcess (𝓕₀ : Filtration ℝ≥0 mΩ) (P' P : @Measure Ω mΩ) (Z : ℝ≥0 → Ω → ℝ) :
     Prop where
   nonneg : ∀ t ω, 0 ≤ Z t ω
@@ -679,11 +675,9 @@ theorem isLocallyAbsCont_iff_exists_stoppingTimes {𝓕₀ : Filtration ℝ≥0 
   sorry
 
 /-- §2.1. **Existence, uniqueness, and stopping-time identities of the density process**
-(Jacod–Shiryaev Theorem III.3.4): on a raw right-continuous filtration `𝓕₀`, if `P' ≪_loc P`,
-there exists a density process `Z`, unique up to `P`- and `P'`-indistinguishability, satisfying
-`dP'|_{𝓕_Q_T} = Z_T dP|_{𝓕_Q_T}` on `{T < ∞}` for `𝓕_Q`-stopping times `T` and
-`dP'|_{𝓕_Q_{T−}} = Z_{T−} dP|_{𝓕_Q_{T−}}` on `{T < ∞}` for `𝓕_Q`-predictable times `T`
-(where `𝓕_Q = 𝓕₀.nullAugment (P + P')`). -/
+(Jacod–Shiryaev Theorem III.3.4): under `P' ≪_loc P` on a raw right-continuous `𝓕₀`, a density
+process `Z` exists uniquely up to `P`- and `P'`-indistinguishability and gives Radon–Nikodym
+derivatives at `𝓕_Q`-stopping and `𝓕_Q`-predictable times. -/
 theorem exists_isDensityProcess {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
     (hlac : IsLocallyAbsCont 𝓕₀ P' P) :
@@ -704,11 +698,9 @@ theorem exists_isDensityProcess {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRi
   sorry
 
 /-- §2.1. **Positivity, absorption at zero, uniform integrability, and predictable transfer**
-(Jacod–Shiryaev Proposition III.3.5, Lemmas III.3.6–III.3.7): on a raw right-continuous filtration
-`𝓕₀` with joint augmentation `𝓕_Q = 𝓕₀.nullAugment (P + P')`, `R = densityZeroTime Z` is an
-`𝓕_Q`-stopping time with `Z = 0` on `[[R, ∞[[` `P`-a.s., `inf_t Z_t > 0` and `R = ⊤` `P'`-a.s.,
-`P' ≪ P` on `⨆ t, 𝓕₀ t` iff `Z` is bounded `P'`-a.s. iff `Z` is `P`-uniformly integrable, and two
-`𝓕_Q`-predictable processes are `P'`-indistinguishable iff they agree `P`-a.s. on `{Z₋ > 0}`. -/
+(Jacod–Shiryaev Proposition III.3.5, Lemmas III.3.6–III.3.7): `R = densityZeroTime Z` absorbs `Z`
+at `0` `P`-a.s., `inf_t Z_t > 0` and `R = ⊤` `P'`-a.s., global `P' ≪ P` is equivalent to `P'`-a.s.
+boundedness and `P`-UI of `Z`, and `𝓕_Q`-predictable equality transfers via `{Z₋ > 0}`. -/
 theorem IsDensityProcess.properties {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
     {Z : ℝ≥0 → Ω → ℝ} (hZ : IsDensityProcess 𝓕₀ P' P Z) :
@@ -751,10 +743,8 @@ noncomputable def girsanovOptionalTransform (M Z Q : ℝ≥0 → Ω → ℝ) (t 
 
 /-- §2.2. **Bayes martingale transfer, local-martingale criterion, and generalized Bayes formula**
 (Jacod–Shiryaev Proposition III.3.8, eq. III.3.9, Corollary III.3.10; Dellacherie–Meyer VII.48):
-for a jointly `𝓕_Q`-adapted càdlàg `M'` and density process `Z` of `P' ≪_loc P`,
-`M'` is a `P'`-martingale iff `M' Z` is a `P`-martingale, `M' Z ∈ ℳ_loc(P)` (or `(M' Z)^{T_n} ∈ ℳ_loc(P)`
-for `T_n = inf {t : Z_t < (n + 1)⁻¹}`) implies `M' ∈ ℳ_loc(P')` (with equivalence under `P' ~_loc P`),
-and `Z_t E'[Y | 𝓕₀ t] = E[Y Z_s | 𝓕₀ t]` `P'`-a.s. for `t ≤ s`. -/
+martingale and local-martingale transfer between `M'` under `P'` and `M' Z` under `P`, plus
+`Z_t E'[Y | 𝓕₀ t] = E[Y Z_s | 𝓕₀ t]` `P'`-a.s. for `t ≤ s`. -/
 theorem IsDensityProcess.martingale_iff_mul_and_bayes {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
     {Z : ℝ≥0 → Ω → ℝ} (hZ : IsDensityProcess 𝓕₀ P' P Z) :
@@ -786,12 +776,9 @@ theorem IsDensityProcess.martingale_iff_mul_and_bayes {𝓕₀ : Filtration ℝ�
   sorry
 
 /-- §2.2. **Girsanov–Meyer theorem for local martingales (predictable bracket form)**
-(Jacod–Shiryaev Theorem III.3.11; Dellacherie–Meyer VII.49a): for a jointly `𝓕_Q`-adapted càdlàg
-`P`-local martingale `M` with `M 0 = 0`, if `[M, Z]` has `P`-locally integrable variation then
-there exist an `𝓕_Q`-predictable version `A` of `⟨M, Z⟩` and an `𝓕_Q`-predictable common version
-`C_M` of `⟨Mᶜ⟩` such that `M' = girsanovPredictableTransform M Z A` is a
-`(𝓕₀.nullAugment P', P'.completion)`-local martingale with `⟨(M')ᶜ⟩ = C_M = ⟨Mᶜ⟩`. Under
-`P' ~_loc P`, `M` is `P'`-special iff `[M, Z]` has `P`-locally integrable variation. -/
+(Jacod–Shiryaev Theorem III.3.11; Dellacherie–Meyer VII.49a): if `[M, Z] ∈ 𝒜_loc(P)`, then
+`M' = girsanovPredictableTransform M Z A` is a `P'`-local martingale with unchanged continuous
+quadratic variation `C_M`, and under `P' ~_loc P`, `M` is `P'`-special iff `[M, Z] ∈ 𝒜_loc(P)`. -/
 theorem girsanov_localMartingale_predictable {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
     {Z : ℝ≥0 → Ω → ℝ} (hZ : IsDensityProcess 𝓕₀ P' P Z)
@@ -823,15 +810,10 @@ theorem girsanov_localMartingale_predictable {𝓕₀ : Filtration ℝ≥0 mΩ} 
           (semimartCovariation M Z (𝓕₀.nullAugment P) Pc) (𝓕₀.nullAugment P) Pc)) := by
   sorry
 
-/-- §2.2. **Lenglart optional-bracket Girsanov and local-absolute-continuity invariance of
-semimartingales and quadratic covariation** (Jacod–Shiryaev Theorem III.3.13; Dellacherie–Meyer
-VII.49b, VII.50a):
-(a) under `P' ≪_loc P`, every `𝓕_Q`-adapted `P`-semimartingale `X` stays a `P'`-semimartingale
-    with `𝓕_Q`-adapted common versions of `[X^i, X^j]` and `[X, X]`;
-(b) under `P' ~_loc P` (or more generally whenever `Z` never jumps to `0` simultaneously with `M`),
-    every `𝓕_Q`-adapted `P`-local martingale `M` with `M 0 = 0` has an `𝓕_Q`-adapted càdlàg
-    version `Q` of `[M, Z]` such that `girsanovOptionalTransform M Z Q` is a `P'`-local martingale
-    without requiring `[M, Z] ∈ 𝒜_loc(P)`. -/
+/-- §2.2. **Lenglart optional-bracket Girsanov and semimartingale invariance** (Jacod–Shiryaev
+Theorem III.3.13; Dellacherie–Meyer VII.49b, VII.50a): under `P' ≪_loc P`, semimartingales and
+common `𝓕_Q`-adapted quadratic covariations persist; under `P' ~_loc P` or `Z = 0 → ΔM = 0`,
+`girsanovOptionalTransform M Z Q` is a `P'`-local martingale without `[M, Z] ∈ 𝒜_loc(P)`. -/
 theorem girsanov_localMartingale_optional_and_semimartingale {d : ℕ}
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
@@ -908,12 +890,10 @@ noncomputable def weightedRandomMeasure (Y : ℝ≥0 → Ω → E → ℝ)
     (ν : Ω → Measure (ℝ≥0 × E)) (ω : Ω) : Measure (ℝ≥0 × E) :=
   (ν ω).withDensity fun p ↦ ENNReal.ofReal (Y p.1 ω p.2)
 
-/-- §2.3. **Girsanov's theorem for random measures** (Jacod–Shiryaev Theorem III.3.17): on a raw
-right-continuous filtration `𝓕₀` with joint augmentation `𝓕_Q = 𝓕₀.nullAugment (P + P')`, under
-`P' ≪_loc P` with density process `Z`, an `𝓕_Q`-optional `P`-integer-valued random measure `μ` with
-`𝓕_Q`-predictable `P`-compensator `ν` stays `P̃`-σ-finite under `P'`; an `𝓕_Q`-predictable
-nonnegative real `Y` gives `ν' = Y · ν` `P'`-a.s. iff `1_{Z₋ > 0} · ν' = Y 1_{Z₋ > 0} · ν` `P`-a.s.
-iff `Y Z₋ = M_μ^P(Z | P̃)`, and such a `Y` exists preserving `{a = 1} ⊆ {a' = 1}` identically. -/
+/-- §2.3. **Girsanov's theorem for random measures** (Jacod–Shiryaev Theorem III.3.17): under
+`P' ≪_loc P`, an integer-valued random measure `μ` stays `P̃`-σ-finite under `P'` with
+`P'`-compensator `ν' = Y · ν` characterized by `Y Z₋ = M_μ^P(Z | P̃)`, and a version `Y ≥ 0`
+exists preserving `{a = 1} ⊆ {a' = 1}` identically. -/
 theorem girsanov_randomMeasure [StandardBorelSpace E] [Nonempty E]
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
@@ -953,14 +933,9 @@ theorem girsanov_randomMeasure [StandardBorelSpace E] [Nonempty E]
   sorry
 
 /-- §2.3. **Girsanov's theorem for semimartingales** (Jacod–Shiryaev Theorem III.3.24 and Lemma
-III.3.31): on a raw right-continuous filtration `𝓕₀` with `𝓕_Q = 𝓕₀.nullAugment (P + P')`, under
-`P' ≪_loc P` with density process `Z`, for an `𝓕_Q`-adapted `P`-semimartingale `X` with
-`𝓕_Q`-admissible `P`-characteristics `(B, C, ν)` and `C = c ● A`, there exist `𝓕_Q`-predictable
-`(β, Y)` (`Y ≥ 0`) and a `P'`-first characteristic `B'` satisfying the finiteness bounds
-`‖h(x)(Y − 1)‖ * ν ∈ 𝒜_loc⁺(P')`, `(βᵀ c β) ● A < ∞` `P'`-a.s., and
-`B' = B + (c β) ● A + h(x)(Y − 1) * ν` `P'`-a.s., giving `P'`-characteristics `(B', C, Y · ν)`;
-moreover `(β, Y)` is a valid Girsanov pair iff `Y Z₋ = M_{μ^X}^P(Z | P̃)` and
-`⟨Zᶜ, X^{i, c}⟩ = ((c β)^i Z₋) ● A` `P`-a.s. -/
+III.3.31): under `P' ≪_loc P`, there exist `𝓕_Q`-predictable `(β, Y)` (`Y ≥ 0`) giving
+`P'`-characteristics `(B', C, Y · ν)` with `B' = B + (c β) ● A + h(x)(Y − 1) * ν` `P'`-a.s.,
+characterized by `Y Z₋ = M_{μ^X}^P(Z | P̃)` and `⟨Zᶜ, X^{i, c}⟩ = ((c β)^i Z₋) ● A`. -/
 theorem girsanov_semimartingale {d : ℕ}
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P' P : Measure Ω} [IsProbabilityMeasure P'] [IsProbabilityMeasure P]
@@ -981,6 +956,8 @@ theorem girsanov_semimartingale {d : ℕ}
     (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable (𝓕₀.nullAugment (P + P')) c)
     (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t) :
     let 𝓕_Q := 𝓕₀.nullAugment (P + P')
@@ -1015,6 +992,10 @@ theorem girsanov_semimartingale {d : ℕ}
           (fun s (ω : @NullMeasurableSpace Ω mΩ P) _ ↦ ENNReal.ofReal (Z s ω))
           (fun s (ω : @NullMeasurableSpace Ω mΩ P) x ↦
             ENNReal.ofReal (Y s ω x * leftLimProcess Z s ω)) ∧
+        (∀ᵐ ω ∂P, ∀ t : ℝ≥0,
+          ∫⁻ s in Set.Ioc 0 t,
+            ‖(c s ω).mulVec (β s ω)‖ₑ * ENNReal.ofReal (leftLimProcess Z s ω)
+            ∂(stieltjesMeasureOfMono (A · ω)) < ∞) ∧
         ∀ i : Fin d, ∀ᵐ ω ∂P, ∀ t : ℝ≥0,
           predQuadCovariation (mΩ := eventuallyMeasurableSpace mΩ (ae P))
             (semimartContinuousPart Z (𝓕₀.nullAugment P) Pc)
@@ -1034,6 +1015,7 @@ theorem characteristics_convexCombination {d : ℕ}
     {α' α'' : ℝ≥0} (hα' : 0 < α') (hα'' : 0 < α'') (hsum : α' + α'' = 1)
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
+    (hX_ad : StronglyAdapted (𝓕₀.nullAugment (P' + P'')) X)
     {B' B'' : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
     {C' C'' : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
     {ν' ν'' : Ω → Measure (ℝ≥0 × EuclideanSpace ℝ (Fin d))}
@@ -1086,8 +1068,8 @@ section LepingleMeminAndProtterShimbo
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- §3.1. Extended-real exponential `exp : ℝ≥0∞ → ℝ≥0∞` sending `∞ ↦ ∞` (avoiding the
-`∞.toReal = 0` artifact of `ENNReal.ofReal ∘ Real.exp ∘ ENNReal.toReal`). -/
+/-- §3.1. Extended-real exponential `exp : ℝ≥0∞ → ℝ≥0∞` sending `∞ ↦ ∞` (avoiding
+`ENNReal.toReal ∞ = 0`). -/
 noncomputable def ennrealExp (x : ℝ≥0∞) : ℝ≥0∞ :=
   if x = ∞ then ∞ else ENNReal.ofReal (Real.exp x.toReal)
 
@@ -1120,10 +1102,10 @@ noncomputable def lepingleMeminOptional (M : ℝ≥0 → Ω → ℝ) (𝓕 : Fil
 variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure P]
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
-/-- §3.1. **Supermartingale property and class-`(D)` / `E[Z_∞] = 1` equivalence for `ℰ(M)`**:
+/-- §3.1. **Supermartingale property and class (D) / `E[Z_∞] = 1` equivalence for `ℰ(M)`**:
 for a real local martingale `M` with `M 0 = 0` and `ΔM ≥ −1`, `Z = ℰ(M)` is a nonnegative
 supermartingale converging a.s. to an integrable `Z_∞` with `E[Z_∞] ≤ 1`; moreover `Z` is a
-uniformly integrable martingale iff `Z` is of class `(D)` iff `E[Z_∞] = 1`. -/
+uniformly integrable martingale iff `Z` is of class (D) iff `E[Z_∞] = 1`. -/
 theorem doleansDadeExpReal_supermartingale_and_ui_tfae {M : ℝ≥0 → Ω → ℝ}
     (hM : IsLocalMartingale M 𝓕 P) (hM_ad : StronglyAdapted 𝓕 M)
     (hM_cadlag : ∀ ω, IsCadlag (M · ω)) (hM0 : ∀ ω, M 0 ω = 0)
@@ -1234,10 +1216,10 @@ theorem doleansDadeExpReal_ui_of_kazamaki_jumps {M : ℝ≥0 → Ω → ℝ}
         UniformIntegrable (doleansDadeExpReal M 𝓕 P) 1 P) := by
   sorry
 
-/-- §3.2. **Sharp Yan–Kazamaki criterion with lower-bounded jumps** (Lépingle–Mémin 1978, §III;
-Kazamaki 1979; Yan 1982): if `M` is a real local martingale with `M 0 = 0`, `ΔM ≥ −1 + δ` for some
-`δ ∈ (0, 1]`, and `sup_τ E[exp((1 + δ)⁻¹ M_τ)] < ∞` over bounded stopping times `τ`, then `ℰ(M)`
-is a uniformly integrable martingale. At `δ = 1` (`ΔM ≥ 0`), the exponent reduces to `1/2`. -/
+/-- §3.2. **Yan–Kazamaki criterion with lower-bounded jumps** (Lépingle–Mémin 1978, §III;
+Kazamaki 1979; Yan 1982): if `M` has `M 0 = 0`, `ΔM ≥ −1 + δ` (`δ ∈ (0, 1]`), and
+`sup_τ E[exp((1 + δ)⁻¹ M_τ)] < ∞` over bounded stopping times `τ`, then `ℰ(M)` is a uniformly
+integrable martingale. -/
 theorem kazamaki_lowerBounded_jumps {M : ℝ≥0 → Ω → ℝ}
     (hM : IsLocalMartingale M 𝓕 P) (hM_ad : StronglyAdapted 𝓕 M)
     (hM_cadlag : ∀ ω, IsCadlag (M · ω)) (hM0 : ∀ ω, M 0 ω = 0)
@@ -1249,12 +1231,10 @@ theorem kazamaki_lowerBounded_jumps {M : ℝ≥0 → Ω → ℝ}
       UniformIntegrable (doleansDadeExpReal M 𝓕 P) 1 P := by
   sorry
 
-/-- §3.2. **Constructive Girsanov change of measure with jumps**: given `X` with characteristics
-`(B, C, ν)` (`C = c ● A`), predictable `(β, Y)` with `0 < Y`, `Ŷ ≤ 1`, and `a = 1 ↔ Ŷ = 1`
-(ensuring `ΔN > −1` everywhere, including on `{ΔX = 0, a < 1}`), `W = Y − 1 + (Ŷ − a)/(1 − a) 1_{a < 1}`,
-and `Z = ℰ(N)` a uniformly integrable martingale, `P' = Z_∞ · P` is an equivalent probability
-measure on the same complete basis `𝓕` with density process `Z` under which `X` has characteristics
-`(B', C, Y · ν)` with `B' = B + (c β) ● A + h(Y − 1) * ν` `P'`-a.s. -/
+/-- §3.2. **Constructive Girsanov change of measure with jumps**: given `(β, Y)` with `0 < Y`,
+`Ŷ ≤ 1`, `a = 1 ↔ Ŷ = 1`, `N = β ● Xᶜ + W * (μ^X − ν)`, and `Z = ℰ(N)` a uniformly integrable
+martingale with positive terminal limit `Z_∞ > 0` `P`-a.s., `P' = Z_∞ · P` is an equivalent
+probability measure on `𝓕` under which `X` has characteristics `(B', C, Y · ν)`. -/
 theorem girsanov_measure_change_from_ui_exp {d : ℕ}
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} {C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
@@ -1264,6 +1244,8 @@ theorem girsanov_measure_change_from_ui_exp {d : ℕ}
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕 c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t)
     {β : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hβ_pred : IsStronglyPredictable 𝓕 β)
@@ -1293,7 +1275,19 @@ theorem girsanov_measure_change_from_ui_exp {d : ℕ}
         semimartIntegral (innerSL ℝ) β (semimartContinuousPart X 𝓕 P) 𝓕 P t ω +
           compensatedRMIntegral 𝓕 P (jumpMeasure X) ν W t ω
       Martingale (doleansDadeExpReal N 𝓕 P) 𝓕 P ∧
-        UniformIntegrable (doleansDadeExpReal N 𝓕 P) 1 P) :
+        UniformIntegrable (doleansDadeExpReal N 𝓕 P) 1 P)
+    {Z_inf : Ω → ℝ} (hZ_meas : Measurable Z_inf)
+    (hZ_pos :
+      let W : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d) → ℝ := fun s ω x ↦
+        Y s ω x - 1 +
+          if atomMass ν s ω < 1
+            then (sliceIntegral ν Y s ω - (atomMass ν s ω).toReal) /
+              (1 - (atomMass ν s ω).toReal)
+            else 0
+      let N : ℝ≥0 → Ω → ℝ := fun t ω ↦
+        semimartIntegral (innerSL ℝ) β (semimartContinuousPart X 𝓕 P) 𝓕 P t ω +
+          compensatedRMIntegral 𝓕 P (jumpMeasure X) ν W t ω
+      ∀ᵐ ω ∂P, 0 < Z_inf ω ∧ Tendsto (doleansDadeExpReal N 𝓕 P · ω) atTop (𝓝 (Z_inf ω))) :
     let W : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d) → ℝ := fun s ω x ↦
       Y s ω x - 1 +
         if atomMass ν s ω < 1
@@ -1304,9 +1298,7 @@ theorem girsanov_measure_change_from_ui_exp {d : ℕ}
       semimartIntegral (innerSL ℝ) β (semimartContinuousPart X 𝓕 P) 𝓕 P t ω +
         compensatedRMIntegral 𝓕 P (jumpMeasure X) ν W t ω
     let Z : ℝ≥0 → Ω → ℝ := doleansDadeExpReal N 𝓕 P
-    ∃ (Z_inf : Ω → ℝ) (hZ_meas : Measurable Z_inf)
-      (hZ_pos : ∀ᵐ ω ∂P, 0 < Z_inf ω ∧ Tendsto (Z · ω) atTop (𝓝 (Z_inf ω)))
-      (hZ_int : ∫⁻ ω, ENNReal.ofReal (Z_inf ω) ∂P = 1),
+    ∃ (hZ_int : ∫⁻ ω, ENNReal.ofReal (Z_inf ω) ∂P = 1),
       let P' : Measure Ω := P.withDensity fun ω ↦ ENNReal.ofReal (Z_inf ω)
       haveI : IsProbabilityMeasure P' := ⟨by
         rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]; exact hZ_int⟩
@@ -1435,12 +1427,8 @@ theorem stableSubspaceM1_douglasDellacherie_tfae (hmΩ : mΩ = ⨆ t : ℝ≥0, 
   sorry
 
 /-- §4.1. **Multidimensional continuous integral and projection onto `X`** (Jacod–Shiryaev
-Theorems III.4.5 and III.4.11): for a continuous `d`-dimensional local martingale `X` with
-`⟨X^i, X^j⟩ = c^{ij} ● A` (`A` predictable, increasing, right-continuous, `A 0 = 0`), every
-`H ∈ L²_loc(X)` lies in `L(X)` with bracket `⟨H ● X, K ● X⟩ = (Hᵀ c K) ● A` and
-`H ● X ∈ ℳ² ↔ (Hᵀ c H) ● A ∈ 𝒜⁺`; moreover every real local martingale `Z` decomposes as
-`Z = H ● X + Y` with `H ∈ L²_loc(X)`, `⟨Yᶜ, X^i⟩ = 0`, and `H ● X` unique up to
-indistinguishability. -/
+Theorems III.4.5 and III.4.11): `L²_loc(X)` embeds into `L(X)` with bracket `(Hᵀ c K) ● A` and
+`H ● X ∈ ℳ² ↔ (Hᵀ c H) ● A ∈ 𝒜⁺`, and every local martingale projects uniquely onto `X`. -/
 theorem contLocalMartIntegral_spec_and_projection
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
     (hX : IsLocalMartingale X 𝓕 P) (hX_ad : StronglyAdapted 𝓕 X)
@@ -1449,6 +1437,8 @@ theorem contLocalMartIntegral_spec_and_projection
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕 c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ᵐ ω ∂P, ∀ (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ i j, ∀ᵐ ω ∂P, ∀ t,
       predQuadCovariation (fun s ω ↦ X s ω i) (fun s ω ↦ X s ω j) P 𝓕 t ω =
         stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t) :
@@ -1554,6 +1544,8 @@ theorem localMartingale_canonical_projection_and_bounded_criterion
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕 c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t) :
     let IsOrth (N : ℝ≥0 → Ω → ℝ) : Prop :=
@@ -1582,13 +1574,9 @@ theorem localMartingale_canonical_projection_and_bounded_criterion
   sorry
 
 /-- §4.2. **Jacod–Yor fundamental representation theorem** (Jacod–Shiryaev Theorem III.4.29 and
-Corollary III.4.31; Dellacherie–Meyer VIII.57–58): on a raw right-continuous filtration `𝓕₀` with
-`mΩ = ⨆ t, 𝓕₀ t` and a solution `P ∈ 𝒮(ℋ, X | P_H; B, C, ν)`, TFAE:
-(i) `HasRepresentationProperty` on `(𝓕₀.nullAugment P, P.completion)` and every `𝓕₀ 0`-measurable
-    set agrees `P`-a.e. with an `ℋ`-measurable set;
-(ii) `P` is an extremal point of `𝒮(ℋ, X | P_H; B, C, ν)`;
-(iii) `P` is the only solution `Q ∈ 𝒮(ℋ, X | P_H; B, C, ν)` with `Q ≪_loc P`;
-(iv) `P` is the only solution `Q ∈ 𝒮(ℋ, X | P_H; B, C, ν)` with `Q ≪ P`. -/
+Corollary III.4.31; Dellacherie–Meyer VIII.57–58): on `mΩ = ⨆ t, 𝓕₀ t`, equivalence of
+`HasRepresentationProperty` plus `𝓕₀ 0 = ℋ` mod `P`, extremality of `P`, uniqueness among
+`Q ≪_loc P`, and uniqueness among `Q ≪ P`. -/
 theorem jacodYor_representation_tfae
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous] (hmΩ : mΩ = ⨆ t, 𝓕₀ t)
     {ℋ : MeasurableSpace Ω} (hℋ : ℋ ≤ 𝓕₀ 0) {P_H : @Measure Ω ℋ}
@@ -1602,6 +1590,8 @@ theorem jacodYor_representation_tfae
     (hA_pred : IsStronglyPredictable 𝓕₀ A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕₀ c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t)
     {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
@@ -1630,11 +1620,9 @@ section RepresentationExamples
 variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [mE : MeasurableSpace E] {d : ℕ}
 
 /-- §4.3. **Predictable representation for `ℋ`-PIIs, Lévy processes, and Wiener processes**
-(Jacod–Shiryaev Theorems III.4.33–III.4.34; Dellacherie–Meyer VIII.62): on `(Ω, mΩ, 𝓕₀)`
-generated by `(ℋ, X)` with `X 0` `ℋ`-measurable and `ℋ`-measurable admissible characteristics
-`(B, C, ν)` (`C = c ● A`), every local martingale on `(𝓕₀.nullAugment P, P.completion)` has the
-predictable representation `M = M_0 + H ● Xᶜ + W * (μ^X − ν)` (giving Brownian representation when
-`ν = 0`); moreover if `ℋ` is `P`-trivial then `𝓕₀ 0` is `P`-trivial (Blumenthal `0`–`1` law). -/
+(Jacod–Shiryaev Theorems III.4.33–III.4.34; Dellacherie–Meyer VIII.62): an `ℋ`-PII semimartingale
+satisfies `HasRepresentationProperty` on its generated filtration, together with the Blumenthal
+`0`–`1` law when `ℋ` is `P`-trivial. -/
 theorem representation_conditionalPII_and_wiener
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
     {P : Measure Ω} [IsProbabilityMeasure P]
@@ -1654,6 +1642,8 @@ theorem representation_conditionalPII_and_wiener
     (hA_pred : IsStronglyPredictable 𝓕₀ A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕₀ c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t) :
     HasRepresentationProperty (𝓕₀.nullAugment P) P.completion
@@ -1666,13 +1656,9 @@ theorem representation_conditionalPII_and_wiener
   sorry
 
 /-- §4.3. **Random-measure Jacod–Yor theorem and finite-variation Stieltjes representation for
-multivariate point processes** (Jacod–Shiryaev III.4.35–III.4.38, Theorem III.4.37):
-(a) on `(Ω, mΩ, 𝓕₀)` with `mΩ = ⨆ t, 𝓕₀ t`, an integer-valued random measure `μ` has
-    `HasRMRepresentationProperty` together with `𝓕₀ 0 = ℋ` mod `P` iff `P` is extremal in
-    `𝒮(ℋ, μ | P_H; ν)`;
-(b) for a multivariate point process `μ` on `(Ω, mΩ, 𝓕₀)` generated by `(ℋ, μ)`,
-    `HasRMRepresentationProperty` holds and every local martingale has locally integrable finite
-    variation of Stieltjes form `M = M_0 + W * μ − W * ν` with `|W| * μ ∈ 𝒜_loc⁺`. -/
+multivariate point processes** (Jacod–Shiryaev III.4.35–III.4.38, Theorem III.4.37): equivalence of
+`HasRMRepresentationProperty` plus `𝓕₀ 0 = ℋ` mod `P` with extremality in `𝒮(ℋ, μ | P_H; ν)`, and
+pathwise Stieltjes representation `M = M_0 + W * μ − W * ν` for multivariate point processes. -/
 theorem representation_randomMeasure_and_multivariatePointProcess
     [StandardBorelSpace E] [Nonempty E]
     {𝓕₀ : Filtration ℝ≥0 mΩ} [𝓕₀.IsRightContinuous]
@@ -1792,6 +1778,8 @@ theorem exists_densityLogMartingale_on_domain
     (hA_pred : IsStronglyPredictable 𝓕 A) (hA_mono : ∀ ω, Monotone (A · ω))
     (hA_rc : ∀ ω, IsRightContinuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable 𝓕 c) (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t)
     {β : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hβ : IsStronglyPredictable 𝓕 β)
@@ -1844,6 +1832,8 @@ theorem densityProcess_of_representationProperty
     (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable (𝓕₀.nullAugment (P + P')) c)
     (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t)
     (hrep : HasRepresentationProperty (𝓕₀.nullAugment P) P.completion
@@ -1862,6 +1852,10 @@ theorem densityProcess_of_representationProperty
         ENNReal.ofReal (Y s ω x * leftLimProcess Z s ω)))
     (hgirβ :
       let Pc : @Measure Ω (eventuallyMeasurableSpace mΩ (ae P)) := P.completion
+      (∀ᵐ ω ∂P, ∀ t : ℝ≥0,
+        ∫⁻ s in Set.Ioc 0 t,
+          ‖(c s ω).mulVec (β s ω)‖ₑ * ENNReal.ofReal (leftLimProcess Z s ω)
+          ∂(stieltjesMeasureOfMono (A · ω)) < ∞) ∧
       ∀ i : Fin d, ∀ᵐ ω ∂P, ∀ t : ℝ≥0,
         predQuadCovariation (mΩ := eventuallyMeasurableSpace mΩ (ae P))
           (semimartContinuousPart Z (𝓕₀.nullAugment P) Pc)
@@ -1921,6 +1915,8 @@ theorem hasRepresentationProperty_and_extremality_of_isLocallyAbsCont
     (hA0 : ∀ ω, A 0 ω = 0)
     (hc_pred : IsStronglyPredictable (𝓕₀.nullAugment (P + P')) c)
     (hc_psd : ∀ t ω, (c t ω).PosSemidef)
+    (hc_int : ∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hC_eq : ∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t)
     (hrep : HasRepresentationProperty (𝓕₀.nullAugment P) P.completion
@@ -1973,12 +1969,9 @@ def HasStrictDomainExhaustion (𝓕_raw : Filtration ℝ≥0 mΩ) (P : @Measure 
       ((t, ω) ∈ densityDomain A c ν β Y ↔ ∃ n, (t : WithTop ℝ≥0) ≤ σ n ω)
 
 /-- §5.2. **Explicit density and sufficient condition for `P' ≪_loc P` under local uniqueness**
-(Jacod–Shiryaev Theorems III.5.32 and III.5.34, Lemmas III.5.27 and III.5.30): when `(B', C, Y · ν)`
-is given everywhere by the Girsanov formulas from `(B, C, ν)` and `(β, Y)` (with explicit
-finiteness), `HasStrictDomainExhaustion` holds, and `HasLocalUniqueness` holds for
-`𝒮(ℋ, X | P'_H; B', C, Y · ν)` with solution `P'`, then `P'_H ≪ P_H` and `P'(H_t < ∞) = 1` for
-all `t` (which enforces `σ = ⊤` `P'`-a.s.) imply `P' ≪_loc P`, and the density process `Z` equals
-`(dP'_H / dP_H) · ℰ(N^S)` on `[[0, S]] ⊆ Δ` and vanishes outside `Δ`. -/
+(Jacod–Shiryaev Theorems III.5.32 and III.5.34, Lemmas III.5.27 and III.5.30): under Girsanov
+formulas, `HasStrictDomainExhaustion`, and `HasLocalUniqueness` for `P'`, `P'_H ≪ P_H`, `σ = ⊤`
+`P'`-a.s., and `P'(H_t < ∞) = 1` imply `P' ≪_loc P` with `Z = (dP'_H / dP_H) ℰ(N^S)` on `[[0, S]] ⊆ Δ`. -/
 theorem densityProcess_of_localUniqueness
     {ℋ : MeasurableSpace Ω} (hℋ : ℋ ≤ mΩ)
     {X : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} (hX_meas : ∀ t, StronglyMeasurable[mΩ] (X t))
@@ -2003,6 +1996,8 @@ theorem densityProcess_of_localUniqueness
     IsStronglyPredictable 𝓕₀ A → (∀ ω, Monotone (A · ω)) →
     (∀ ω, IsRightContinuous (A · ω)) → (∀ ω, A 0 ω = 0) →
     IsStronglyPredictable 𝓕₀ c → (∀ t ω, (c t ω).PosSemidef) →
+    (∀ ω (t : ℝ≥0) i j,
+      ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞) →
     (∀ ω t i j, C t ω i j =
       stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s ω i j) (A · ω) t) →
     IsStronglyPredictable 𝓕₀ β → IsPredictableFunction 𝓕₀ Y → (∀ t ω x, 0 ≤ Y t ω x) →
@@ -2071,6 +2066,7 @@ theorem densityProcess_pii
         (fun _ ↦ ν.withDensity fun p ↦ ENNReal.ofReal (Y p.1 p.2)) →
       Monotone A → IsRightContinuous A → A 0 = 0 →
       Measurable c → (∀ t, (c t).PosSemidef) →
+      (∀ (t : ℝ≥0) i j, ∫⁻ s in Set.Ioc 0 t, ‖c s i j‖ₑ ∂(stieltjesMeasureOfMono A) < ∞) →
       (∀ t i j, C t i j = stieltjesIntegral (ContinuousLinearMap.mul ℝ ℝ) (fun s ↦ c s i j) A t) →
       Measurable β → Measurable (Function.uncurry Y) → (∀ t x, 0 ≤ Y t x) →
       (∀ t i, B' t i = B t i +
@@ -2093,14 +2089,9 @@ theorem densityProcess_pii
   sorry
 
 /-- §5.2. **Density process and local equivalence for 1D generalized diffusions** (Jacod–Shiryaev
-Theorem III.5.38): on canonical 1D càdlàg path space where `X` is standard Brownian motion under
-`P` and `dX = b_t dt + dW` under `P'` (`X_0 = 0`, `∫_0^t |b_s(ω)| ds < ∞` everywhere), with
-`T = inf {t : ∫_0^t b_s² ds = ∞}`:
-(a) `P' ≪_loc P` implies `P'(T = ∞) = 1`, `Z_t = exp(∫_0^t b_s dX_s − ½ ∫_0^t b_s² ds)` on
-    `t ≤ S < T`, and `Z_t = 0` for `t ≥ T`;
-(b) `P ≪_loc P'` iff `P(T = ∞) = 1`;
-(c) `P(T = ∞) = P'(T = ∞) = 1` implies `P ~_loc P'`;
-(d) `∀ ω, T ω = ⊤` implies local uniqueness for `P'`. -/
+Theorem III.5.38): for Brownian motion `P` and drifted law `P'` (`dX = b_t dt + dW`, `X_0 = 0`)
+with explosion time `T = inf {t : ∫_0^t b_s² ds = ∞}`, characterizes `P' ≪_loc P`, `P ≪_loc P'`,
+`P' ~_loc P`, the explicit exponential density on `t < T`, and local uniqueness when `T ≡ ⊤`. -/
 theorem densityProcess_generalizedDiffusion :
     letI mD : MeasurableSpace (Cadlag (EuclideanSpace ℝ (Fin 1))) :=
       ⨆ t : ℝ≥0, MeasurableSpace.comap
@@ -2170,6 +2161,8 @@ theorem densityProcess_multivariatePointProcess
     {A : ℝ≥0 → Ω → ℝ} (hA_pred : IsStronglyPredictable 𝓕₀ A)
     (hA_mono : ∀ ω, Monotone (A · ω)) (hA_cont : ∀ ω, Continuous (A · ω)) (hA0 : ∀ ω, A 0 ω = 0)
     {y : ℝ≥0 → Ω → ℝ} (hy_pred : IsStronglyPredictable 𝓕₀ y) (hy_nonneg : ∀ t ω, 0 ≤ y t ω)
+    (hy_int : ∀ᵐ ω ∂P', ∀ t : ℝ≥0,
+      ∫⁻ s in Set.Ioc 0 t, ENNReal.ofReal (y s ω) ∂(stieltjesMeasureOfMono (A · ω)) < ∞)
     (hcompP : IsPredictableCompensator
       (fun t (ω : @NullMeasurableSpace Ω mΩ P) ↦ N t ω)
       (fun t (ω : @NullMeasurableSpace Ω mΩ P) ↦ A t ω) (𝓕₀.nullAugment P) P.completion)
@@ -2205,11 +2198,10 @@ section VectorIntegralCharacteristics
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {d : ℕ}
 
 /-- §6.1. A **good differential factorization** `(A, b, c, K)` of an admissible triplet `(B, C, ν)`
-relative to `h` (Jacod–Shiryaev Proposition II.2.9, bundled from `SemimartingaleCharacteristics`
-§3.1): `A` is predictable, increasing, right-continuous, vanishing at `0`; `b, c` are predictable
-with `c` positive semidefinite; `K` is a predictable kernel satisfying `K({0}) = 0`,
-`∫ (‖x‖² ∧ 1) dK ≤ 1`, `ΔA > 0 → b = ∫ h dK`, and `ΔA · K(ℝ^d) ≤ 1`; and `B = b ● A`, `C = c ● A`,
-`ν = dA ⊗ K`. -/
+relative to `h` (Jacod–Shiryaev Proposition II.2.9; `SemimartingaleCharacteristics` §3.1): `A` is
+predictable, increasing, right-continuous, vanishing at `0`; `b, c` are predictable and locally
+`dA`-integrable with `c` positive semidefinite; `K` satisfies `K({0}) = 0`, `∫ (‖x‖² ∧ 1) dK ≤ 1`,
+`ΔA > 0 → b = ∫ h dK`, and `ΔA · K(ℝ^d) ≤ 1`; and `B = b ● A`, `C = c ● A`, `ν = dA ⊗ K`. -/
 structure IsGoodFactorization (𝓕 : Filtration ℝ≥0 mΩ)
     (h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)) (C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ)
@@ -2223,8 +2215,11 @@ structure IsGoodFactorization (𝓕 : Filtration ℝ≥0 mΩ)
   A_rc : ∀ ω, IsRightContinuous (A · ω)
   A_zero : ∀ ω, A 0 ω = 0
   b_pred : IsStronglyPredictable 𝓕 b
+  b_int : ∀ ω (t : ℝ≥0), ∫⁻ s in Set.Ioc 0 t, ‖b s ω‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞
   c_pred : IsStronglyPredictable 𝓕 c
   c_psd : ∀ t ω, (c t ω).PosSemidef
+  c_int : ∀ ω (t : ℝ≥0) i j,
+    ∫⁻ s in Set.Ioc 0 t, ‖c s ω i j‖ₑ ∂(stieltjesMeasureOfMono (A · ω)) < ∞
   K_zero : ∀ s ω, K (s, ω) {0} = 0
   K_min : ∀ s ω, ∫⁻ x, ENNReal.ofReal (min (‖x‖ ^ 2) 1) ∂(K (s, ω)) ≤ 1
   K_jump : ∀ s ω, 0 < Δ (A · ω) s → b s ω = ∫ x, h x ∂(K (s, ω))
@@ -2238,10 +2233,7 @@ structure IsGoodFactorization (𝓕 : Filtration ℝ≥0 mΩ)
 
 /-- §6.1. The **predictable characteristic integrability functional** `v(H)` in `ℝ≥0∞`
 (Jacod–Shiryaev Theorem III.6.30, p. 212) associated with a good differential factorization
-`(A, b, c, K)` relative to `h`:
-`v(H)_s = H_sᵀ c_s H_s + (∫ (1 ∧ |⟪H_s, x⟫|²) K_s(dx) − ΔA_s (∫_{D_s} ⟪H_s, x⟫ K_s(dx))²)`
-`+ |⟪H_s, b_s⟫ + ∫ (1_{D_s}(x) ⟪H_s, x⟫ − ⟪H_s, h(x)⟫) K_s(dx)|`, where
-`D_s = {x | |⟪H_s, x⟫| ≤ 1}` (aligning with `h'_1(u) = u 1_{|u| ≤ 1}`). -/
+`(A, b, c, K)` relative to `h`, with `D_s = {x | |⟪H_s, x⟫| ≤ 1}`. -/
 noncomputable def vectorIntegralCharVar
     (h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (A : ℝ≥0 → Ω → ℝ)
@@ -2384,12 +2376,9 @@ theorem isSigmaMartingale_iff_sigmaLocalized_and_stable
   sorry
 
 /-- §6.2. **Characteristic criterion for σ-martingales and local martingales** (Jacod–Shiryaev
-Proposition III.6.35, Remark III.6.39, and p. 216): in terms of a good factorization
-`(A, b, c, K)`, `X` is a σ-martingale iff `P(dω) dA_t(ω)`-a.e.: (i) `∫ (‖x‖² ∧ ‖x‖) K_t(dx) < ∞`,
-(ii) `b_t + ∫ (x − h(x)) K_t(dx) = 0`, and (iii) `ΔA_t > 0 → ∫ x K_t(dx) = 0`. Moreover
-`X − X_0 ∈ ℳ_loc` iff `X` is a special σ-martingale, every real σ-martingale bounded from below is
-a local martingale (Ansel–Stricker), and every stationary `PIIS` σ-martingale is a true martingale.
--/
+Proposition III.6.35, Remark III.6.39, p. 216; Ansel–Stricker 1994): characterizes σ-martingales
+and local martingales via `(A, b, c, K)`, together with lower-bounded and stationary `PIIS`
+consequences. -/
 theorem isSigmaMartingale_and_isLocalMartingale_iff_characteristics
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} {C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
@@ -2471,11 +2460,9 @@ variable {𝓕 : Filtration ℝ≥0 mΩ} {P : Measure Ω} [IsProbabilityMeasure 
   [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
 /-- §6.3. **Characteristic formula for Laplace cumulants and exponential compensator**
-(Jacod–Shiryaev Theorem III.7.4 and Proposition III.7.14; Kallsen–Shiryaev 2002, Theorem 2.18):
-for `θ ∈ L(X)` with `θ ● X` exponentially special, `K̃^X(θ)` exists uniquely as `κ(θ) ● A` (with
-`∫_{(0, t]} |κ(θ)_s| dA_s < ∞` a.s.), has jumps `ΔK̃^X(θ)_t = ∫ (e^{⟪θ_t, x⟫} − 1) ν({t} × dx) > −1`,
-and `K^X(θ) = log ℰ(K̃^X(θ)) = K̃^X(θ) + ∑ (log(1 + ΔK̃^X(θ)) − ΔK̃^X(θ))` is the exponential
-compensator of `θ ● X` (agreeing with `K̃^X(θ)` continuously when `X` is quasi-left-continuous). -/
+(Jacod–Shiryaev Theorem III.7.4, Proposition III.7.14; Kallsen–Shiryaev 2002, Theorem 2.18):
+uniquely constructs `K̃^X(θ) = κ(θ) ● A` and identifies `K^X(θ) = log ℰ(K̃^X(θ))` with the
+exponential compensator of `θ ● X`. -/
 theorem laplaceCumulant_characteristics_and_expCompensator
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} {C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
@@ -2508,13 +2495,9 @@ theorem laplaceCumulant_characteristics_and_expCompensator
   sorry
 
 /-- §6.3. **Doléans-Dade representation and Girsanov characteristics of the Esscher density**
-(Jacod–Shiryaev Theorem III.7.23; Kallsen–Shiryaev 2002):
-(a) `Z^θ = ℰ(θ ● Xᶜ + W^θ * (μ^X − ν))` with `W^θ = esscherJumpIntegrand θ Ktilde ∈ G_loc(μ^X)`;
-(b) when `Z^θ` is a uniformly integrable martingale with positive terminal limit `Z^θ_∞`,
-    `P^θ = Z^θ_∞ · P` is an equivalent probability measure on the same complete basis `𝓕` under
-    which `X` has characteristics `(B^θ, C, Y^θ · ν)` with
-    `Y^θ(t, x) = e^{⟪θ_t, x⟫} / (1 + ΔK̃^X(θ)_t)` and
-    `B^θ = B + (c θ) ● A + h(Y^θ − 1) * ν` `P^θ`-a.s. -/
+(Jacod–Shiryaev Theorem III.7.23; Kallsen–Shiryaev 2002): expresses `Z^θ` as
+`ℰ(θ ● Xᶜ + W^θ * (μ^X − ν))` and computes the `P^θ`-characteristics `(B^θ, C, Y^θ · ν)` when
+`Z^θ` is a uniformly integrable martingale with `Z^θ_∞ > 0` a.s. -/
 theorem esscherDensity_doleansDade_and_characteristics
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} {C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
@@ -2557,13 +2540,8 @@ theorem esscherDensity_doleansDade_and_characteristics
   sorry
 
 /-- §6.3. **Esscher martingale criteria for `e^{X^i − X_0^i}` and `X − X_0`** (Jacod–Shiryaev
-Theorems III.7.18 and III.7.28): under an Esscher probability measure `P^θ = Z^θ_∞ · P`,
-(a) `e^{X^i − X_0^i}` is a `P^θ`-local martingale iff `(θ + e_i) ● X` is exponentially special and
-    `K^X(θ + e_i) ≡ K^X(θ)`;
-(b) `X − X_0` is a `P^θ`-local martingale iff `e^{⟪θ, x⟫}(‖x‖² ∧ ‖x‖) * ν ∈ 𝒜_loc⁺` and
-    `P(dω) dA_t(ω)`-a.e.,
-    `b_t + c_t θ_t + ∫ ((e^{⟪θ_t, x⟫} / (1 + ΔK̃^X(θ)_t)) x − h(x)) F_t(dx) = 0` and
-    `ΔA_t > 0 → ∫ e^{⟪θ_t, x⟫} x F_t(dx) = 0`. -/
+Theorems III.7.18 and III.7.28): under an Esscher measure `P^θ = Z^θ_∞ · P`, characterizes when
+`e^{X^i − X_0^i}` and `X − X_0` are `P^θ`-local martingales via `K^X` and `(A, b, c, F)`. -/
 theorem esscher_martingale_criteria
     {h : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (hh : IsTruncationFunction h)
     {X B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)} {C : ℝ≥0 → Ω → Matrix (Fin d) (Fin d) ℝ}
