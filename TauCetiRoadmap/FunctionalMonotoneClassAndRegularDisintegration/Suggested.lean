@@ -11,11 +11,6 @@ public import TauCeti.Probability.Kernel.Disintegration.SigmaFinite
 
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 roadmap.
-
-Definitions and instances have concrete bodies; target theorems use `sorry`, except elementary
-closure lemmas (`IsBoundedMonotoneClass.{zero,const,neg,sub,sum}_mem`,
-`measurable_of_mem_generateFromFunctions`, `generateFromFunctions_{le_iff,mono,empty}`,
-`IsMonotoneCone.zero_mem`, `suslinCondKernel` projections).
 -/
 
 @[expose] public section
@@ -37,9 +32,7 @@ section BoundedMonotoneClass
 
 variable {X : Type*}
 
-/-- A real vector space of functions on `X` containing `1` and closed under bounded nonnegative
-monotone increasing pointwise limits. Uniform-limit closure follows via
-`IsBoundedMonotoneClass.mem_of_tendstoUniformly`. -/
+/-- Vector space containing `1` closed under bounded nonnegative monotone limits (D&M A I.19–22). -/
 structure IsBoundedMonotoneClass (H : Set (X → ℝ)) : Prop where
   /-- The constant function `1` belongs to `H`. -/
   one_mem : (1 : X → ℝ) ∈ H
@@ -60,21 +53,21 @@ variable {H : Set (X → ℝ)}
 theorem zero_mem (hH : IsBoundedMonotoneClass H) : (0 : X → ℝ) ∈ H := by
   simpa using hH.smul_mem 0 hH.one_mem
 
-/-- A bounded monotone class contains every constant function. -/
+/-- A bounded monotone class contains constants. -/
 theorem const_mem (hH : IsBoundedMonotoneClass H) (c : ℝ) : (fun _ : X ↦ c) ∈ H := by
   simpa [Pi.smul_def] using hH.smul_mem c hH.one_mem
 
-/-- A bounded monotone class is closed under negation. -/
+/-- Closure under negation. -/
 theorem neg_mem (hH : IsBoundedMonotoneClass H) {f : X → ℝ} (hf : f ∈ H) : -f ∈ H := by
   simpa using hH.smul_mem (-1) hf
 
-/-- A bounded monotone class is closed under subtraction. -/
+/-- Closure under subtraction. -/
 theorem sub_mem (hH : IsBoundedMonotoneClass H) {f g : X → ℝ} (hf : f ∈ H) (hg : g ∈ H) :
     f - g ∈ H := by
   rw [sub_eq_add_neg]
   exact hH.add_mem hf (hH.neg_mem hg)
 
-/-- A bounded monotone class is closed under finite sums. -/
+/-- Closure under finite sums. -/
 theorem sum_mem {ι : Type*} (hH : IsBoundedMonotoneClass H) {s : Finset ι} {f : ι → X → ℝ}
     (hf : ∀ i ∈ s, f i ∈ H) : (∑ i ∈ s, f i) ∈ H := by
   classical
@@ -87,7 +80,7 @@ theorem sum_mem {ι : Type*} (hH : IsBoundedMonotoneClass H) {s : Finset ι} {f 
 
 end IsBoundedMonotoneClass
 
-/-- The smallest bounded monotone class of real functions containing `S`. -/
+/-- Smallest bounded monotone class containing `S`. -/
 def generatedBoundedMonotoneClass (S : Set (X → ℝ)) : Set (X → ℝ) :=
   ⋂₀ {H : Set (X → ℝ) | S ⊆ H ∧ IsBoundedMonotoneClass H}
 
@@ -97,8 +90,8 @@ theorem isBoundedMonotoneClass_generated (S : Set (X → ℝ)) :
       IsBoundedMonotoneClass (generatedBoundedMonotoneClass S) := by
   sorry
 
-/-- A real vector space of functions containing `1` and closed under uniformly bounded pointwise
-limits is a bounded monotone class. -/
+/-- A vector space containing `1` closed under bounded pointwise limits is a bounded monotone class.
+-/
 theorem isBoundedMonotoneClass_of_bounded_tendsto {H : Set (X → ℝ)}
     (hone : (1 : X → ℝ) ∈ H)
     (hadd : ∀ ⦃f g : X → ℝ⦄, f ∈ H → g ∈ H → f + g ∈ H)
@@ -109,29 +102,27 @@ theorem isBoundedMonotoneClass_of_bounded_tendsto {H : Set (X → ℝ)}
     IsBoundedMonotoneClass H := by
   sorry
 
-/-- Every bounded monotone class is closed under uniform limits. -/
+/-- Closure under uniform limits. -/
 theorem IsBoundedMonotoneClass.mem_of_tendstoUniformly {H : Set (X → ℝ)}
     (hH : IsBoundedMonotoneClass H) {f : ℕ → X → ℝ} {g : X → ℝ}
     (hf : ∀ n, f n ∈ H) (hlim : TendstoUniformly f g atTop) : g ∈ H := by
   sorry
 
-/-- A bounded monotone class is closed under arbitrary bounded increasing pointwise limits. -/
+/-- Closure under bounded increasing pointwise limits. -/
 theorem IsBoundedMonotoneClass.mem_of_monotone_bounded {H : Set (X → ℝ)}
     (hH : IsBoundedMonotoneClass H) {f : ℕ → X → ℝ} {g : X → ℝ} (C : ℝ)
     (hf : ∀ n, f n ∈ H) (hbdd : ∀ n x, |f n x| ≤ C) (hmono : Monotone f)
     (hlim : ∀ x, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) : g ∈ H := by
   sorry
 
-/-- A bounded monotone class is closed under arbitrary bounded decreasing pointwise limits. -/
+/-- Closure under bounded decreasing pointwise limits. -/
 theorem IsBoundedMonotoneClass.mem_of_antitone_bounded {H : Set (X → ℝ)}
     (hH : IsBoundedMonotoneClass H) {f : ℕ → X → ℝ} {g : X → ℝ} (C : ℝ)
     (hf : ∀ n, f n ∈ H) (hbdd : ∀ n x, |f n x| ≤ C) (hanti : Antitone f)
     (hlim : ∀ x, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) : g ∈ H := by
   sorry
 
-/-- **Bounded functional monotone class theorem (π-system form).** If a bounded monotone class `H`
-contains the indicators of a π-system `C`, then `H` contains every bounded `generateFrom C`-
-measurable real function. -/
+/-- Bounded π-system functional monotone class theorem (D&M A I.19–22; Cohn §1.6 Thm. 1.6.2). -/
 theorem IsBoundedMonotoneClass.mem_of_measurable_bounded {C : Set (Set X)} (hC : IsPiSystem C)
     {H : Set (X → ℝ)} (hH : IsBoundedMonotoneClass H)
     (hCH : ∀ s ∈ C, s.indicator (1 : X → ℝ) ∈ H)
@@ -139,22 +130,18 @@ theorem IsBoundedMonotoneClass.mem_of_measurable_bounded {C : Set (Set X)} (hC :
     f ∈ H := by
   sorry
 
-/-- Complex-valued functional monotone class corollary: a `ℂ`-linear class whose real slice is a
-bounded monotone class containing indicators of a π-system `C` contains every bounded
-`generateFrom C`-measurable complex function. -/
-theorem IsBoundedMonotoneClass.mem_complex_of_measurable_bounded {C : Set (Set X)}
-    (hC : IsPiSystem C) {H : Set (X → ℂ)}
-    (hadd : ∀ ⦃f g : X → ℂ⦄, f ∈ H → g ∈ H → f + g ∈ H)
-    (hsmul : ∀ (c : ℂ) ⦃f : X → ℂ⦄, f ∈ H → c • f ∈ H)
-    (hreal : IsBoundedMonotoneClass {f : X → ℝ | (fun x ↦ (f x : ℂ)) ∈ H})
-    (hCH : ∀ s ∈ C, s.indicator (1 : X → ℂ) ∈ H)
-    {f : X → ℂ} (hf : Measurable[generateFrom C] f) (hbdd : ∃ M : ℝ, ∀ x, ‖f x‖ ≤ M) :
+/-- Scalar (`RCLike 𝕜`) π-system functional monotone class theorem. -/
+theorem IsBoundedMonotoneClass.mem_rclike_of_measurable_bounded {𝕜 : Type*} [RCLike 𝕜]
+    {C : Set (Set X)} (hC : IsPiSystem C) {H : Set (X → 𝕜)}
+    (hadd : ∀ ⦃f g : X → 𝕜⦄, f ∈ H → g ∈ H → f + g ∈ H)
+    (hsmul : ∀ (c : 𝕜) ⦃f : X → 𝕜⦄, f ∈ H → c • f ∈ H)
+    (hreal : IsBoundedMonotoneClass {f : X → ℝ | (fun x ↦ (RCLike.ofReal (f x) : 𝕜)) ∈ H})
+    (hCH : ∀ s ∈ C, s.indicator (1 : X → 𝕜) ∈ H)
+    {f : X → 𝕜} (hf : Measurable[generateFrom C] f) (hbdd : ∃ M : ℝ, ∀ x, ‖f x‖ ≤ M) :
     f ∈ H := by
   sorry
 
-/-- A `ℂ`-linear subset of `TauCeti.BoundedBorelFunction X` containing the indicators of a
-generating π-system `C` whose real slice is a bounded monotone class contains every bounded Borel
-function. -/
+/-- π-system functional monotone class theorem for `TauCeti.BoundedBorelFunction`. -/
 theorem IsBoundedMonotoneClass.mem_boundedBorelFunction_of_isPiSystem {mX : MeasurableSpace X}
     {C : Set (Set X)} (hm : mX = generateFrom C) (hC : IsPiSystem C)
     {S : Set (TauCeti.BoundedBorelFunction X)}
@@ -166,8 +153,7 @@ theorem IsBoundedMonotoneClass.mem_boundedBorelFunction_of_isPiSystem {mX : Meas
     (f : TauCeti.BoundedBorelFunction X) : f ∈ S := by
   sorry
 
-/-- Eliminator form of the bounded π-system functional monotone class theorem, carrying
-measurability and boundedness hypotheses into every closure step. -/
+/-- Eliminator for the bounded π-system functional monotone class theorem. -/
 @[elab_as_elim]
 theorem measurable_bounded_piSystem_induction {m : MeasurableSpace X}
     {C : Set (Set X)} (hm : m = generateFrom C) (hC : IsPiSystem C)
@@ -189,80 +175,75 @@ theorem measurable_bounded_piSystem_induction {m : MeasurableSpace X}
 
 end BoundedMonotoneClass
 
-/-! ### §1.2 Multiplicative functional monotone class theorem -/
+/-! ### §1.2 Multiplicative and lattice functional monotone class theorems -/
 
 section MultiplicativeMonotoneClass
 
 variable {X β : Type*}
 
-/-- A family of uniformly bounded real functions on `X` closed under pointwise multiplication. -/
+/-- Uniformly bounded family of real functions closed under multiplication (D&M A I.21). -/
 structure IsMultiplicativeClass (M : Set (X → ℝ)) : Prop where
   /-- Every function in `M` is uniformly bounded. -/
   bounded : ∀ f ∈ M, ∃ C : ℝ, ∀ x, |f x| ≤ C
   /-- `M` is closed under pointwise multiplication. -/
   mul_mem : ∀ ⦃f g : X → ℝ⦄, f ∈ M → g ∈ M → f * g ∈ M
 
-/-- The σ-algebra on `X` generated by a family `M` of functions `X → β`. -/
+/-- σ-algebra on `X` generated by `M : Set (X → β)`. -/
 @[instance_reducible]
 def generateFromFunctions [MeasurableSpace β] (M : Set (X → β)) : MeasurableSpace X :=
   ⨆ f ∈ M, MeasurableSpace.comap f inferInstance
 
-/-- Every function in `M` is measurable with respect to `generateFromFunctions M`. -/
+/-- Every `f ∈ M` is `generateFromFunctions M`-measurable. -/
 theorem measurable_of_mem_generateFromFunctions [MeasurableSpace β] {M : Set (X → β)}
     {f : X → β} (hf : f ∈ M) : Measurable[generateFromFunctions M] f :=
   Measurable.of_comap_le (le_iSup₂ (f := fun g (_ : g ∈ M) ↦ MeasurableSpace.comap g inferInstance)
     f hf)
 
-/-- `generateFromFunctions M ≤ m` iff every function in `M` is `m`-measurable. -/
+/-- `generateFromFunctions M ≤ m` iff every `f ∈ M` is `m`-measurable. -/
 theorem generateFromFunctions_le_iff [MeasurableSpace β] {M : Set (X → β)}
     {m : MeasurableSpace X} :
     generateFromFunctions M ≤ m ↔ ∀ f ∈ M, Measurable[m] f := by
   simp [generateFromFunctions, measurable_iff_comap_le]
 
-/-- Monotonicity of `generateFromFunctions` in the generating family of functions. -/
+/-- Monotonicity of `generateFromFunctions`. -/
 theorem generateFromFunctions_mono [MeasurableSpace β] {M₁ M₂ : Set (X → β)} (h : M₁ ⊆ M₂) :
     generateFromFunctions M₁ ≤ generateFromFunctions M₂ :=
   iSup₂_mono' fun f hf ↦ ⟨f, h hf, le_rfl⟩
 
-/-- The σ-algebra generated by the empty family of functions is `⊥`. -/
+/-- The empty family generates `⊥`. -/
 @[simp]
 theorem generateFromFunctions_empty [MeasurableSpace β] :
     generateFromFunctions (∅ : Set (X → β)) = ⊥ := by
   simp [generateFromFunctions]
 
-/-- The σ-algebra generated by the real unit indicators of a family of sets `C` coincides with
-`MeasurableSpace.generateFrom C`. -/
+/-- Unit indicators of `C` generate `MeasurableSpace.generateFrom C`. -/
 theorem generateFromFunctions_image_indicator (C : Set (Set X)) :
     generateFromFunctions ((fun s : Set X ↦ s.indicator (1 : X → ℝ)) '' C) =
       generateFrom C := by
   sorry
 
-/-- The bounded monotone class generated by a multiplicative class is closed under pointwise
-multiplication. -/
+/-- The generated bounded monotone class over a multiplicative class is closed under multiplication.
+-/
 theorem generatedBoundedMonotoneClass_mul_mem {M : Set (X → ℝ)} (hM : IsMultiplicativeClass M)
     {f g : X → ℝ} (hf : f ∈ generatedBoundedMonotoneClass M)
     (hg : g ∈ generatedBoundedMonotoneClass M) :
     f * g ∈ generatedBoundedMonotoneClass M := by
   sorry
 
-/-- The bounded monotone class generated by a multiplicative class is closed under pointwise
-absolute value. -/
+/-- The generated bounded monotone class over a multiplicative class is closed under `|·|`. -/
 theorem generatedBoundedMonotoneClass_abs_mem {M : Set (X → ℝ)} (hM : IsMultiplicativeClass M)
     {f : X → ℝ} (hf : f ∈ generatedBoundedMonotoneClass M) :
     |f| ∈ generatedBoundedMonotoneClass M := by
   sorry
 
-/-- **Multiplicative functional monotone class theorem** (Dellacherie–Meyer I.21–22). A bounded
-monotone class containing a multiplicative class `M` contains every bounded
-`generateFromFunctions M`-measurable function. -/
+/-- Multiplicative functional monotone class theorem (D&M A I.21–22.1). -/
 theorem IsBoundedMonotoneClass.mem_of_multiplicativeClass {M : Set (X → ℝ)}
     (hM : IsMultiplicativeClass M) {H : Set (X → ℝ)} (hH : IsBoundedMonotoneClass H)
     (hMH : M ⊆ H) {f : X → ℝ} (hf : Measurable[generateFromFunctions M] f)
     (hbdd : ∃ C : ℝ, ∀ x, |f x| ≤ C) : f ∈ H := by
   sorry
 
-/-- Eliminator form of Dellacherie–Meyer's multiplicative functional monotone class theorem,
-carrying measurability and boundedness hypotheses into every closure step. -/
+/-- Eliminator for the multiplicative functional monotone class theorem. -/
 @[elab_as_elim]
 theorem measurable_bounded_mul_induction {m : MeasurableSpace X}
     {M : Set (X → ℝ)} (hm : m = generateFromFunctions M) (hM : IsMultiplicativeClass M)
@@ -282,13 +263,46 @@ theorem measurable_bounded_mul_induction {m : MeasurableSpace X}
     motive g := by
   sorry
 
-/-- On a pseudometric Borel space, every bounded monotone class containing all bounded continuous
-real functions contains all bounded Borel measurable real functions. -/
+/-- Lattice functional monotone class theorem (D&M A I.22.3). -/
+theorem mem_of_lattice_monotone_limits {C H : Set (X → ℝ)}
+    (hC_bdd : ∀ f ∈ C, ∃ M : ℝ, ∀ x, |f x| ≤ M)
+    (hC_one : (1 : X → ℝ) ∈ C)
+    (hC_add : ∀ ⦃f g : X → ℝ⦄, f ∈ C → g ∈ C → f + g ∈ C)
+    (hC_smul : ∀ (c : ℝ) ⦃f : X → ℝ⦄, f ∈ C → c • f ∈ C)
+    (hC_inf : ∀ ⦃f g : X → ℝ⦄, f ∈ C → g ∈ C → f ⊓ g ∈ C)
+    (hCH : C ⊆ H)
+    (hH_mono : ∀ ⦃f : ℕ → X → ℝ⦄ ⦃g : X → ℝ⦄ (M : ℝ),
+      (∀ n, f n ∈ H) → (∀ n x, |f n x| ≤ M) → Monotone f →
+      (∀ x, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) → g ∈ H)
+    (hH_anti : ∀ ⦃f : ℕ → X → ℝ⦄ ⦃g : X → ℝ⦄ (M : ℝ),
+      (∀ n, f n ∈ H) → (∀ n x, |f n x| ≤ M) → Antitone f →
+      (∀ x, Tendsto (fun n ↦ f n x) atTop (𝓝 (g x))) → g ∈ H)
+    {f : X → ℝ} (hf : Measurable[generateFromFunctions C] f)
+    (hbdd : ∃ M : ℝ, ∀ x, |f x| ≤ M) : f ∈ H := by
+  sorry
+
+/-- Bounded continuous functions capture all bounded Borel functions on `HasOuterApproxClosed`
+spaces. -/
 theorem IsBoundedMonotoneClass.mem_of_boundedContinuousFunction
-    [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+    [TopologicalSpace X] [HasOuterApproxClosed X] [MeasurableSpace X] [BorelSpace X]
     {H : Set (X → ℝ)} (hH : IsBoundedMonotoneClass H)
     (hcont : ∀ f : BoundedContinuousFunction X ℝ, (f : X → ℝ) ∈ H)
     {f : X → ℝ} (hf : Measurable f) (hbdd : ∃ C : ℝ, ∀ x, |f x| ≤ C) : f ∈ H := by
+  sorry
+
+/-- Bounded continuous functions generate `borel X` on `HasOuterApproxClosed` spaces. -/
+theorem generateFromFunctions_boundedContinuousFunction_eq_borel
+    [TopologicalSpace X] [HasOuterApproxClosed X] :
+    generateFromFunctions (Set.range fun f : BoundedContinuousFunction X ℝ ↦ (f : X → ℝ)) =
+      borel X := by
+  sorry
+
+/-- Strict Baire–Borel separation on `Set.Iic (Ordinal.omega 1)` (Bogachev II Ex. 7.1.3). -/
+theorem generateFromFunctions_boundedContinuousFunction_lt_borel_Iic_omega1 :
+    generateFromFunctions
+        (Set.range fun f : BoundedContinuousFunction (Set.Iic (Ordinal.omega 1)) ℝ ↦
+          (f : Set.Iic (Ordinal.omega 1) → ℝ)) <
+      borel (Set.Iic (Ordinal.omega 1)) := by
   sorry
 
 end MultiplicativeMonotoneClass
@@ -299,8 +313,8 @@ section ConicalMonotoneClass
 
 variable {X : Type*}
 
-/-- A monotone cone of `ℝ≥0∞`-valued functions on `X`: contains `1`, closed under addition,
-`ℝ≥0`-scaling, unit complementation `1 - f` for `f ≤ 1`, and countable monotone suprema. -/
+/-- Cone of `ℝ≥0∞` functions containing `1`, closed under `+`, `ℝ≥0`-scaling, `1 - f`, and monotone
+`⨆`. -/
 structure IsMonotoneCone (K : Set (X → ℝ≥0∞)) : Prop where
   /-- The constant function `1` belongs to `K`. -/
   one_mem : (1 : X → ℝ≥0∞) ∈ K
@@ -322,15 +336,14 @@ variable {K : Set (X → ℝ≥0∞)}
 theorem zero_mem (hK : IsMonotoneCone K) : (0 : X → ℝ≥0∞) ∈ K := by
   simpa using hK.smul_mem 0 hK.one_mem
 
-/-- A monotone cone is closed under scaling by any `c : ℝ≥0∞`, including `∞`. -/
+/-- Closure under `ℝ≥0∞`-scaling. -/
 theorem ennreal_smul_mem (hK : IsMonotoneCone K) (c : ℝ≥0∞) {f : X → ℝ≥0∞} (hf : f ∈ K) :
     (fun x ↦ c * f x) ∈ K := by
   sorry
 
 end IsMonotoneCone
 
-/-- A monotone cone localized to a spanning sequence `A : ℕ → Set X`: proper subtraction is only
-required for ordered pairs dominated by `(A n).indicator 1`. -/
+/-- Monotone cone localized to spanning `A`, with subtraction below `(A n).indicator 1`. -/
 structure IsLocalizedMonotoneCone (A : ℕ → Set X) (K : Set (X → ℝ≥0∞)) : Prop where
   /-- The constant function `0` belongs to `K`. -/
   zero_mem : (0 : X → ℝ≥0∞) ∈ K
@@ -345,17 +358,14 @@ structure IsLocalizedMonotoneCone (A : ℕ → Set X) (K : Set (X → ℝ≥0∞
   tsub_mem : ∀ (n : ℕ) ⦃f g : X → ℝ≥0∞⦄, f ∈ K → g ∈ K → f ≤ g →
     (∀ x, g x ≤ (A n).indicator (1 : X → ℝ≥0∞) x) → (fun x ↦ g x - f x) ∈ K
 
-/-- **Conical `ℝ≥0∞`-valued monotone class theorem (π-system form).** A monotone cone containing the
-indicators of a π-system `C` contains every `generateFrom C`-measurable `ℝ≥0∞`-valued function. -/
+/-- Global conical `ℝ≥0∞` monotone class theorem (D&M A I.19–22). -/
 theorem IsMonotoneCone.mem_of_measurable {C : Set (Set X)} (hC : IsPiSystem C)
     {K : Set (X → ℝ≥0∞)} (hK : IsMonotoneCone K)
     (hCK : ∀ s ∈ C, s.indicator (1 : X → ℝ≥0∞) ∈ K)
     {f : X → ℝ≥0∞} (hf : Measurable[generateFrom C] f) : f ∈ K := by
   sorry
 
-/-- **Localized (σ-finite) conical monotone class theorem.** If `A : ℕ → Set X` covers `X` inside a
-π-system `C`, a localized monotone cone containing the indicators of `C` contains every
-`generateFrom C`-measurable `ℝ≥0∞`-valued function. -/
+/-- Localized (σ-finite) conical `ℝ≥0∞` monotone class theorem (D&M A I.19–22). -/
 theorem IsLocalizedMonotoneCone.mem_of_measurable {C : Set (Set X)} (hC : IsPiSystem C)
     {A : ℕ → Set X} (hAC : ∀ n, A n ∈ C) (hA : ⋃ n, A n = Set.univ)
     {K : Set (X → ℝ≥0∞)} (hK : IsLocalizedMonotoneCone A K)
@@ -363,9 +373,7 @@ theorem IsLocalizedMonotoneCone.mem_of_measurable {C : Set (Set X)} (hC : IsPiSy
     {f : X → ℝ≥0∞} (hf : Measurable[generateFrom C] f) : f ∈ K := by
   sorry
 
-/-- Multiplicative-class conical monotone class theorem: if a monotone cone `K` contains
-`ENNReal.ofReal ∘ f` for every nonnegative `f` in a multiplicative class `M`, then `K` contains
-every `generateFromFunctions M`-measurable `ℝ≥0∞`-valued function. -/
+/-- Global multiplicative conical monotone class theorem. -/
 theorem IsMonotoneCone.mem_of_multiplicativeClass {M : Set (X → ℝ)}
     (hM : IsMultiplicativeClass M) (hM_nonneg : ∀ f ∈ M, ∀ x, 0 ≤ f x)
     {K : Set (X → ℝ≥0∞)} (hK : IsMonotoneCone K)
@@ -373,8 +381,18 @@ theorem IsMonotoneCone.mem_of_multiplicativeClass {M : Set (X → ℝ)}
     {g : X → ℝ≥0∞} (hg : Measurable[generateFromFunctions M] g) : g ∈ K := by
   sorry
 
-/-- Eliminator form of the `ℝ≥0∞` conical π-system monotone class theorem, carrying `Measurable[m]`
-hypotheses into every closure step. -/
+/-- Localized multiplicative conical monotone class theorem. -/
+theorem IsLocalizedMonotoneCone.mem_of_multiplicativeClass {M : Set (X → ℝ)}
+    (hM : IsMultiplicativeClass M) (hM_nonneg : ∀ f ∈ M, ∀ x, 0 ≤ f x)
+    {A : ℕ → Set X} (hAm : ∀ n, MeasurableSet[generateFromFunctions M] (A n))
+    (hA : ⋃ n, A n = Set.univ)
+    {K : Set (X → ℝ≥0∞)} (hK : IsLocalizedMonotoneCone A K)
+    (hAK : ∀ n, (A n).indicator (1 : X → ℝ≥0∞) ∈ K)
+    (hMK : ∀ n, ∀ f ∈ M, (A n).indicator (fun x ↦ ENNReal.ofReal (f x)) ∈ K)
+    {g : X → ℝ≥0∞} (hg : Measurable[generateFromFunctions M] g) : g ∈ K := by
+  sorry
+
+/-- Eliminator for the `ℝ≥0∞` conical π-system monotone class theorem. -/
 @[elab_as_elim]
 theorem measurable_ennreal_piSystem_induction {m : MeasurableSpace X}
     {C : Set (Set X)} (hm : m = generateFrom C) (hC : IsPiSystem C)
@@ -398,8 +416,7 @@ end ConicalMonotoneClass
 
 section ApplicationTemplates
 
-/-- Two finite measures of equal total mass whose integrals agree on a generating multiplicative
-class `M` are equal. -/
+/-- Equal-mass finite measures agreeing on a generating multiplicative class are equal. -/
 theorem measure_eq_of_integral_eq_on_mulClass {α : Type*} [mα : MeasurableSpace α]
     {μ ν : Measure α} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     {M : Set (α → ℝ)} (hM : IsMultiplicativeClass M) (hgen : mα = generateFromFunctions M)
@@ -407,8 +424,7 @@ theorem measure_eq_of_integral_eq_on_mulClass {α : Type*} [mα : MeasurableSpac
     (hEq : ∀ f ∈ M, ∫ x, f x ∂μ = ∫ x, f x ∂ν) : μ = ν := by
   sorry
 
-/-- Two measures agreeing on `w` and on `f * w` across a generating multiplicative class `M`, for a
-strictly positive measurable integrable weight `w`, are equal. -/
+/-- Measures agreeing on `w` and `f * w` across a generating multiplicative class are equal. -/
 theorem measure_ext_of_sigmaFinite_integral_eq_of_mul {α : Type*} [mα : MeasurableSpace α]
     {μ ν : Measure α} {M : Set (α → ℝ)} (hM : IsMultiplicativeClass M)
     (hgen : mα = generateFromFunctions M)
@@ -418,8 +434,7 @@ theorem measure_ext_of_sigmaFinite_integral_eq_of_mul {α : Type*} [mα : Measur
     (hEq : ∀ f ∈ M, ∫ x, f x * w x ∂μ = ∫ x, f x * w x ∂ν) : μ = ν := by
   sorry
 
-/-- Two finite measures on `α × β` of equal total mass whose integrals agree on elementary products
-`(x, y) ↦ f x * g y` of bounded measurable functions are equal. -/
+/-- Equal-mass finite product measures agreeing on elementary bounded products are equal. -/
 theorem measure_prod_eq_of_integral_mul {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {ρ₁ ρ₂ : Measure (α × β)} [IsFiniteMeasure ρ₁] [IsFiniteMeasure ρ₂]
     (huniv : ρ₁ Set.univ = ρ₂ Set.univ)
@@ -428,8 +443,8 @@ theorem measure_prod_eq_of_integral_mul {α β : Type*} [MeasurableSpace α] [Me
       ∫ p, f p.1 * g p.2 ∂ρ₁ = ∫ p, f p.1 * g p.2 ∂ρ₂) : ρ₁ = ρ₂ := by
   sorry
 
-/-- Two measures agreeing and finite on a countable spanning sequence inside a generating π-system
-have equal Lebesgue integrals on every measurable `ℝ≥0∞`-valued function. -/
+/-- Measures agreeing and finite on a spanning sequence in a generating π-system have equal
+`lintegral`. -/
 theorem lintegral_eq_of_eq_on_piSystem_spanning {α : Type*} [mα : MeasurableSpace α]
     {μ ν : Measure α} {C : Set (Set α)} (hC : IsPiSystem C) (hgen : mα = generateFrom C)
     {A : ℕ → Set α} (hAC : ∀ n, A n ∈ C) (hA : ⋃ n, A n = Set.univ)
@@ -437,41 +452,66 @@ theorem lintegral_eq_of_eq_on_piSystem_spanning {α : Type*} [mα : MeasurableSp
     {f : α → ℝ≥0∞} (hf : Measurable f) : ∫⁻ x, f x ∂μ = ∫⁻ x, f x ∂ν := by
   sorry
 
-/-- Two finite kernels with matching total mass whose integrals agree pointwise on a generating
-multiplicative class `M` are equal. -/
+/-- Pointwise finite equal-mass kernels agreeing on a generating multiplicative class are equal. -/
 theorem kernel_eq_of_integral_eq_on_mulClass {α β : Type*} [MeasurableSpace α]
-    [mβ : MeasurableSpace β] {κ η : Kernel α β} [IsFiniteKernel κ] [IsFiniteKernel η]
+    [mβ : MeasurableSpace β] {κ η : Kernel α β}
+    [∀ a, IsFiniteMeasure (κ a)] [∀ a, IsFiniteMeasure (η a)]
     {M : Set (β → ℝ)} (hM : IsMultiplicativeClass M) (hgen : mβ = generateFromFunctions M)
     (huniv : ∀ a, κ a Set.univ = η a Set.univ)
     (hEq : ∀ a, ∀ f ∈ M, ∫ b, f b ∂κ a = ∫ b, f b ∂η a) : κ = η := by
   sorry
 
-/-- Conditional expectations of two integrable functions given `m ≤ m₀` generated by a
-multiplicative class `M` agree a.e. whenever their expectations and products with `g ∈ M` have
-equal integrals. -/
-theorem condExp_ae_eq_of_integral_mul_eq_on_mulClass {Ω : Type*} {m m₀ : MeasurableSpace Ω}
-    (hm : m ≤ m₀) {μ : Measure[m₀] Ω} [IsFiniteMeasure μ]
+/-- Banach `condExp` uniqueness from `∫ X = ∫ Y` and `∫ g • X = ∫ g • Y` on a multiplicative class.
+-/
+theorem condExp_ae_eq_of_integral_mul_eq_on_mulClass {Ω E : Type*} {m m₀ : MeasurableSpace Ω}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (hm : m ≤ m₀) {μ : Measure[m₀] Ω} [SigmaFinite (μ.trim hm)]
     {M : Set (Ω → ℝ)} (hM : IsMultiplicativeClass M) (hgen : m = generateFromFunctions M)
-    {X Y : Ω → ℝ} (hX : Integrable X μ) (hY : Integrable Y μ)
+    {X Y : Ω → E} (hX : Integrable X μ) (hY : Integrable Y μ)
     (hmean : ∫ ω, X ω ∂μ = ∫ ω, Y ω ∂μ)
-    (hEq : ∀ g ∈ M, ∫ ω, g ω * X ω ∂μ = ∫ ω, g ω * Y ω ∂μ) :
+    (hEq : ∀ g ∈ M, ∫ ω, g ω • X ω ∂μ = ∫ ω, g ω • Y ω ∂μ) :
     μ[X | m] =ᵐ[μ] μ[Y | m] := by
   sorry
 
-/-- For a finite kernel `κ` and `m ≤ mα.prod mβ` generated by a multiplicative class `M`,
-`a ↦ ∫ b, f (a, b) ∂κ a` is measurable for every bounded `m`-measurable `f` once it is measurable
-on `M`. -/
-theorem measurable_integral_kernel_of_mulClass {α β : Type*} [mα : MeasurableSpace α]
-    [mβ : MeasurableSpace β] {m : MeasurableSpace (α × β)} (hm : m ≤ mα.prod mβ)
-    (κ : Kernel α β) [IsFiniteKernel κ]
+/-- Parametrized Bochner integral measurability from a generating multiplicative class. -/
+theorem measurable_integral_of_mulClass {α β : Type*} [mα : MeasurableSpace α]
+    [mβ : MeasurableSpace β] {m : MeasurableSpace (α × β)}
+    (hm : m ≤ (⊤ : MeasurableSpace α).prod mβ)
+    (μ : α → Measure β) [∀ a, IsFiniteMeasure (μ a)]
+    (hmeas_univ : Measurable fun a ↦ μ a Set.univ)
     {M : Set (α × β → ℝ)} (hM : IsMultiplicativeClass M) (hgen : m = generateFromFunctions M)
-    (hmeas : ∀ f ∈ M, Measurable (fun a ↦ ∫ b, f (a, b) ∂κ a))
+    (hmeas : ∀ f ∈ M, Measurable (fun a ↦ ∫ b, f (a, b) ∂μ a))
     {f : α × β → ℝ} (hf : Measurable[m] f) (hbdd : ∃ C : ℝ, ∀ p, |f p| ≤ C) :
-    Measurable (fun a ↦ ∫ b, f (a, b) ∂κ a) := by
+    Measurable (fun a ↦ ∫ b, f (a, b) ∂μ a) := by
   sorry
 
-/-- **Bounded predictable process induction** from `{⊥} ×ˢ A` (`A ∈ 𝓕 ⊥`) and `Ioi s ×ˢ A`
-(`A ∈ 𝓕 s`) to all bounded predictable real processes on `ι × Ω`. -/
+/-- Parametrized `lintegral` measurability from a nonnegative generating multiplicative class. -/
+theorem measurable_lintegral_of_mulClass {α β : Type*} [mα : MeasurableSpace α]
+    [mβ : MeasurableSpace β] {m : MeasurableSpace (α × β)}
+    (hm : m ≤ (⊤ : MeasurableSpace α).prod mβ)
+    (μ : α → Measure β) [∀ a, IsFiniteMeasure (μ a)]
+    (hmeas_univ : Measurable fun a ↦ μ a Set.univ)
+    {M : Set (α × β → ℝ)} (hM : IsMultiplicativeClass M) (hM_nonneg : ∀ f ∈ M, ∀ p, 0 ≤ f p)
+    (hgen : m = generateFromFunctions M)
+    (hmeas : ∀ f ∈ M, Measurable (fun a ↦ ∫⁻ b, ENNReal.ofReal (f (a, b)) ∂μ a))
+    {g : α × β → ℝ≥0∞} (hg : Measurable[m] g) :
+    Measurable (fun a ↦ ∫⁻ b, g (a, b) ∂μ a) := by
+  sorry
+
+/-- Localized parametrized `lintegral` measurability from a generating π-system. -/
+theorem measurable_lintegral_of_piSystem_spanning {α β : Type*} [mα : MeasurableSpace α]
+    [mβ : MeasurableSpace β] {m : MeasurableSpace (α × β)}
+    (hm : m ≤ (⊤ : MeasurableSpace α).prod mβ)
+    (μ : α → Measure β) {C : Set (Set (α × β))} (hC : IsPiSystem C) (hgen : m = generateFrom C)
+    {A : ℕ → Set (α × β)} (hAC : ∀ n, A n ∈ C) (hA : ⋃ n, A n = Set.univ)
+    (hfin : ∀ n a, μ a (Prod.mk a ⁻¹' A n) < ∞)
+    (hmeas : ∀ s ∈ C, Measurable fun a ↦ μ a (Prod.mk a ⁻¹' s))
+    {g : α × β → ℝ≥0∞} (hg : Measurable[m] g) :
+    Measurable (fun a ↦ ∫⁻ b, g (a, b) ∂μ a) := by
+  sorry
+
+/-- Bounded monotone class eliminator for `Filtration.predictable` from `{⊥} ×ˢ A` and `Ioi s ×ˢ A`.
+-/
 @[elab_as_elim]
 theorem predictable_bounded_induction {ι Ω : Type*} [LinearOrder ι] [OrderBot ι]
     {mΩ : MeasurableSpace Ω} (𝓕 : Filtration ι mΩ)
@@ -494,8 +534,8 @@ theorem predictable_bounded_induction {ι Ω : Type*} [LinearOrder ι] [OrderBot
     motive X := by
   sorry
 
-/-- **Bounded predictable process induction** from `{⊥} ×ˢ A` and bounded predictable rectangles
-`Ioc s t ×ˢ A` (`A ∈ 𝓕 s`) when `(atTop : Filter ι)` is countably generated. -/
+/-- Bounded monotone class eliminator for `Filtration.predictable` from `{⊥} ×ˢ A` and `Ioc s t ×ˢ
+A`. -/
 @[elab_as_elim]
 theorem predictable_bounded_Ioc_induction {ι Ω : Type*} [LinearOrder ι] [OrderBot ι]
     [(atTop : Filter ι).IsCountablyGenerated]
@@ -529,71 +569,67 @@ section CompletedProductComparison
 
 variable {α β : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
 
-/-- The σ-algebra `(ℱ ⊗ 𝒢)_{μ × ν}` of `(μ.prod ν)`-null-measurable sets carried on `α × β`. -/
+/-- Completed product σ-algebra `(ℱ ⊗ 𝒢)_{μ × ν}` on `α × β`. -/
 @[instance_reducible]
 def prodCompletionMeasurableSpace (μ : Measure α) (ν : Measure β) : MeasurableSpace (α × β) :=
   NullMeasurableSpace.instMeasurableSpace (α := α × β) (μ := μ.prod ν)
 
-/-- The product of the completed σ-algebras `ℱ_μ ⊗ 𝒢_ν` carried on `α × β`. -/
+/-- Product of completed σ-algebras `ℱ_μ ⊗ 𝒢_ν` on `α × β`. -/
 @[instance_reducible]
 def completionProdMeasurableSpace (μ : Measure α) (ν : Measure β) : MeasurableSpace (α × β) :=
   @Prod.instMeasurableSpace α β
     (NullMeasurableSpace.instMeasurableSpace (α := α) (μ := μ))
     (NullMeasurableSpace.instMeasurableSpace (α := β) (μ := ν))
 
-/-- The identity map from the completion of the product space to the product of the completed
-factor spaces. -/
+/-- Identity map from the completed product to the product of completions. -/
 def toCompletionProd (μ : Measure α) (ν : Measure β)
     (z : NullMeasurableSpace (α × β) (μ.prod ν)) :
     NullMeasurableSpace α μ × NullMeasurableSpace β ν :=
   ((z : α × β).1, (z : α × β).2)
 
-/-- The completion of a σ-finite measure is σ-finite. -/
+/-- Completion preserves `SigmaFinite`. -/
 theorem sigmaFinite_completion (μ : Measure α) [SigmaFinite μ] :
     SigmaFinite μ.completion := by
   sorry
 
-/-- The completion of an s-finite measure is s-finite. -/
+/-- Completion preserves `SFinite`. -/
 theorem sFinite_completion (μ : Measure α) [SFinite μ] :
     SFinite μ.completion := by
   sorry
 
-/-- The product of the completed σ-algebras is contained in the completed product σ-algebra:
-`ℱ_μ ⊗ 𝒢_ν ≤ (ℱ ⊗ 𝒢)_{μ × ν}`. -/
+/-- Inclusion `ℱ_μ ⊗ 𝒢_ν ≤ (ℱ ⊗ 𝒢)_{μ × ν}`. -/
 theorem completionProdMeasurableSpace_le_prodCompletionMeasurableSpace
     (μ : Measure α) (ν : Measure β) :
     completionProdMeasurableSpace μ ν ≤ prodCompletionMeasurableSpace μ ν := by
   sorry
 
-/-- `toCompletionProd μ ν` is measurable for all measures `μ` and `ν`. -/
+/-- `toCompletionProd μ ν` is measurable. -/
 theorem measurable_toCompletionProd (μ : Measure α) (ν : Measure β) :
     Measurable (toCompletionProd μ ν) := by
   sorry
 
-/-- For s-finite `ν`, `toCompletionProd μ ν` is measure-preserving from `(μ.prod ν).completion` to
-`μ.completion.prod ν.completion`. -/
+/-- `toCompletionProd μ ν` is measure-preserving for s-finite `ν`. -/
 theorem measurePreserving_toCompletionProd (μ : Measure α) (ν : Measure β) [SFinite ν] :
     MeasurePreserving (toCompletionProd μ ν)
       (μ.prod ν).completion (μ.completion.prod ν.completion) := by
   sorry
 
-/-- For s-finite `ν`, `μ.completion.prod ν.completion` agrees as an outer measure with `μ.prod ν`
-on every subset of `α × β`. -/
+/-- Outer-measure equality `μ.completion.prod ν.completion = μ.prod ν` (Folland §2.5 Thm. 2.39; Cohn
+§5.2). -/
 theorem prod_completion_apply_eq_prod (μ : Measure α) (ν : Measure β) [SFinite ν]
     (s : Set (α × β)) :
     (μ.completion.prod ν.completion) s = (μ.prod ν) s := by
   sorry
 
-/-- For s-finite `ν`, `μ.completion.prod ν.completion` and `μ.prod ν` have the same
-null-measurable sets. -/
+/-- Coincidence of null-measurable sets for `μ.completion.prod ν.completion` and `μ.prod ν`. -/
 theorem nullMeasurableSet_prod_completion_iff (μ : Measure α) (ν : Measure β) [SFinite ν]
     (s : Set (α × β)) :
     @NullMeasurableSet (NullMeasurableSpace α μ × NullMeasurableSpace β ν) _ s
       (μ.completion.prod ν.completion) ↔ NullMeasurableSet s (μ.prod ν) := by
   sorry
 
-/-- **General strict-inclusion criterion.** Whenever `μ` has a non-null-measurable set `V` and `ν`
-has a nonempty null set `B`, `ℱ_μ ⊗ 𝒢_ν < (ℱ ⊗ 𝒢)_{μ × ν}`, witnessed by `V ×ˢ B`. -/
+/-- Strict σ-algebra inclusion `ℱ_μ ⊗ 𝒢_ν < (ℱ ⊗ 𝒢)_{μ × ν}` from a non-null-measurable set and a
+nonempty null set. -/
 theorem completionProdMeasurableSpace_lt_of_not_nullMeasurableSet
     {μ : Measure α} {ν : Measure β} {V : Set α} (hV : ¬ NullMeasurableSet V μ)
     {B : Set β} (hBne : B.Nonempty) (hB0 : ν B = 0) :
@@ -605,12 +641,12 @@ theorem exists_not_nullMeasurableSet_volume_real :
     ∃ V : Set ℝ, V ⊆ Icc 0 1 ∧ ¬ NullMeasurableSet V (volume : Measure ℝ) := by
   sorry
 
-/-- The product of two copies of completed one-dimensional Lebesgue measure is not complete. -/
+/-- The product of two copies of completed Lebesgue measure on `ℝ` is incomplete. -/
 theorem not_isComplete_volume_completion_prod :
     ¬ ((volume : Measure ℝ).completion.prod (volume : Measure ℝ).completion).IsComplete := by
   sorry
 
-/-- The σ-algebra inclusion `ℒ(ℝ) ⊗ ℒ(ℝ) < (ℬ(ℝ) ⊗ ℬ(ℝ))_{vol × vol}` is strict. -/
+/-- Strict inclusion `ℒ(ℝ) ⊗ ℒ(ℝ) < (ℬ(ℝ) ⊗ ℬ(ℝ))_{vol × vol}`. -/
 theorem completionProdMeasurableSpace_lt_prodCompletionMeasurableSpace_real :
     completionProdMeasurableSpace (volume : Measure ℝ) (volume : Measure ℝ) <
       prodCompletionMeasurableSpace (volume : Measure ℝ) (volume : Measure ℝ) := by
@@ -625,30 +661,29 @@ section CompletedTonelli
 variable {α β γ E : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Every `ρ`-null-measurable function into a countably generated measurable space `γ` agrees
-`ρ`-almost everywhere with a measurable function. -/
+/-- A `ρ`-null-measurable map into a countably generated space agrees `ρ`-a.e. with a measurable
+map. -/
 theorem exists_measurable_ae_eq_of_nullMeasurable [CountablyGenerated γ]
     {ρ : Measure α} {f : α → γ} (hf : NullMeasurable f ρ) :
     ∃ f₀ : α → γ, Measurable f₀ ∧ f =ᵐ[ρ] f₀ := by
   sorry
 
-/-- Completing a measure leaves every Lebesgue integral unchanged. -/
+/-- Completion leaves `lintegral` unchanged. -/
 theorem lintegral_completion_eq (μ : Measure α) (f : α → ℝ≥0∞) :
     ∫⁻ x : NullMeasurableSpace α μ, f x ∂μ.completion = ∫⁻ x, f x ∂μ := by
   sorry
 
-/-- Completing a measure preserves Bochner integrability into any normed group. -/
+/-- Completion preserves Bochner integrability. -/
 theorem integrable_completion_iff (μ : Measure α) (f : α → E) :
     Integrable (α := NullMeasurableSpace α μ) f μ.completion ↔ Integrable f μ := by
   sorry
 
-/-- Completing a measure leaves every Bochner integral unchanged. -/
+/-- Completion leaves Bochner `integral` unchanged. -/
 theorem integral_completion_eq (μ : Measure α) (f : α → E) :
     ∫ x : NullMeasurableSpace α μ, f x ∂μ.completion = ∫ x, f x ∂μ := by
   sorry
 
-/-- Almost every vertical section of a `(μ.prod ν)`-null set (not assumed measurable) is `ν`-null.
--/
+/-- Almost every vertical section of a `(μ.prod ν)`-null set is `ν`-null. -/
 theorem ae_measure_prodMk_left_eq_zero_of_null {μ : Measure α} {ν : Measure β} [SFinite ν]
     {N : Set (α × β)} (hN : (μ.prod ν) N = 0) :
     ∀ᵐ x ∂μ, ν (Prod.mk x ⁻¹' N) = 0 := by
@@ -660,36 +695,33 @@ theorem ae_nullMeasurableSet_prodMk_left {μ : Measure α} {ν : Measure β} [SF
     ∀ᵐ x ∂μ, NullMeasurableSet (Prod.mk x ⁻¹' s) ν := by
   sorry
 
-/-- For a completed-product measurable set `s`, the section-measure function
-`x ↦ ν.completion (Prod.mk x ⁻¹' s)` is `μ`-null-measurable. -/
+/-- The vertical section-measure function is `μ`-null-measurable. -/
 theorem nullMeasurable_measure_prodMk_left {μ : Measure α} {ν : Measure β} [SFinite ν]
     {s : Set (α × β)} (hs : NullMeasurableSet s (μ.prod ν)) :
     NullMeasurable (fun x : α ↦ ν.completion (Prod.mk x ⁻¹' s)) μ := by
   sorry
 
-/-- The completed product measure of a completed-product measurable set is the completed integral
-of its vertical section measures. -/
+/-- Completed product measure as the completed integral of section measures. -/
 theorem completion_prod_apply {μ : Measure α} {ν : Measure β} [SFinite ν]
     {s : Set (α × β)} (hs : NullMeasurableSet s (μ.prod ν)) :
     (μ.prod ν).completion s =
       ∫⁻ x : NullMeasurableSpace α μ, ν.completion (Prod.mk x ⁻¹' s) ∂μ.completion := by
   sorry
 
-/-- Almost every vertical slice of a `(μ.prod ν)`-null-measurable `ℝ≥0∞`-valued function is
+/-- Almost every vertical slice of a `(μ.prod ν)`-null-measurable `ℝ≥0∞` function is
 `ν`-null-measurable. -/
 theorem NullMeasurable.ae_prodMk_left_ennreal {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : α × β → ℝ≥0∞} (hf : NullMeasurable f (μ.prod ν)) :
     ∀ᵐ x ∂μ, NullMeasurable (fun y ↦ f (x, y)) ν := by
   sorry
 
-/-- For a `(μ.prod ν)`-null-measurable `ℝ≥0∞`-valued function `f`, the inner completed Lebesgue
-integral `x ↦ ∫⁻ y, f (x, y) ∂ν.completion` is `μ`-null-measurable. -/
+/-- The inner completed `lintegral` is `μ`-null-measurable. -/
 theorem NullMeasurable.lintegral_prod_right_completion {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : α × β → ℝ≥0∞} (hf : NullMeasurable f (μ.prod ν)) :
     NullMeasurable (fun x : α ↦ ∫⁻ y : NullMeasurableSpace β ν, f (x, y) ∂ν.completion) μ := by
   sorry
 
-/-- **Completed Tonelli theorem (right-first form).** -/
+/-- Completed Tonelli theorem (Folland §2.5 Thm. 2.39; Cohn §5.2). -/
 theorem lintegral_completion_prod {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : α × β → ℝ≥0∞} (hf : NullMeasurable f (μ.prod ν)) :
     ∫⁻ z : NullMeasurableSpace (α × β) (μ.prod ν), f z ∂(μ.prod ν).completion =
@@ -697,7 +729,7 @@ theorem lintegral_completion_prod {μ : Measure α} {ν : Measure β} [SFinite �
         ∫⁻ y : NullMeasurableSpace β ν, f (x, y) ∂ν.completion ∂μ.completion := by
   sorry
 
-/-- **Completed Tonelli theorem (symmetric order).** -/
+/-- Completed Tonelli theorem in symmetric order. -/
 theorem lintegral_completion_prod_symm {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν]
     {f : α × β → ℝ≥0∞} (hf : NullMeasurable f (μ.prod ν)) :
     ∫⁻ z : NullMeasurableSpace (α × β) (μ.prod ν), f z ∂(μ.prod ν).completion =
@@ -714,16 +746,16 @@ section CompletedFubini
 variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For a function strongly measurable on the completed product space, almost every vertical slice
-is strongly measurable on `NullMeasurableSpace β ν`. -/
+/-- Vertical slices of a completed-product strongly measurable function are a.e. strongly
+measurable. -/
 theorem StronglyMeasurable.ae_prodMk_left_completion {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E} (hf : StronglyMeasurable f) :
     ∀ᵐ x ∂μ.completion,
       StronglyMeasurable (fun y : NullMeasurableSpace β ν ↦ f (x, y)) := by
   sorry
 
-/-- For a function strongly measurable on the completed product space, the vertical Bochner
-integral `x ↦ ∫ y, f (x, y) ∂ν.completion` is strongly measurable on `NullMeasurableSpace α μ`. -/
+/-- The inner completed Bochner integral of a strongly measurable function is strongly measurable.
+-/
 theorem StronglyMeasurable.integral_prod_right_completion {μ : Measure α} {ν : Measure β}
     [SFinite ν] {f : NullMeasurableSpace (α × β) (μ.prod ν) → E} (hf : StronglyMeasurable f) :
     StronglyMeasurable
@@ -731,8 +763,8 @@ theorem StronglyMeasurable.integral_prod_right_completion {μ : Measure α} {ν 
         ∫ y : NullMeasurableSpace β ν, f (x, y) ∂ν.completion) := by
   sorry
 
-/-- For a second-countable target `E`, completed-product integrability gives a.e. strong
-measurability and integrability of vertical slices and of the partial Bochner integral. -/
+/-- Slice and partial-integral strong measurability and integrability for second-countable targets.
+-/
 theorem stronglyMeasurable_and_integrable_completion_integral_prod_right
     [SecondCountableTopology E] {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E}
@@ -748,7 +780,7 @@ theorem stronglyMeasurable_and_integrable_completion_integral_prod_right
           ∫ y : NullMeasurableSpace β ν, f (x, y) ∂ν.completion) μ.completion := by
   sorry
 
-/-- Completed Fubini integrability criterion on `(μ.prod ν).completion`. -/
+/-- Completed Fubini integrability criterion. -/
 theorem integrable_completion_prod_iff {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E}
     (hf : AEStronglyMeasurable f (μ.prod ν).completion) :
@@ -758,7 +790,7 @@ theorem integrable_completion_prod_iff {μ : Measure α} {ν : Measure β} [SFin
         ∫ y : NullMeasurableSpace β ν, ‖f (x, y)‖ ∂ν.completion) μ.completion := by
   sorry
 
-/-- **Completed Fubini theorem (right-first Bochner integral).** -/
+/-- Completed Bochner Fubini theorem (Folland §2.5 Thm. 2.39; Cohn §5.2). -/
 theorem integral_completion_prod {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E}
     (hf : Integrable f (μ.prod ν).completion) :
@@ -767,7 +799,7 @@ theorem integral_completion_prod {μ : Measure α} {ν : Measure β} [SFinite ν
         ∫ y : NullMeasurableSpace β ν, f (x, y) ∂ν.completion ∂μ.completion := by
   sorry
 
-/-- **Completed Fubini theorem (symmetric order).** -/
+/-- Completed Bochner Fubini theorem in symmetric order. -/
 theorem integral_completion_prod_symm {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E}
     (hf : Integrable f (μ.prod ν).completion) :
@@ -776,7 +808,7 @@ theorem integral_completion_prod_symm {μ : Measure α} {ν : Measure β} [SFini
         ∫ x : NullMeasurableSpace α μ, f (x, y) ∂μ.completion ∂ν.completion := by
   sorry
 
-/-- **Completed Fubini swap of iterated integrals.** -/
+/-- Swap of iterated completed Bochner integrals. -/
 theorem integral_completion_integral_swap {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν]
     {f : NullMeasurableSpace (α × β) (μ.prod ν) → E}
     (hf : Integrable f (μ.prod ν).completion) :
@@ -786,9 +818,8 @@ theorem integral_completion_integral_swap {μ : Measure α} {ν : Measure β} [S
         ∫ x : NullMeasurableSpace α μ, f (x, y) ∂μ.completion ∂ν.completion := by
   sorry
 
-/-- **Completed Fubini theorem for real-valued null-measurable functions** (Folland Theorem 2.39;
-Cohn §5.2): slice null-measurability, outer-integral null-measurability, and iterated integral
-equality. -/
+/-- Real completed Fubini theorem with slice null-measurability (Folland §2.5 Thm. 2.39; Cohn §5.2).
+-/
 theorem integral_completion_prod_real {μ : Measure α} {ν : Measure β} [SFinite ν]
     {f : α × β → ℝ} (hf : NullMeasurable f (μ.prod ν))
     (hint : Integrable (α := NullMeasurableSpace (α × β) (μ.prod ν)) f (μ.prod ν).completion) :
@@ -802,7 +833,7 @@ theorem integral_completion_prod_real {μ : Measure α} {ν : Measure β} [SFini
 
 end CompletedFubini
 
-/-! ## Layer 3: Vitali–Hahn–Saks theorem and σ-finite Dunford–Pettis compactness -/
+/-! ## Layer 3: Vitali–Hahn–Saks theorem and general-measure Dunford–Pettis compactness -/
 
 /-! ### §3.1 Completeness and the Baire property of the space of measured sets -/
 
@@ -810,9 +841,7 @@ section MeasuredSetsComplete
 
 variable {α E 𝕜 : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [RCLike 𝕜]
 
-/-- **Fast-Cauchy Borel–Cantelli convergence in symmetric difference.** If `(s_k)` in
-`TauCeti.FiniteMeasuredSets μ` satisfies `∑' k, edist (s k) (s (k + 1)) ≠ ∞`, then `limsup` lies
-in `TauCeti.FiniteMeasuredSets μ` and is the limit of `s`. -/
+/-- Fast-Cauchy Borel–Cantelli convergence to `limsup` in `TauCeti.FiniteMeasuredSets μ`. -/
 theorem exists_tendsto_finiteMeasuredSets_of_tsum_edist_ne_top {μ : Measure α}
     (s : ℕ → TauCeti.FiniteMeasuredSets μ)
     (hsum : (∑' k, edist (s k) (s (k + 1))) ≠ ∞) :
@@ -820,25 +849,24 @@ theorem exists_tendsto_finiteMeasuredSets_of_tsum_edist_ne_top {μ : Measure α}
       Tendsto s atTop (𝓝 t) := by
   sorry
 
-/-- For a finite measure `μ`, `MeasuredSets μ` and its `SeparationQuotient` are complete. -/
+/-- Completeness of `MeasuredSets μ` and its quotient (Dunford–Schwartz III.7.1; Bogachev I Thm.
+1.12.6). -/
 theorem completeSpace_measuredSets (μ : Measure α) [IsFiniteMeasure μ] :
     CompleteSpace (MeasuredSets μ) ∧ CompleteSpace (SeparationQuotient (MeasuredSets μ)) := by
   sorry
 
-/-- For a finite measure `μ`, `MeasuredSets μ` and its `SeparationQuotient` are Baire spaces. -/
+/-- Baire property of `MeasuredSets μ` and its `SeparationQuotient`. -/
 theorem baireSpace_measuredSets (μ : Measure α) [IsFiniteMeasure μ] :
     BaireSpace (MeasuredSets μ) ∧ BaireSpace (SeparationQuotient (MeasuredSets μ)) := by
   sorry
 
-/-- For an arbitrary measure `μ`, `TauCeti.FiniteMeasuredSets μ` and its `SeparationQuotient` are
-complete. -/
+/-- Completeness of `TauCeti.FiniteMeasuredSets μ` and its `SeparationQuotient`. -/
 theorem completeSpace_finiteMeasuredSets (μ : Measure α) :
     CompleteSpace (TauCeti.FiniteMeasuredSets μ) ∧
       CompleteSpace (SeparationQuotient (TauCeti.FiniteMeasuredSets μ)) := by
   sorry
 
-/-- Every normed-group-valued vector measure satisfying `ε`–`δ` absolute continuity with respect to
-a finite measure `lam` is uniformly continuous on `MeasuredSets lam`. -/
+/-- Uniform continuity on `MeasuredSets lam` of an `ε`–`δ` AC vector measure. -/
 theorem uniformContinuous_vectorMeasure_measuredSets {lam : Measure α} [IsFiniteMeasure lam]
     (ν : VectorMeasure α E)
     (hν : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧
@@ -846,8 +874,7 @@ theorem uniformContinuous_vectorMeasure_measuredSets {lam : Measure α} [IsFinit
     UniformContinuous (fun s : MeasuredSets lam ↦ ν (s : Set α)) := by
   sorry
 
-/-- Every scalar vector measure absolutely continuous with respect to a finite measure `lam` is
-uniformly continuous on `MeasuredSets lam`. -/
+/-- Uniform continuity on `MeasuredSets lam` of an AC scalar vector measure. -/
 theorem uniformContinuous_scalarVectorMeasure_on_measuredSets {lam : Measure α}
     [IsFiniteMeasure lam] {ν : VectorMeasure α 𝕜} (hν : ν ≪ᵥ lam.toENNRealVectorMeasure) :
     UniformContinuous (fun s : MeasuredSets lam ↦ ν (s : Set α)) := by
@@ -855,39 +882,62 @@ theorem uniformContinuous_scalarVectorMeasure_on_measuredSets {lam : Measure α}
 
 end MeasuredSetsComplete
 
-/-! ### §3.2 Vitali–Hahn–Saks, Nikodým convergence, and Nikodým boundedness theorems -/
+/-! ### §3.2 Pettis, Bartle–Dunford–Schwartz, Vitali–Hahn–Saks, Nikodým, and Brooks–Jewett theorems -/
 
 section VitaliHahnSaks
 
 variable {ι α E 𝕜 : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [RCLike 𝕜]
 
-/-- A family of normed-group-valued vector measures is uniformly absolutely continuous with respect
-to `lam` when `‖μ i s‖` is uniformly small on measurable sets of small `lam`-measure. -/
+/-- Uniform `ε`–`δ` absolute continuity of a family of vector measures against `lam`. -/
 def UniformlyAbsolutelyContinuous (μ : ι → VectorMeasure α E) (lam : Measure α) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧
     ∀ i s, MeasurableSet s → lam s ≤ δ → ‖μ i s‖ ≤ ε
 
-/-- A finite dominating measure constructed from the variations of a sequence of vector measures. -/
+/-- Finite dominating measure from variations of a sequence of vector measures. -/
 def controlMeasure (μ : ℕ → VectorMeasure α E) : Measure α :=
   Measure.sum fun n : ℕ ↦
     (((2 : ℝ≥0∞) ^ (n + 1) * (1 + (μ n).variation Set.univ))⁻¹) • (μ n).variation
 
-/-- The control measure of any sequence of finite-variation vector measures is finite. -/
+/-- Finitely additive set function vanishing on pairwise disjoint sequences (Diestel–Uhl I.4). -/
+structure IsStronglyAdditive (μ : Set α → E) : Prop where
+  /-- `μ ∅ = 0`. -/
+  map_empty : μ ∅ = 0
+  /-- Finite additivity on disjoint measurable sets. -/
+  map_union : ∀ ⦃s t : Set α⦄, MeasurableSet s → MeasurableSet t → Disjoint s t →
+    μ (s ∪ t) = μ s + μ t
+  /-- Values on pairwise disjoint measurable sequences tend to `0`. -/
+  tendsto_disjoint : ∀ s : ℕ → Set α, (∀ k, MeasurableSet (s k)) → Pairwise (Disjoint on s) →
+    Tendsto (fun k ↦ μ (s k)) atTop (𝓝 0)
+
+/-- `controlMeasure μ` is finite. -/
 theorem isFiniteMeasure_controlMeasure (μ : ℕ → VectorMeasure α E)
     [∀ n, IsFiniteMeasure (μ n).variation] :
     IsFiniteMeasure (controlMeasure μ) := by
   sorry
 
-/-- `controlMeasure μ` dominates every `(μ n).variation` and is absolutely continuous with respect
-to `lam` whenever every `(μ n).variation` is. -/
+/-- `controlMeasure μ` dominates each `(μ n).variation` and preserves `≪ lam`. -/
 theorem absolutelyContinuous_controlMeasure (μ : ℕ → VectorMeasure α E)
     [∀ n, IsFiniteMeasure (μ n).variation] (lam : Measure α) :
     (∀ n, (μ n).variation ≪ controlMeasure μ) ∧
       ((∀ n, (μ n).variation ≪ lam) → controlMeasure μ ≪ lam) := by
   sorry
 
-/-- **Vitali–Hahn–Saks theorem on a finite reference measure** (Baire-category core on
-`MeasuredSets lam`). -/
+/-- Pettis's theorem: `μ ≪ᵥ lam` iff `ε`–`δ` AC (Diestel–Uhl I.2 Thm. 1). -/
+theorem vectorMeasure_absolutelyContinuous_iff_forall_exists_norm_le
+    {μ : VectorMeasure α E} {lam : Measure α} :
+    μ ≪ᵥ lam.toENNRealVectorMeasure ↔
+      ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧
+        ∀ s, MeasurableSet s → lam s ≤ δ → ‖μ s‖ ≤ ε := by
+  sorry
+
+/-- Bartle–Dunford–Schwartz finite control measure `lam ≤ μ.semivariation` (Diestel–Uhl I.2 Cor. 6).
+-/
+theorem exists_controlMeasure [NormedSpace ℝ E] (μ : VectorMeasure α E) :
+    ∃ lam : Measure α, IsFiniteMeasure lam ∧ μ ≪ᵥ lam.toENNRealVectorMeasure ∧
+      ∀ s, MeasurableSet s → lam s ≤ μ.semivariation s := by
+  sorry
+
+/-- Vitali–Hahn–Saks Baire-category core on finite `lam`. -/
 theorem uniformlyAbsolutelyContinuous_of_forall_cauchySeq_of_isFiniteMeasure
     {lam : Measure α} [IsFiniteMeasure lam] {μ : ℕ → VectorMeasure α E}
     (hac : ∀ n, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧
@@ -896,20 +946,16 @@ theorem uniformlyAbsolutelyContinuous_of_forall_cauchySeq_of_isFiniteMeasure
     UniformlyAbsolutelyContinuous μ lam := by
   sorry
 
-/-- **Banach-valued Vitali–Hahn–Saks theorem** for an arbitrary reference measure `lam` and a
-sequence of finite-variation vector measures. -/
-theorem uniformlyAbsolutelyContinuous_of_forall_cauchySeq {lam : Measure α}
-    {μ : ℕ → VectorMeasure α E} [∀ n, IsFiniteMeasure (μ n).variation]
-    (hac : ∀ n, (μ n).variation ≪ lam)
+/-- Banach Vitali–Hahn–Saks theorem without finite variation (Diestel–Uhl I.4). -/
+theorem uniformlyAbsolutelyContinuous_of_forall_cauchySeq [NormedSpace ℝ E] {lam : Measure α}
+    {μ : ℕ → VectorMeasure α E}
+    (hac : ∀ n, μ n ≪ᵥ lam.toENNRealVectorMeasure)
     (hcauchy : ∀ s, MeasurableSet s → CauchySeq (fun n ↦ μ n s)) :
     UniformlyAbsolutelyContinuous μ lam := by
   sorry
 
-/-- **Banach-valued Nikodým convergence theorem.** A setwise Cauchy sequence of finite-variation
-vector measures into a complete normed group `E` converges setwise to a countably additive vector
-measure with uniform countable additivity along `F k ↓ ∅`. -/
-theorem nikodym_convergence_banach [CompleteSpace E] {μ : ℕ → VectorMeasure α E}
-    [∀ n, IsFiniteMeasure (μ n).variation]
+/-- Banach Nikodým convergence with uniform countable additivity (Diestel–Uhl I.4). -/
+theorem nikodym_convergence_banach [NormedSpace ℝ E] [CompleteSpace E] {μ : ℕ → VectorMeasure α E}
     (hcauchy : ∀ s, MeasurableSet s → CauchySeq (fun n ↦ μ n s)) :
     ∃ ν : VectorMeasure α E,
       (∀ s, MeasurableSet s → Tendsto (fun n ↦ μ n s) atTop (𝓝 (ν s))) ∧
@@ -917,17 +963,27 @@ theorem nikodym_convergence_banach [CompleteSpace E] {μ : ℕ → VectorMeasure
         Tendsto (fun k ↦ ⨆ n : ℕ, ‖μ n (F k)‖) atTop (𝓝 0)) := by
   sorry
 
-/-- Uniform absolute continuity of scalar vector measures is equivalent to uniform absolute
-continuity of their variation measures. -/
+/-- Banach Nikodým boundedness in semivariation (Diestel–Uhl I.3 Thm. 1). -/
+theorem nikodym_boundedness_banach [NormedSpace ℝ E] {μ : ι → VectorMeasure α E}
+    (hbdd : ∀ s, MeasurableSet s → ∃ M : ℝ, ∀ i, ‖μ i s‖ ≤ M) :
+    ∃ C : ℝ≥0∞, C < ∞ ∧ ∀ i, (μ i).semivariation Set.univ ≤ C := by
+  sorry
+
+/-- Brooks–Jewett theorem for setwise Cauchy strongly additive sequences (Diestel–Uhl I.4). -/
+theorem brooks_jewett {μ : ℕ → Set α → E} (hsa : ∀ n, IsStronglyAdditive (μ n))
+    (hcauchy : ∀ s, MeasurableSet s → CauchySeq (fun n ↦ μ n s))
+    {s : ℕ → Set α} (hsm : ∀ k, MeasurableSet (s k)) (hdisj : Pairwise (Disjoint on s)) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ k ≥ N, ∀ n : ℕ, ‖μ n (s k)‖ ≤ ε := by
+  sorry
+
+/-- Uniform AC of scalar vector measures iff uniform AC of their variations. -/
 theorem uniformlyAbsolutelyContinuous_iff_variation {μ : ι → VectorMeasure α 𝕜} {lam : Measure α} :
     UniformlyAbsolutelyContinuous μ lam ↔
       ∀ ε : ℝ≥0∞, 0 < ε → ∃ δ : ℝ≥0∞, 0 < δ ∧
         ∀ i s, MeasurableSet s → lam s ≤ δ → (μ i).variation s ≤ ε := by
   sorry
 
-/-- **Vitali–Hahn–Saks theorem for scalar measures** (Dellacherie–Meyer II.23; Dunford–Schwartz
-III.7.2): a setwise convergent sequence of scalar measures dominated by `lam` is uniformly
-absolutely continuous and converges setwise to a scalar measure dominated by `lam`. -/
+/-- Scalar Vitali–Hahn–Saks theorem (D&M A II.23; Dunford–Schwartz III.7.2). -/
 theorem vitaliHahnSaks {μ : ℕ → VectorMeasure α 𝕜} {lam : Measure α}
     (hac : ∀ n, μ n ≪ᵥ lam.toENNRealVectorMeasure)
     (hconv : ∀ s, MeasurableSet s → ∃ L : 𝕜, Tendsto (fun n ↦ μ n s) atTop (𝓝 L)) :
@@ -936,16 +992,14 @@ theorem vitaliHahnSaks {μ : ℕ → VectorMeasure α 𝕜} {lam : Measure α}
         ∀ s, MeasurableSet s → Tendsto (fun n ↦ μ n s) atTop (𝓝 (ν s)) := by
   sorry
 
-/-- **Nikodým convergence theorem for scalar measures.** Every setwise convergent sequence of
-scalar vector measures converges setwise to a countably additive scalar vector measure. -/
+/-- Scalar Nikodým convergence theorem (Dunford–Schwartz III.7.4). -/
 theorem nikodym_convergence {μ : ℕ → VectorMeasure α 𝕜}
     (hconv : ∀ s, MeasurableSet s → ∃ L : 𝕜, Tendsto (fun n ↦ μ n s) atTop (𝓝 L)) :
     ∃ ν : VectorMeasure α 𝕜,
       ∀ s, MeasurableSet s → Tendsto (fun n ↦ μ n s) atTop (𝓝 (ν s)) := by
   sorry
 
-/-- **Uniform countable additivity** along decreasing sequences of measurable sets with empty
-intersection, for a setwise convergent sequence of scalar vector measures. -/
+/-- Uniform countable additivity along `F k ↓ ∅`. -/
 theorem tendsto_iSup_norm_of_antitone_empty {μ : ℕ → VectorMeasure α 𝕜}
     (hconv : ∀ s, MeasurableSet s → ∃ L : 𝕜, Tendsto (fun n ↦ μ n s) atTop (𝓝 L))
     {F : ℕ → Set α} (hFm : ∀ k, MeasurableSet (F k)) (hanti : Antitone F)
@@ -953,8 +1007,7 @@ theorem tendsto_iSup_norm_of_antitone_empty {μ : ℕ → VectorMeasure α 𝕜}
     Tendsto (fun k ↦ ⨆ n : ℕ, ‖μ n (F k)‖) atTop (𝓝 0) := by
   sorry
 
-/-- **Nikodým boundedness theorem** (Dunford–Schwartz IV.9.8). An indexed family of scalar vector
-measures bounded on every measurable set is uniformly bounded in total variation. -/
+/-- Scalar Nikodým boundedness in total variation (Dunford–Schwartz IV.9.8). -/
 theorem nikodym_boundedness {μ : ι → VectorMeasure α 𝕜}
     (hbdd : ∀ s, MeasurableSet s → ∃ M : ℝ, ∀ i, ‖μ i s‖ ≤ M) :
     ∃ C : ℝ≥0∞, C < ∞ ∧ ∀ i, (μ i).variation Set.univ ≤ C := by
@@ -962,46 +1015,39 @@ theorem nikodym_boundedness {μ : ι → VectorMeasure α 𝕜}
 
 end VitaliHahnSaks
 
-/-! ### §3.3 Tail tightness in `L¹` and the σ-finite Dunford–Pettis theorem -/
+/-! ### §3.3 Tail tightness in `L¹` and the general Dunford–Pettis theorem -/
 
 section SigmaFiniteDunfordPettis
 
 variable {α 𝕜 : Type*} [MeasurableSpace α] [RCLike 𝕜]
 
-/-- A subset `A` of scalar `L¹(μ)` is uniformly tight outside sets of finite measure when for every
-`ε > 0` there is a measurable set `s` with `μ s < ∞` outside which every `f ∈ A` has `L¹`-norm at
-most `ε`. -/
+/-- Uniform `L¹` tightness of `A` outside finite-`μ`-measure sets. -/
 def HasUniformFiniteMeasureTails {μ : Measure α} (A : Set (Lp 𝕜 1 μ)) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ s : Set α, MeasurableSet s ∧ μ s < ∞ ∧
     ∀ f ∈ A, ∫ x in sᶜ, ‖(f : α → 𝕜) x‖ ∂μ ≤ ε
 
-/-- On a finite measure space, every subset of `L¹(μ)` has uniform finite-measure tails. -/
+/-- Every subset of `L¹(μ)` has uniform finite-measure tails when `μ` is finite. -/
 theorem hasUniformFiniteMeasureTails_of_isFiniteMeasure {μ : Measure α} [IsFiniteMeasure μ]
     (A : Set (Lp 𝕜 1 μ)) : HasUniformFiniteMeasureTails A := by
   sorry
 
-/-- On a σ-finite measure space, for a uniformly integrable family `A ⊆ L¹(μ)`, uniform
-finite-measure tails are equivalent to uniform tail decay along `spanningSets μ`. -/
+/-- Equivalence of tail tightness with decay along `spanningSets μ` under `UnifIntegrable`. -/
 theorem hasUniformFiniteMeasureTails_iff_spanningSets {μ : Measure α} [SigmaFinite μ]
     {A : Set (Lp 𝕜 1 μ)} (hui : UnifIntegrable (fun f : A ↦ (f : α → 𝕜)) 1 μ) :
     HasUniformFiniteMeasureTails A ↔
       ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, ∀ f ∈ A, ∫ x in (spanningSets μ n)ᶜ, ‖(f : α → 𝕜) x‖ ∂μ ≤ ε := by
   sorry
 
-/-- **General Dunford–Pettis theorem** (Dellacherie–Meyer II.25; Dunford–Schwartz IV.8.9). For an
-arbitrary measure `μ`, `A ⊆ L¹(μ)` is relatively weakly compact iff it is `UniformIntegrable` and
-satisfies `HasUniformFiniteMeasureTails`. -/
+/-- General Dunford–Pettis compactness criterion in `L¹(μ)` (D&M A II.25; Dunford–Schwartz IV.8.9).
+-/
 theorem isCompact_closure_toWeakSpace_iff_uniformIntegrable_and_tails {μ : Measure α}
     (A : Set (Lp 𝕜 1 μ)) :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) ↔
       UniformIntegrable (fun f : A ↦ (f : α → 𝕜)) 1 μ ∧ HasUniformFiniteMeasureTails A := by
   sorry
 
-/-- **σ-finite Dunford–Pettis theorem (classical `ε`–`δ` form).** A subset `A ⊆ L¹(μ)` is relatively
-weakly compact iff it is norm bounded, has uniformly absolutely continuous integrals, and has
-uniform finite-measure tails. -/
-theorem isCompact_closure_toWeakSpace_iff_classical_sigmaFinite {μ : Measure α} [SigmaFinite μ]
-    (A : Set (Lp 𝕜 1 μ)) :
+/-- Classical `ε`–`δ` Dunford–Pettis criterion in `L¹(μ)` (Bogachev I Thm. 4.7.18). -/
+theorem isCompact_closure_toWeakSpace_iff_classical {μ : Measure α} (A : Set (Lp 𝕜 1 μ)) :
     IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A)) ↔
       IsBounded A ∧
       (∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ f ∈ A, ∀ s, MeasurableSet s →
@@ -1011,15 +1057,13 @@ theorem isCompact_closure_toWeakSpace_iff_classical_sigmaFinite {μ : Measure α
 
 end SigmaFiniteDunfordPettis
 
-/-! ### §3.4 Weak sequential completeness of `L¹` and weak compactness of measure families -/
+/-! ### §3.4 Weak sequential completeness of `L¹`, weak-to-strong convergence, and measure families -/
 
 section WeakSequentialCompleteness
 
 variable {α 𝕜 : Type*} [MeasurableSpace α] [RCLike 𝕜]
 
-/-- **Weak sequential completeness of `L¹(μ)` for an arbitrary measure `μ`** (Dunford–Schwartz
-IV.8.6; Bogachev Vol. I, Theorem 4.7.18), generalizing Tau Ceti's finite-measure
-`MeasureTheory.Lp.exists_tendsto_toWeakSpace_of_forall_cauchySeq`. -/
+/-- Weak sequential completeness of `L¹(μ)` (Dunford–Schwartz IV.8.6; Bogachev I Thm. 4.7.18). -/
 theorem exists_tendsto_toWeakSpace_of_forall_cauchySeq_general {μ : Measure α}
     {u : ℕ → Lp 𝕜 1 μ}
     (hu : ∀ φ : StrongDual 𝕜 (Lp 𝕜 1 μ), CauchySeq fun n ↦ φ (u n)) :
@@ -1027,31 +1071,37 @@ theorem exists_tendsto_toWeakSpace_of_forall_cauchySeq_general {μ : Measure α}
       (𝓝 (toWeakSpace 𝕜 (Lp 𝕜 1 μ) f)) := by
   sorry
 
-/-- **Setwise-Cauchy characterization of weak convergence in `L¹(μ)` for σ-finite `μ`**
-(Dunford–Schwartz IV.8.9–11; Bogachev Vol. I, Theorem 4.7.20): a sequence in `L¹(μ)` converges
-weakly iff its set integrals form a Cauchy sequence on every measurable set. -/
-theorem exists_tendsto_toWeakSpace_iff_forall_cauchySeq_setIntegral_of_sigmaFinite
-    {μ : Measure α} [SigmaFinite μ] {u : ℕ → Lp 𝕜 1 μ} :
+/-- Weak convergence in `L¹(μ)` iff set integrals are Cauchy on all measurable sets (Bogachev I Thm.
+4.7.20). -/
+theorem exists_tendsto_toWeakSpace_iff_forall_cauchySeq_setIntegral {μ : Measure α}
+    {u : ℕ → Lp 𝕜 1 μ} :
     (∃ f : Lp 𝕜 1 μ, Tendsto (fun n ↦ toWeakSpace 𝕜 (Lp 𝕜 1 μ) (u n)) atTop
       (𝓝 (toWeakSpace 𝕜 (Lp 𝕜 1 μ) f))) ↔
       ∀ s : Set α, MeasurableSet s → CauchySeq (fun n ↦ ∫ x in s, (u n : α → 𝕜) x ∂μ) := by
   sorry
 
-/-- **Setwise characterization of weak convergence to a given limit in `L¹(μ)` for σ-finite `μ`.**
-A sequence in `L¹(μ)` converges weakly to `f` iff it is norm bounded and its set integrals converge
-to those of `f` on every measurable set. -/
-theorem tendsto_toWeakSpace_iff_forall_tendsto_setIntegral {μ : Measure α} [SigmaFinite μ]
+/-- Weak convergence to `f` in `L¹(μ)` iff set integrals converge to those of `f`. -/
+theorem tendsto_toWeakSpace_iff_forall_tendsto_setIntegral {μ : Measure α}
     {u : ℕ → Lp 𝕜 1 μ} {f : Lp 𝕜 1 μ} :
     Tendsto (fun n ↦ toWeakSpace 𝕜 (Lp 𝕜 1 μ) (u n)) atTop (𝓝 (toWeakSpace 𝕜 (Lp 𝕜 1 μ) f)) ↔
-      IsBounded (Set.range u) ∧
-        ∀ s, MeasurableSet s →
-          Tendsto (fun n ↦ ∫ x in s, (u n : α → 𝕜) x ∂μ) atTop
-            (𝓝 (∫ x in s, (f : α → 𝕜) x ∂μ)) := by
+      ∀ s, MeasurableSet s →
+        Tendsto (fun n ↦ ∫ x in s, (u n : α → 𝕜) x ∂μ) atTop
+          (𝓝 (∫ x in s, (f : α → 𝕜) x ∂μ)) := by
   sorry
 
-/-- **Dunford–Pettis compactness for `L¹`-density measures.** Radon–Nikodym densities of `F` are
-relatively weakly compact in `L¹(μ)` iff `F` is uniformly bounded in variation, uniformly
-absolutely continuous with respect to `μ`, and uniformly tight outside finite-measure sets. -/
+/-- Weak `L¹` convergence plus `f ≤ liminf u n` a.e. on `A` gives `L¹(A)` convergence (D&M A II.26).
+-/
+theorem tendsto_setIntegral_abs_sub_of_tendsto_toWeakSpace_of_le_liminf {μ : Measure α}
+    {u : ℕ → Lp ℝ 1 μ} {f : Lp ℝ 1 μ}
+    (hweak : Tendsto (fun n ↦ toWeakSpace ℝ (Lp ℝ 1 μ) (u n)) atTop
+      (𝓝 (toWeakSpace ℝ (Lp ℝ 1 μ) f)))
+    {A : Set α} (hA : MeasurableSet A)
+    (hliminf : ∀ᵐ x ∂μ.restrict A,
+      ((f : α → ℝ) x : EReal) ≤ liminf (fun n ↦ ((u n : α → ℝ) x : EReal)) atTop) :
+    Tendsto (fun n ↦ ∫ x in A, |(u n : α → ℝ) x - (f : α → ℝ) x| ∂μ) atTop (𝓝 0) := by
+  sorry
+
+/-- Dunford–Pettis compactness for Radon–Nikodym densities of scalar vector-measure families. -/
 theorem isCompact_closure_scalarRNDeriv_iff {μ : Measure α} [SigmaFinite μ]
     {F : Set (VectorMeasure α 𝕜)}
     (hF : ∀ ν ∈ F, ν ≪ᵥ μ.toENNRealVectorMeasure) :
@@ -1068,27 +1118,19 @@ theorem isCompact_closure_scalarRNDeriv_iff {μ : Measure α} [SigmaFinite μ]
 
 end WeakSequentialCompleteness
 
-/-! ## Layer 4: Regular conditional probabilities and proper disintegrations beyond standard Borel spaces -/
+/-! ## Layer 4: Liftings and regular disintegrations beyond standard Borel spaces -/
 
-/-! ### §4.1 Compact-approximable measures, Suslin Radon regularity, and positive linear liftings -/
+/-! ### §4.1 Compact-approximable measures, Suslin Radon regularity, and liftings -/
 
 section CompactApproximableAndLifting
 
-/-- A Marczewski compact class is a family of sets whose countable subfamilies with the finite
-intersection property have nonempty intersection. -/
-def IsCompactClass {Y : Type*} (K : Set (Set Y)) : Prop :=
-  ∀ F : ℕ → Set Y, (∀ n, F n ∈ K) →
-    (∀ N : Finset ℕ, (⋂ n ∈ N, F n).Nonempty) → (⋂ n, F n).Nonempty
-
-/-- A measure `ν` is compact-approximable (compact in Marczewski's sense) if it is inner regular
-on measurable sets with respect to a measurable compact class closed under finite unions and
-containing `∅`. -/
+/-- Marczewski compact-approximability via a measurable compact system (Pachl §1; Fremlin §451). -/
 def IsCompactApproximable {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) : Prop :=
-  ∃ K : Set (Set Y), IsCompactClass K ∧ ∅ ∈ K ∧ (∀ s ∈ K, MeasurableSet s) ∧
+  ∃ K : Set (Set Y), IsCompactSystem K ∧ ∅ ∈ K ∧ (∀ s ∈ K, MeasurableSet s) ∧
     (∀ s ∈ K, ∀ t ∈ K, s ∪ t ∈ K) ∧ ν.InnerRegularWRT (· ∈ K) MeasurableSet
 
-/-- A lower density for `μ` picks a `μ`-null-measurable representative of each measurable set
-compatibly with `μ`-a.e. equality, `∅`, `univ`, and binary intersections. -/
+/-- Lower density into `μ`-null-measurable sets preserving `∅`, `univ`, `=ᵐ`, and `∩` (Bogachev II
+Def. 10.5.1). -/
 structure LowerDensity {X : Type*} [MeasurableSpace X] (μ : Measure X) where
   toFun : Set X → Set X
   nullMeasurableSet : ∀ {s : Set X}, MeasurableSet s → NullMeasurableSet (toFun s) μ
@@ -1099,42 +1141,44 @@ structure LowerDensity {X : Type*} [MeasurableSpace X] (μ : Measure X) where
   map_inter : ∀ {s t : Set X}, MeasurableSet s → MeasurableSet t →
     toFun (s ∩ t) = toFun s ∩ toFun t
 
-/-- A positive linear lifting of `L∞(μ)` picks a `μ`-null-measurable representative of every
-`L∞`-class linearly, positively, and sending `1` to `1`. The `[NeZero μ]` hypothesis ensures
-`1 ≠ 0` in `L∞(μ)`. -/
-structure PositiveLinearLifting {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] [NeZero μ] where
+/-- Boolean set lifting extending `LowerDensity` with `map_union` and `map_compl` (Fremlin 341K). -/
+structure SetLifting {X : Type*} [MeasurableSpace X] (μ : Measure X) extends LowerDensity μ where
+  map_union : ∀ {s t : Set X}, MeasurableSet s → MeasurableSet t →
+    toFun (s ∪ t) = toFun s ∪ toFun t
+  map_compl : ∀ {s : Set X}, MeasurableSet s → toFun sᶜ = (toFun s)ᶜ
+
+/-- Positive linear lifting of `L∞(μ)` into `μ`-null-measurable functions (Bogachev II Def. 10.5.1).
+-/
+structure PositiveLinearLifting {X : Type*} [MeasurableSpace X] (μ : Measure X) [NeZero μ] where
   toFun : Lp ℝ ∞ μ → (X → ℝ)
   nullMeasurable : ∀ f : Lp ℝ ∞ μ, NullMeasurable (toFun f) μ
   ae_eq : ∀ f : Lp ℝ ∞ μ, toFun f =ᵐ[μ] f
-  map_one : toFun (Lp.const ∞ μ (1 : ℝ)) = fun _ ↦ (1 : ℝ)
+  map_one : toFun ((memLp_top_const (1 : ℝ)).toLp (fun _ ↦ (1 : ℝ))) = fun _ ↦ (1 : ℝ)
   map_add : ∀ f g : Lp ℝ ∞ μ, toFun (f + g) = toFun f + toFun g
   map_smul : ∀ (c : ℝ) (f : Lp ℝ ∞ μ), toFun (c • f) = c • toFun f
   nonneg : ∀ f : Lp ℝ ∞ μ, (0 : Lp ℝ ∞ μ) ≤ f → ∀ x, 0 ≤ toFun f x
 
-/-- In a Hausdorff space, the compact subsets form a Marczewski compact class. -/
-theorem isCompactClass_isCompact {Y : Type*} [TopologicalSpace Y] [T2Space Y] :
-    IsCompactClass {K : Set Y | IsCompact K} := by
-  sorry
+/-- Multiplicative `L∞(μ)` algebra lifting extending `PositiveLinearLifting` (Fremlin 341K). -/
+structure AlgebraLifting {X : Type*} [MeasurableSpace X] (μ : Measure X) [NeZero μ] extends
+    PositiveLinearLifting μ where
+  map_mul : ∀ f g h : Lp ℝ ∞ μ,
+    (h : X → ℝ) =ᵐ[μ] (fun x ↦ (f : X → ℝ) x * (g : X → ℝ) x) → toFun h = toFun f * toFun g
 
-/-- Every finite Radon measure (`InnerRegularCompactLTTop`) on a Hausdorff space with measurable
-open sets is compact-approximable. -/
+/-- Every finite Radon measure on a Hausdorff space is compact-approximable. -/
 theorem isCompactApproximable_of_innerRegularCompactLTTop {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
     (ν : Measure Y) [IsFiniteMeasure ν] [ν.InnerRegularCompactLTTop] :
     IsCompactApproximable ν := by
   sorry
 
-/-- **Schwartz's Radon theorem for Suslin Hausdorff spaces.** Every finite Borel measure on a
-Suslin Hausdorff space is both `InnerRegular` and `Regular`. -/
+/-- Schwartz's Suslin Radon theorem (Schwartz I.II.3 Thm. 10). -/
 theorem innerRegular_and_regular_of_analyticSet_univ {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [BorelSpace Y]
     (hY : AnalyticSet (Set.univ : Set Y)) (ν : Measure Y) [IsFiniteMeasure ν] :
     ν.InnerRegular ∧ ν.Regular := by
   sorry
 
-/-- Every finite Radon measure on a Hausdorff space with measurable open sets is concentrated on a
-countable union of pairwise disjoint compact sets. -/
+/-- Concentration of a finite Radon measure on pairwise disjoint compacta. -/
 theorem exists_pairwise_disjoint_isCompact_ae_iUnion {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
     (ν : Measure Y) [IsFiniteMeasure ν] [ν.InnerRegularCompactLTTop] :
@@ -1149,8 +1193,7 @@ theorem metrizableSpace_of_isCompact_of_analyticSet_univ {Y : Type*}
     TopologicalSpace.MetrizableSpace K := by
   sorry
 
-/-- Every finite Radon measure on a Hausdorff Borel space whose compact subsets are metrizable is
-concentrated on a σ-compact Borel `StandardBorelSpace` carrier. -/
+/-- Concentration of a finite Radon measure on a σ-compact `StandardBorelSpace` carrier. -/
 theorem exists_sigmaCompact_standardBorel_carrier_of_innerRegular {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [BorelSpace Y]
     (ν : Measure Y) [IsFiniteMeasure ν] [ν.InnerRegularCompactLTTop]
@@ -1159,15 +1202,25 @@ theorem exists_sigmaCompact_standardBorel_carrier_of_innerRegular {Y : Type*}
       StandardBorelSpace Y₀ := by
   sorry
 
-/-- Existence of a lower density on every nonzero finite measure space. -/
+/-- Existence of a lower density on nonzero σ-finite spaces. -/
 theorem exists_lowerDensity {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] [NeZero μ] : Nonempty (LowerDensity μ) := by
+    [SigmaFinite μ] [NeZero μ] : Nonempty (LowerDensity μ) := by
   sorry
 
-/-- **Positive linear lifting theorem (von Neumann–Maharam / Ionescu Tulcea).** Every nonzero finite
-measure space admits a positive linear lifting of `L∞(μ)` into `μ`-null-measurable functions. -/
+/-- Existence of a Boolean set lifting on nonzero σ-finite spaces (Fremlin 341K). -/
+theorem exists_setLifting {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [SigmaFinite μ] [NeZero μ] : Nonempty (SetLifting μ) := by
+  sorry
+
+/-- Positive linear lifting theorem (Fremlin 341K; Bogachev II Thm. 10.5.4). -/
 theorem exists_positiveLinearLifting {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] [NeZero μ] : Nonempty (PositiveLinearLifting μ) := by
+    [SigmaFinite μ] [NeZero μ] : Nonempty (PositiveLinearLifting μ) := by
+  sorry
+
+/-- von Neumann–Maharam–Ionescu Tulcea algebra lifting theorem (Fremlin 341K; Bogachev II Thm.
+10.5.4). -/
+theorem exists_algebraLifting {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [SigmaFinite μ] [NeZero μ] : Nonempty (AlgebraLifting μ) := by
   sorry
 
 end CompactApproximableAndLifting
@@ -1176,18 +1229,14 @@ end CompactApproximableAndLifting
 
 section PachlDisintegration
 
-/-- A Markov kernel `κ : Kernel (NullMeasurableSpace X ρ.fst) Y` is a Radon disintegration of `ρ`
-when every fiber `κ x` is `InnerRegular` and the pushforward of `ρ.fst.completion ⊗ₘ κ` equals `ρ`.
--/
+/-- Markov kernel on `NullMeasurableSpace X ρ.fst` with `InnerRegular` fibers disintegrating `ρ`. -/
 def IsRadonCondKernel {X Y : Type*} [MeasurableSpace X] [TopologicalSpace Y] [MeasurableSpace Y]
     (ρ : Measure (X × Y)) (κ : Kernel (NullMeasurableSpace X ρ.fst) Y) : Prop :=
   IsMarkovKernel κ ∧ (∀ x, (κ x).InnerRegular) ∧
     @Measure.map (NullMeasurableSpace X ρ.fst × Y) (X × Y) _ _ (Prod.map id id)
       (ρ.fst.completion ⊗ₘ κ) = ρ
 
-/-- **Compact Hausdorff Radon disintegration.** Every finite measure on `X × Y` with compact
-Hausdorff nonempty `Y` and Radon second marginal admits a Radon disintegration with regular fibers.
--/
+/-- Compact Hausdorff Radon disintegration with regular fibers (Pachl Thm. 2.2; Fremlin 452O). -/
 theorem exists_isRadonCondKernel_of_compactSpace {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [Nonempty Y]
     [MeasurableSpace Y] [BorelSpace Y]
@@ -1196,47 +1245,46 @@ theorem exists_isRadonCondKernel_of_compactSpace {X Y : Type*} [MeasurableSpace 
       IsRadonCondKernel ρ κ ∧ ∀ x, (κ x).Regular := by
   sorry
 
-/-- **Pachl's Radon disintegration theorem.** Every finite measure on `X × Y` with nonempty
-Hausdorff Borel `Y` and Radon second marginal admits a Radon disintegration over
-`NullMeasurableSpace X ρ.fst`. -/
+/-- Pachl's Radon disintegration theorem over a σ-finite base (Pachl Thm. 2.2; Fremlin 452O). -/
 theorem exists_isRadonCondKernel {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
-    (ρ : Measure (X × Y)) [IsFiniteMeasure ρ] [ρ.snd.InnerRegularCompactLTTop] :
+    (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
+    (hRadon : ∀ A : Set X, MeasurableSet A → ρ.fst A < ∞ →
+      (ρ.restrict (A ×ˢ Set.univ)).snd.InnerRegularCompactLTTop) :
     ∃ κ : Kernel (NullMeasurableSpace X ρ.fst) Y, IsRadonCondKernel ρ κ := by
   sorry
 
-/-- **Pachl's compact-approximable disintegration theorem** (Pachl 1978, Theorem 3.5; Fremlin
-Theorem 452I): every finite measure whose second marginal is compact-approximable admits a
-compact-approximable Markov disintegration over `NullMeasurableSpace X ρ.fst`. -/
+/-- Pachl's compact-approximable disintegration theorem (Pachl Thm. 3.5; Fremlin 452I). -/
 theorem exists_disintegration_of_isCompactApproximable {X Y : Type*}
     [MeasurableSpace X] [MeasurableSpace Y] [Nonempty Y]
-    (ρ : Measure (X × Y)) [IsFiniteMeasure ρ] (hcomp : IsCompactApproximable ρ.snd) :
+    (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
+    (hcomp : ∀ A : Set X, MeasurableSet A → ρ.fst A < ∞ →
+      IsCompactApproximable (ρ.restrict (A ×ˢ Set.univ)).snd) :
     ∃ κ : Kernel (NullMeasurableSpace X ρ.fst) Y,
       IsMarkovKernel κ ∧ (∀ x, IsCompactApproximable (κ x)) ∧
         @Measure.map (NullMeasurableSpace X ρ.fst × Y) (X × Y) _ _ (Prod.map id id)
           (ρ.fst.completion ⊗ₘ κ) = ρ := by
   sorry
 
-/-- **Complete-base Radon disintegration.** When `ρ.fst` is complete, Pachl's disintegration yields a
-`Kernel X Y` satisfying `ρ.IsCondKernel κ`. -/
+/-- Uncompleted Radon disintegration over a complete σ-finite base. -/
 theorem exists_isCondKernel_of_isComplete {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
-    (ρ : Measure (X × Y)) [IsFiniteMeasure ρ] [ρ.fst.IsComplete] [ρ.snd.InnerRegularCompactLTTop] :
+    (ρ : Measure (X × Y)) [SigmaFinite ρ.fst] [ρ.fst.IsComplete]
+    (hRadon : ∀ A : Set X, MeasurableSet A → ρ.fst A < ∞ →
+      (ρ.restrict (A ×ˢ Set.univ)).snd.InnerRegularCompactLTTop) :
     ∃ κ : Kernel X Y, IsMarkovKernel κ ∧ (∀ x, (κ x).InnerRegular) ∧ ρ.IsCondKernel κ := by
   sorry
 
-/-- **Countably generated Radon disintegration.** For countably generated Hausdorff Borel `Y`, a
-finite measure with Radon second marginal admits an uncompleted Radon Markov kernel `κ : Kernel X Y`
-satisfying `ρ.IsCondKernel κ`. -/
+/-- Uncompleted Radon disintegration into a countably generated Hausdorff Borel space. -/
 theorem exists_isCondKernel_of_countablyGenerated {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
-    [CountablyGenerated Y]
-    (ρ : Measure (X × Y)) [IsFiniteMeasure ρ] [ρ.snd.InnerRegularCompactLTTop] :
+    [CountablyGenerated Y] (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
+    (hRadon : ∀ A : Set X, MeasurableSet A → ρ.fst A < ∞ →
+      (ρ.restrict (A ×ˢ Set.univ)).snd.InnerRegularCompactLTTop) :
     ∃ κ : Kernel X Y, IsMarkovKernel κ ∧ (∀ x, (κ x).InnerRegular) ∧ ρ.IsCondKernel κ := by
   sorry
 
-/-- Almost-everywhere uniqueness of disintegration kernels into any countably generated measurable
-space. -/
+/-- Almost-everywhere uniqueness of disintegrations into a countably generated space. -/
 theorem ae_eq_of_isCondKernel_of_countablyGenerated {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] [CountablyGenerated Y]
     (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
@@ -1245,9 +1293,7 @@ theorem ae_eq_of_isCondKernel_of_countablyGenerated {X Y : Type*} [MeasurableSpa
     κ =ᵐ[ρ.fst] η := by
   sorry
 
-/-- **Uncompleted σ-finite Suslin Radon disintegration.** Every joint measure with σ-finite first
-marginal and nonempty Suslin Hausdorff Borel fiber admits a Radon Markov kernel `κ : Kernel X Y`
-with `ρ.fst ⊗ₘ κ = ρ`. -/
+/-- Uncompleted σ-finite Suslin Radon disintegration (Bogachev II Thm. 10.6.6). -/
 theorem exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ {X Y : Type*}
     [MeasurableSpace X] [TopologicalSpace Y] [T2Space Y] [Nonempty Y]
     [MeasurableSpace Y] [BorelSpace Y] (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
@@ -1255,20 +1301,20 @@ theorem exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ {X Y 
     ∃ κ : Kernel X Y, IsMarkovKernel κ ∧ (∀ x, (κ x).InnerRegular) ∧ ρ.fst ⊗ₘ κ = ρ := by
   sorry
 
-/-- Chosen uncompleted Radon Markov disintegration kernel for a joint measure `ρ` with σ-finite
-first marginal and nonempty Suslin Hausdorff fiber space `Y`. -/
+/-- Chosen uncompleted Radon Markov disintegration kernel into a Suslin Hausdorff space. -/
 def suslinCondKernel {X Y : Type*} [MeasurableSpace X] [TopologicalSpace Y] [T2Space Y]
     [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y] (ρ : Measure (X × Y)) [SigmaFinite ρ.fst]
     (hY : AnalyticSet (Set.univ : Set Y)) : Kernel X Y :=
   (exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ ρ hY).choose
 
+/-- `suslinCondKernel ρ hY` is a Markov kernel. -/
 instance instIsMarkovKernelSuslinCondKernel {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
     (ρ : Measure (X × Y)) [SigmaFinite ρ.fst] (hY : AnalyticSet (Set.univ : Set Y)) :
     IsMarkovKernel (suslinCondKernel ρ hY) :=
   (exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ ρ hY).choose_spec.1
 
-/-- Every fiber of `suslinCondKernel ρ hY` is compact-inner-regular (`InnerRegular`). -/
+/-- Every fiber of `suslinCondKernel ρ hY` is `InnerRegular`. -/
 theorem innerRegular_suslinCondKernel {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
     (ρ : Measure (X × Y)) [SigmaFinite ρ.fst] (hY : AnalyticSet (Set.univ : Set Y)) (x : X) :
@@ -1282,14 +1328,14 @@ theorem compProd_fst_suslinCondKernel {X Y : Type*} [MeasurableSpace X]
     ρ.fst ⊗ₘ suslinCondKernel ρ hY = ρ :=
   (exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ ρ hY).choose_spec.2.2
 
+/-- `suslinCondKernel ρ hY` satisfies `ρ.IsCondKernel`. -/
 instance instIsCondKernelSuslinCondKernel {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
     (ρ : Measure (X × Y)) [SigmaFinite ρ.fst] (hY : AnalyticSet (Set.univ : Set Y)) :
     ρ.IsCondKernel (suslinCondKernel ρ hY) :=
   ⟨compProd_fst_suslinCondKernel ρ hY⟩
 
-/-- Almost-everywhere uniqueness of disintegration kernels into a Suslin Hausdorff space via
-concentration on a σ-compact `StandardBorelSpace` carrier. -/
+/-- Almost-everywhere uniqueness of disintegrations into a Suslin Hausdorff space. -/
 theorem eq_suslinCondKernel_of_measure_eq_compProd {X Y : Type*} [MeasurableSpace X]
     [TopologicalSpace Y] [T2Space Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
     (ρ : Measure (X × Y)) [SigmaFinite ρ.fst] (hY : AnalyticSet (Set.univ : Set Y))
@@ -1297,9 +1343,7 @@ theorem eq_suslinCondKernel_of_measure_eq_compProd {X Y : Type*} [MeasurableSpac
     κ =ᵐ[ρ.fst] suslinCondKernel ρ hY := by
   sorry
 
-/-- **Non-uniqueness without countable generation.** On `[0, 1]` with Lebesgue measure and
-`Set.Icc (0 : ℝ) 1 → Bool`, two Markov kernels disintegrate the same product probability measure
-yet differ at every point. -/
+/-- Non-uniqueness of Markov disintegrations without countable generation. -/
 theorem exists_ne_disintegrations_of_not_countablyGenerated :
     ∃ (ρ : Measure (Set.Icc (0 : ℝ) 1 × (Set.Icc (0 : ℝ) 1 → Bool)))
       (κ₁ κ₂ : Kernel (Set.Icc (0 : ℝ) 1) (Set.Icc (0 : ℝ) 1 → Bool)),
@@ -1309,12 +1353,11 @@ theorem exists_ne_disintegrations_of_not_countablyGenerated :
 
 end PachlDisintegration
 
-/-! ### §4.3 Proper regular conditional probabilities and concentration on atoms -/
+/-! ### §4.3 Proper regular conditional probabilities, atom concentration, and counterexamples -/
 
 section ProperRegularCondProb
 
-/-- A Markov kernel `κ : @Kernel Ω Ω m mΩ` is a regular conditional probability for `μ` given a
-sub-σ-algebra `m ≤ mΩ` when `∫⁻ ω in G, κ ω A ∂μ = μ (G ∩ A)` for every `A ∈ mΩ` and `G ∈ m`. -/
+/-- Markov kernel representing a regular conditional probability given `m ≤ mΩ` (Cohn §10.4). -/
 structure IsRegularCondProb {Ω : Type*} {mΩ : MeasurableSpace Ω} (μ : Measure[mΩ] Ω)
     (m : MeasurableSpace Ω) (κ : @Kernel Ω Ω m mΩ) : Prop where
   /-- `m` is a sub-σ-algebra of `mΩ`. -/
@@ -1325,33 +1368,29 @@ structure IsRegularCondProb {Ω : Type*} {mΩ : MeasurableSpace Ω} (μ : Measur
   setLIntegral_eq : ∀ A : Set Ω, MeasurableSet[mΩ] A → ∀ G : Set Ω, MeasurableSet[m] G →
     ∫⁻ ω in G, κ ω A ∂μ = μ (G ∩ A)
 
-/-- A regular conditional probability `κ` given `m` is almost everywhere proper when outside a
-single `μ`-null set (independent of `G`), `κ ω G = G.indicator 1 ω` for every `G ∈ m`. -/
+/-- Regular conditional probability with `κ ω G = G.indicator 1 ω` for all `G ∈ m` a.e. -/
 def IsAEProperRegularCondProb {Ω : Type*} {mΩ : MeasurableSpace Ω} (μ : Measure[mΩ] Ω)
     (m : MeasurableSpace Ω) (κ : @Kernel Ω Ω m mΩ) : Prop :=
   IsRegularCondProb μ m κ ∧
     ∀ᵐ ω ∂μ, ∀ G : Set Ω, MeasurableSet[m] G →
       κ ω G = G.indicator (1 : Ω → ℝ≥0∞) ω
 
-/-- A regular conditional probability `κ` given `m` is strictly proper when `κ ω G = G.indicator 1 ω`
-for every `ω : Ω` and every `G ∈ m`. -/
+/-- Regular conditional probability with `κ ω G = G.indicator 1 ω` for all `ω` and `G ∈ m`. -/
 def IsProperRegularCondProb {Ω : Type*} {mΩ : MeasurableSpace Ω} (μ : Measure[mΩ] Ω)
     (m : MeasurableSpace Ω) (κ : @Kernel Ω Ω m mΩ) : Prop :=
   IsRegularCondProb μ m κ ∧
     ∀ ω : Ω, ∀ G : Set Ω, MeasurableSet[m] G →
       κ ω G = G.indicator (1 : Ω → ℝ≥0∞) ω
 
-/-- A Markov kernel `κ` is a regular conditional probability for `μ` given `m ≤ mΩ` iff
-`(μ.trim hm) ⊗ₘ κ` equals the diagonal pushforward of `μ`. -/
+/-- Equivalence of `IsRegularCondProb` with diagonal composition-product disintegration. -/
 theorem isRegularCondProb_iff_compProd {Ω : Type*} {m mΩ : MeasurableSpace Ω} (hm : m ≤ mΩ)
-    (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ] (κ : @Kernel Ω Ω m mΩ) [IsMarkovKernel κ] :
+    (μ : Measure[mΩ] Ω) [SigmaFinite (μ.trim hm)] (κ : @Kernel Ω Ω m mΩ) [IsMarkovKernel κ] :
     IsRegularCondProb μ m κ ↔
       @Measure.compProd Ω Ω m mΩ (μ.trim hm) κ =
         @Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ := by
   sorry
 
-/-- A Markov kernel `κ` is a regular conditional probability for `μ` given `m ≤ mΩ` iff
-`ω ↦ (κ ω).real A` is a version of `μ[A.indicator 1 | m]` for every `mΩ`-measurable set `A`. -/
+/-- Equivalence of `IsRegularCondProb` with conditional expectation of indicators for finite `μ`. -/
 theorem isRegularCondProb_iff_condExp {Ω : Type*} {m mΩ : MeasurableSpace Ω} (hm : m ≤ mΩ)
     (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ] (κ : @Kernel Ω Ω m mΩ) [IsMarkovKernel κ] :
     IsRegularCondProb μ m κ ↔
@@ -1359,94 +1398,83 @@ theorem isRegularCondProb_iff_condExp {Ω : Type*} {m mΩ : MeasurableSpace Ω} 
         (fun ω ↦ (κ ω).real A) =ᵐ[μ] μ[A.indicator (fun _ ↦ (1 : ℝ)) | m] := by
   sorry
 
-/-- On a nonempty `StandardBorelSpace`, Mathlib's `ProbabilityTheory.condExpKernel μ m` is a
-regular conditional probability for `μ` given `m ≤ mΩ`. -/
+/-- Mathlib's `condExpKernel` is a regular conditional probability. -/
 theorem isRegularCondProb_condExpKernel {Ω : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω] [Nonempty Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (hm : m ≤ mΩ) :
     IsRegularCondProb μ m (condExpKernel μ m) := by
   sorry
 
-/-- Every regular conditional probability represents conditional expectations of Bochner-integrable
-functions into any Banach space `E`. -/
+/-- Banach `condExp` representation via a regular conditional probability. -/
 theorem IsRegularCondProb.condExp_ae_eq_integral {Ω E : Type*} {m mΩ : MeasurableSpace Ω}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {μ : Measure[mΩ] Ω} [IsFiniteMeasure μ] {κ : @Kernel Ω Ω m mΩ}
-    (hκ : IsRegularCondProb μ m κ) {f : Ω → E} (hf : Integrable f μ) :
+    {μ : Measure[mΩ] Ω} {κ : @Kernel Ω Ω m mΩ}
+    (hκ : IsRegularCondProb μ m κ) [SigmaFinite (μ.trim hκ.le)] {f : Ω → E} (hf : Integrable f μ) :
     μ[f | m] =ᵐ[μ] fun ω ↦ ∫ y, f y ∂(κ ω) := by
   sorry
 
-/-- Disintegration of conditional expectations of joint `(m.prod mΩ)`-measurable integrands against
-any regular conditional probability. -/
+/-- Joint `(m.prod mΩ)`-measurable `condExp` disintegration. -/
 theorem IsRegularCondProb.condExp_joint_ae_eq_integral {Ω E : Type*} {m mΩ : MeasurableSpace Ω}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {μ : Measure[mΩ] Ω} [IsFiniteMeasure μ] {κ : @Kernel Ω Ω m mΩ}
-    (hκ : IsRegularCondProb μ m κ) {F : Ω × Ω → E}
+    {μ : Measure[mΩ] Ω} {κ : @Kernel Ω Ω m mΩ}
+    (hκ : IsRegularCondProb μ m κ) [SigmaFinite (μ.trim hκ.le)] {F : Ω × Ω → E}
     (hF_meas : @StronglyMeasurable (Ω × Ω) E _ (m.prod mΩ) F)
     (hF_int : Integrable (fun ω ↦ F (ω, ω)) μ) :
     μ[fun ω ↦ F (ω, ω) | m] =ᵐ[μ] fun ω ↦ ∫ y, F (ω, y) ∂(κ ω) := by
   sorry
 
-/-- **Simultaneous fiber constancy of proper versions.** Outside a single `μ`-null set of `ω`, an
-a.e. proper regular conditional probability pulls every `m`-measurable factor `g` out of every
-fiber integral `∫ y, g y * f y ∂(κ ω)`. -/
-theorem IsAEProperRegularCondProb.ae_integral_mul_eq_mul_integral {Ω : Type*}
-    {m mΩ : MeasurableSpace Ω} {μ : Measure[mΩ] Ω} {κ : @Kernel Ω Ω m mΩ}
+/-- Simultaneous fiber constancy of `m`-measurable scalars under an a.e. proper version. -/
+theorem IsAEProperRegularCondProb.ae_integral_mul_eq_mul_integral {Ω E : Type*}
+    {m mΩ : MeasurableSpace Ω} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ : Measure[mΩ] Ω} {κ : @Kernel Ω Ω m mΩ}
     (hκ : IsAEProperRegularCondProb μ m κ) :
-    ∀ᵐ ω ∂μ, ∀ (g : Ω → ℝ), Measurable[m] g → ∀ (f : Ω → ℝ),
-      ∫ y, g y * f y ∂(κ ω) = g ω * ∫ y, f y ∂(κ ω) := by
+    ∀ᵐ ω ∂μ, ∀ (g : Ω → ℝ), Measurable[m] g → ∀ (f : Ω → E),
+      ∫ y, g y • f y ∂(κ ω) = g ω • ∫ y, f y ∂(κ ω) := by
   sorry
 
-/-- Every strictly proper regular conditional probability is almost everywhere proper. -/
+/-- Strictly proper implies almost everywhere proper. -/
 theorem IsProperRegularCondProb.isAEProper {Ω : Type*} {m mΩ : MeasurableSpace Ω}
     {μ : Measure[mΩ] Ω} {κ : @Kernel Ω Ω m mΩ} (hκ : IsProperRegularCondProb μ m κ) :
     IsAEProperRegularCondProb μ m κ := by
   sorry
 
-/-- When `m` is generated by a countable measurable partition `E` of `Ω`, a finite measure admits
-a strictly proper regular conditional probability given `m`. -/
+/-- Strictly proper version for a countable finite-measure partition. -/
 theorem exists_isProperRegularCondProb_of_countable_partition {Ω : Type*} {mΩ : MeasurableSpace Ω}
-    (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ]
-    {E : ℕ → Set Ω} (hEm : ∀ n, MeasurableSet[mΩ] (E n)) (hEd : Pairwise (Disjoint on E))
-    (hEu : ⋃ n, E n = Set.univ) :
+    (μ : Measure[mΩ] Ω) {E : ℕ → Set Ω} (hEm : ∀ n, MeasurableSet[mΩ] (E n))
+    (hEd : Pairwise (Disjoint on E)) (hEu : ⋃ n, E n = Set.univ) (hEfin : ∀ n, μ (E n) < ∞) :
     let m : MeasurableSpace Ω := generateFrom (Set.range E)
     ∃ κ : @Kernel Ω Ω m mΩ, @IsProperRegularCondProb Ω mΩ μ m κ := by
   sorry
 
-/-- **Properness for countably generated sub-σ-algebras** (Cohn Theorem 10.4.8). Every regular
-conditional probability given a countably generated sub-σ-algebra `m ≤ mΩ` is almost everywhere
-proper. -/
+/-- Regular conditional probabilities given countably generated `m` are a.e. proper (Cohn §10.4;
+Blackwell–Ryll-Nardzewski). -/
 theorem isAEProperRegularCondProb_of_countablyGenerated {Ω : Type*} {m mΩ : MeasurableSpace Ω}
     [hm_cg : @CountablyGenerated Ω m]
-    (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ] {κ : @Kernel Ω Ω m mΩ}
-    (hκ : IsRegularCondProb μ m κ) :
+    (μ : Measure[mΩ] Ω) {κ : @Kernel Ω Ω m mΩ} (hκ : IsRegularCondProb μ m κ) :
     IsAEProperRegularCondProb μ m κ := by
   sorry
 
-/-- **Concentration on atoms.** For a countably generated sub-σ-algebra `m ≤ mΩ`, a regular
-conditional probability is a.e. proper iff `κ ω (@measurableAtom Ω m ω) = 1` for `μ`-a.e. `ω`. -/
+/-- Almost-everywhere properness iff concentration on `m`-atoms. -/
 theorem isAEProperRegularCondProb_iff_ae_measurableAtom {Ω : Type*} {m mΩ : MeasurableSpace Ω}
     [hm_cg : @CountablyGenerated Ω m]
-    (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ] (κ : @Kernel Ω Ω m mΩ) :
+    (μ : Measure[mΩ] Ω) (κ : @Kernel Ω Ω m mΩ) :
     IsAEProperRegularCondProb μ m κ ↔
       IsRegularCondProb μ m κ ∧ ∀ᵐ ω ∂μ, κ ω (@measurableAtom Ω m ω) = 1 := by
   sorry
 
-/-- **Existence and uniqueness of uncompleted Radon regular conditional probabilities on Suslin
-Hausdorff spaces** for any sub-σ-algebra `m ≤ mΩ` (a.e. proper whenever `m` is countably
-generated). -/
+/-- Existence and uniqueness of uncompleted Radon regular conditional probabilities on Suslin
+spaces. -/
 theorem exists_isRegularCondProb_of_analyticSet_univ {Ω : Type*}
     [TopologicalSpace Ω] [T2Space Ω] [Nonempty Ω] [mΩ : MeasurableSpace Ω] [BorelSpace Ω]
-    (hΩ : AnalyticSet (Set.univ : Set Ω)) (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ]
-    {m : MeasurableSpace Ω} (hm : m ≤ mΩ) :
+    (hΩ : AnalyticSet (Set.univ : Set Ω)) (μ : Measure[mΩ] Ω)
+    {m : MeasurableSpace Ω} (hm : m ≤ mΩ) [SigmaFinite (μ.trim hm)] :
     ∃ κ : @Kernel Ω Ω m mΩ,
       @IsRegularCondProb Ω mΩ μ m κ ∧ (∀ ω, @Measure.InnerRegular Ω mΩ _ (κ ω)) ∧
       ∀ κ' : @Kernel Ω Ω m mΩ, @IsRegularCondProb Ω mΩ μ m κ' →
         (fun ω ↦ κ' ω) =ᵐ[μ.trim hm] (fun ω ↦ κ ω) := by
   sorry
 
-/-- Existence of an a.e. proper Radon regular conditional probability on a countably generated
-Hausdorff Borel space with finite Radon measure, given any countably generated `m ≤ mΩ`. -/
+/-- A.e. proper Radon regular conditional probability on countably generated Hausdorff spaces. -/
 theorem exists_isAEProperRegularCondProb_of_innerRegular {Ω : Type*}
     [TopologicalSpace Ω] [T2Space Ω] [Nonempty Ω] [mΩ : MeasurableSpace Ω] [BorelSpace Ω]
     [CountablyGenerated Ω] (μ : Measure[mΩ] Ω) [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
@@ -1455,20 +1483,17 @@ theorem exists_isAEProperRegularCondProb_of_innerRegular {Ω : Type*}
       (∀ ω, @Measure.InnerRegular Ω mΩ _ (κ ω)) ∧ @IsAEProperRegularCondProb Ω mΩ μ m κ := by
   sorry
 
-/-- **Fiber concentration.** If `X : Ω → α` is measurable into a countably generated space with
-measurable singletons and `κ` disintegrates `μ.map (fun ω ↦ (X ω, ω))`, then `κ x (X ⁻¹' {x}) = 1`
-for `μ.map X`-a.e. `x`. -/
+/-- Fiber concentration `κ x (X ⁻¹' {x}) = 1` a.e. for countably generated codomains. -/
 theorem ae_condKernel_preimage_singleton_eq_one {Ω α : Type*}
     [MeasurableSpace Ω] [MeasurableSpace α] [CountablyGenerated α] [MeasurableSingletonClass α]
-    {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → α} (hX : Measurable X)
+    {μ : Measure Ω} {X : Ω → α} (hX : Measurable X) [SFinite (μ.map X)]
     {κ : Kernel α Ω} [IsMarkovKernel κ]
     (hκ : (μ.map X) ⊗ₘ κ = μ.map fun ω ↦ (X ω, ω)) :
     ∀ᵐ x ∂μ.map X, κ x (X ⁻¹' {x}) = 1 := by
   sorry
 
-/-- **Failure of properness without countable generation** (Blackwell–Ryll-Nardzewski / Cohn §10.4).
-On `[0, 1]` with Lebesgue measure and the countable-cocountable sub-σ-algebra, no regular
-conditional probability is almost everywhere proper. -/
+/-- Failure of properness for the countable-cocountable σ-algebra (Blackwell–Ryll-Nardzewski; Cohn
+§10.4). -/
 theorem not_exists_isAEProperRegularCondProb_countableCocountable :
     let mCC : MeasurableSpace (Set.Icc (0 : ℝ) 1) :=
       { MeasurableSet' := fun s ↦ s.Countable ∨ sᶜ.Countable
@@ -1486,37 +1511,55 @@ theorem not_exists_isAEProperRegularCondProb_countableCocountable :
       IsAEProperRegularCondProb μ mCC κ := by
   sorry
 
+/-- Dieudonné–Doob non-existence counterexample (Dieudonné; Bogachev II Ex. 10.4.19). -/
+theorem exists_not_exists_isRegularCondProb :
+    ∃ (mΩ m : MeasurableSpace (Set.Icc (0 : ℝ) 1)) (μ : Measure[mΩ] (Set.Icc (0 : ℝ) 1)),
+      m ≤ mΩ ∧ @CountablyGenerated (Set.Icc (0 : ℝ) 1) m ∧ IsProbabilityMeasure μ ∧
+        ¬ ∃ κ : @Kernel (Set.Icc (0 : ℝ) 1) (Set.Icc (0 : ℝ) 1) m mΩ,
+          @IsRegularCondProb (Set.Icc (0 : ℝ) 1) mΩ μ m κ := by
+  sorry
+
 end ProperRegularCondProb
 
 /-! ### §4.4 Conditional distributions on Radon and Suslin spaces -/
 
 section RadonAndSuslinCondDistrib
 
-/-- Chosen uncompleted Radon conditional distribution kernel of `Y` given `X` into a nonempty Suslin
-Hausdorff Borel space `β`. -/
+/-- Chosen uncompleted Radon conditional distribution into a Suslin Hausdorff space. -/
 def suslinCondDistrib {Ω α β : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [TopologicalSpace β] [T2Space β] [Nonempty β] [MeasurableSpace β] [BorelSpace β]
     (hβ : AnalyticSet (Set.univ : Set β)) (Y : Ω → β) (X : Ω → α)
-    (μ : Measure Ω) [IsFiniteMeasure μ] : Kernel α β :=
+    (μ : Measure Ω) [SigmaFinite (μ.map X)] : Kernel α β :=
+  haveI : SigmaFinite (μ.map fun ω ↦ (X ω, Y ω)).fst := by
+    by_cases hμ : μ = 0
+    · subst hμ; simp; infer_instance
+    · by_cases h : AEMeasurable (fun ω ↦ (X ω, Y ω)) μ
+      · have hfst : (μ.map fun ω ↦ (X ω, Y ω)).fst = μ.map X := by
+          rw [Measure.fst, AEMeasurable.map_map_of_aemeasurable measurable_fst.aemeasurable h]
+          rfl
+        rw [hfst]
+        infer_instance
+      · rw [Measure.map_of_not_aemeasurable_of_ne_zero h hμ]
+        infer_instance
   suslinCondKernel (μ.map fun ω ↦ (X ω, Y ω)) hβ
 
+/-- `suslinCondDistrib hβ Y X μ` is a Markov kernel. -/
 instance instIsMarkovKernelSuslinCondDistrib {Ω α β : Type*} [MeasurableSpace Ω]
     [MeasurableSpace α] [TopologicalSpace β] [T2Space β] [Nonempty β]
     [MeasurableSpace β] [BorelSpace β]
     (hβ : AnalyticSet (Set.univ : Set β)) (Y : Ω → β) (X : Ω → α)
-    (μ : Measure Ω) [IsFiniteMeasure μ] :
+    (μ : Measure Ω) [SigmaFinite (μ.map X)] :
     IsMarkovKernel (suslinCondDistrib hβ Y X μ) := by
-  rw [suslinCondDistrib]
+  unfold suslinCondDistrib
   infer_instance
 
-/-- **Existence and uniqueness of conditional distributions on Suslin Hausdorff spaces.**
-`suslinCondDistrib hβ Y X μ` has Radon fibers, disintegrates `(X, Y)`, and is `(μ.map X)`-a.e.
-unique among finite disintegration kernels. -/
+/-- Existence and a.e. uniqueness of Suslin Radon conditional distributions (Cohn §10.4; Bogachev II
+§10.6). -/
 theorem compProd_map_and_ae_unique_suslinCondDistrib {Ω α β : Type*} [MeasurableSpace Ω]
     [MeasurableSpace α] [TopologicalSpace β] [T2Space β] [Nonempty β]
     [MeasurableSpace β] [BorelSpace β] (hβ : AnalyticSet (Set.univ : Set β))
-    {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → α} {Y : Ω → β}
-    (hX : Measurable X) (hY : Measurable Y) :
+    {μ : Measure Ω} {X : Ω → α} {Y : Ω → β}
+    (hX : Measurable X) (hY : Measurable Y) [SigmaFinite (μ.map X)] :
     (∀ x, (suslinCondDistrib hβ Y X μ x).InnerRegular) ∧
     (μ.map X) ⊗ₘ suslinCondDistrib hβ Y X μ = (μ.map fun ω ↦ (X ω, Y ω)) ∧
     ∀ κ : Kernel α β, [IsFiniteKernel κ] →
@@ -1524,8 +1567,8 @@ theorem compProd_map_and_ae_unique_suslinCondDistrib {Ω α β : Type*} [Measura
       κ =ᵐ[μ.map X] suslinCondDistrib hβ Y X μ := by
   sorry
 
-/-- **Existence and uniqueness of Radon conditional distributions** for countably generated
-Hausdorff Borel codomains. -/
+/-- Uncompleted Radon conditional distributions into countably generated spaces (Pachl Thm. 3.5;
+Bogachev II §10.6). -/
 theorem exists_radon_condDistrib {Ω α β : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [TopologicalSpace β] [T2Space β] [Nonempty β] [MeasurableSpace β] [BorelSpace β]
     [CountablyGenerated β]
@@ -1538,8 +1581,7 @@ theorem exists_radon_condDistrib {Ω α β : Type*} [MeasurableSpace Ω] [Measur
       (μ.map X) ⊗ₘ η = (μ.map fun ω ↦ (X ω, Y ω)) → κ =ᵐ[μ.map X] η := by
   sorry
 
-/-- **Existence of Radon conditional distributions** over the completed marginal space
-`NullMeasurableSpace α (μ.map fun ω ↦ (X ω, Y ω)).fst`. -/
+/-- Radon conditional distributions over the completed marginal space. -/
 theorem exists_radon_condDistrib_complete {Ω α β : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [TopologicalSpace β] [T2Space β] [Nonempty β] [MeasurableSpace β] [BorelSpace β]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → α} {Y : Ω → β}
@@ -1548,21 +1590,19 @@ theorem exists_radon_condDistrib_complete {Ω α β : Type*} [MeasurableSpace Ω
       IsRadonCondKernel (μ.map fun ω ↦ (X ω, Y ω)) κ := by
   sorry
 
-/-- **Conditional expectation representation.** Any Markov kernel disintegrating the joint law of
-`(X, Y)` computes `μ[fun ω ↦ f (X ω, Y ω) | mα.comap X]` for Banach-integrable `f`. -/
+/-- Banach `condExp` representation from a Markov conditional distribution. -/
 theorem condExp_ae_eq_integral_of_compProd_eq {Ω α β E : Type*}
     [MeasurableSpace Ω] [mα : MeasurableSpace α] [MeasurableSpace β]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → α} {Y : Ω → β}
-    (hX : Measurable X) (hY : Measurable Y)
+    {μ : Measure Ω} {X : Ω → α} {Y : Ω → β}
+    (hX : Measurable X) (hY : Measurable Y) [SigmaFinite (μ.map X)]
     {κ : Kernel α β} [IsMarkovKernel κ]
     (hκ : (μ.map X) ⊗ₘ κ = μ.map fun ω ↦ (X ω, Y ω))
     {f : α × β → E} (hf : Integrable f (μ.map fun ω ↦ (X ω, Y ω))) :
     μ[fun ω ↦ f (X ω, Y ω) | mα.comap X] =ᵐ[μ] fun ω ↦ ∫ y, f (X ω, y) ∂κ (X ω) := by
   sorry
 
-/-- On a standard Borel Suslin Hausdorff space, `suslinCondDistrib` agrees almost everywhere with
-Mathlib's `ProbabilityTheory.condDistrib`. -/
+/-- Agreement of `suslinCondDistrib` with Mathlib's `condDistrib` on standard Borel spaces. -/
 theorem suslinCondDistrib_ae_eq_condDistrib {Ω α β : Type*}
     [MeasurableSpace Ω] [MeasurableSpace α] [TopologicalSpace β] [T2Space β] [Nonempty β]
     [MeasurableSpace β] [BorelSpace β] [StandardBorelSpace β]
@@ -1572,8 +1612,8 @@ theorem suslinCondDistrib_ae_eq_condDistrib {Ω α β : Type*}
     suslinCondDistrib hβ Y X μ =ᵐ[μ.map X] condDistrib Y X μ := by
   sorry
 
-/-- On a standard Borel Suslin Hausdorff space with σ-finite first marginal, `suslinCondKernel`
-agrees almost everywhere with Tau Ceti's `Measure.sigmaFiniteCondKernel`. -/
+/-- Agreement of `suslinCondKernel` with Tau Ceti's `sigmaFiniteCondKernel` on standard Borel
+spaces. -/
 theorem suslinCondKernel_ae_eq_sigmaFiniteCondKernel {X Y : Type*}
     [MeasurableSpace X] [TopologicalSpace Y] [T2Space Y] [Nonempty Y]
     [MeasurableSpace Y] [BorelSpace Y] [StandardBorelSpace Y]
