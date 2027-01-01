@@ -742,212 +742,71 @@ theorem coeFn_iSup_indicator_one [SFinite μ] {A : ι → Set α}
       iEssSup μ (fun i ↦ (A i).indicator (1 : α → ℝ≥0∞)) := by
   sorry
 
-open scoped Classical in
-/-- Scoped `CompleteBooleanAlgebra (α →ₘ[μ] Bool)` (measure algebra of `μ`; Fremlin 322A). -/
+/-- Scoped `CompleteBooleanAlgebra (α →ₘ[μ] Bool)` extending `instCompleteLatticeAEEqFun`
+(measure algebra of `μ`; Fremlin 321H). -/
 scoped instance instCompleteBooleanAlgebraAEEqFunBool [SFinite μ] :
     CompleteBooleanAlgebra (α →ₘ[μ] Bool) :=
-  { AEEqFun.instPartialOrder with
-    sup f g := AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f g
-    le_sup_left f g := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f g] with ω hω
-      rw [hω]
-      exact le_sup_left
-    le_sup_right f g := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f g] with ω hω
-      rw [hω]
-      exact le_sup_right
-    sup_le f g h hf hg := by
-      rw [← AEEqFun.coeFn_le] at hf hg ⊢
-      filter_upwards [hf, hg, AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f g] with
-        ω hfw hgw hω
-      rw [hω]
-      exact sup_le hfw hgw
-    inf f g := AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology f g
-    inf_le_left f g := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology f g] with ω hω
-      rw [hω]
-      exact inf_le_left
-    inf_le_right f g := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology f g] with ω hω
-      rw [hω]
-      exact inf_le_right
-    le_inf f g h hg hh := by
-      rw [← AEEqFun.coeFn_le] at hg hh ⊢
-      filter_upwards [hg, hh, AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology g h] with
-        ω hgw hhw hω
-      rw [hω]
-      exact le_inf hgw hhw
+  let _ : OrderTopology Bool := by
+    let _ : LocallyFiniteOrder Bool := LocallyFiniteOrder.ofFiniteIcc fun _ _ ↦ Set.toFinite _
+    infer_instance
+  { (instCompleteLatticeAEEqFun (μ := μ) (β := Bool)) with
     le_sup_inf f g h := by
       rw [← AEEqFun.coeFn_le]
       filter_upwards
-        [AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology
-          (AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f g)
-          (AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f h),
-         AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f g,
-         AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f h,
-         AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology g h),
-         AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology g h] with
-        ω h1 h2 h3 h4 h5
-      change ⇑(AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology
-          (AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f g)
-          (AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f h)) ω ≤
-        ⇑(AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology g h)) ω
+        [AEEqFun.coeFn_inf (f ⊔ g) (f ⊔ h),
+         AEEqFun.coeFn_sup f g,
+         AEEqFun.coeFn_sup f h,
+         AEEqFun.coeFn_sup f (g ⊓ h),
+         AEEqFun.coeFn_inf g h] with ω h1 h2 h3 h4 h5
+      change ⇑((f ⊔ g) ⊓ (f ⊔ h)) ω ≤ ⇑(f ⊔ (g ⊓ h)) ω
       rw [h1, h2, h3, h4, h5]
       exact le_sup_inf
     compl f := AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f
     sdiff f g := AEEqFun.comp₂ (· \ ·) continuous_of_discreteTopology f g
     himp f g := AEEqFun.comp₂ (· ⇨ ·) continuous_of_discreteTopology f g
-    top := AEEqFun.const α true
-    bot := AEEqFun.const α false
-    le_top f := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_const α true (μ := μ)] with ω hω
-      rw [hω]
-      exact le_top
-    bot_le f := by
-      rw [← AEEqFun.coeFn_le]
-      filter_upwards [AEEqFun.coeFn_const α false (μ := μ)] with ω hω
-      rw [hω]
-      exact bot_le
     inf_compl_le_bot f := by
       rw [← AEEqFun.coeFn_le]
       filter_upwards
-        [AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
+        [AEEqFun.coeFn_inf f (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
          AEEqFun.coeFn_comp (·ᶜ) continuous_of_discreteTopology f,
-         AEEqFun.coeFn_const α false (μ := μ)] with ω h1 h2 h3
-      change ⇑(AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f)) ω ≤
-        ⇑(AEEqFun.const α false (μ := μ)) ω
+         AEEqFun.coeFn_const α (⊥ : Bool) (μ := μ)] with ω h1 h2 h3
+      change ⇑(f ⊓ AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f) ω ≤
+        ⇑(AEEqFun.const α (⊥ : Bool) (μ := μ)) ω
       rw [h1, h2, h3]
       exact inf_compl_eq_bot.le
     top_le_sup_compl f := by
       rw [← AEEqFun.coeFn_le]
       filter_upwards
-        [AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
+        [AEEqFun.coeFn_sup f (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
          AEEqFun.coeFn_comp (·ᶜ) continuous_of_discreteTopology f,
-         AEEqFun.coeFn_const α true (μ := μ)] with ω h1 h2 h3
-      change ⇑(AEEqFun.const α true (μ := μ)) ω ≤
-        ⇑(AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f)) ω
+         AEEqFun.coeFn_const α (⊤ : Bool) (μ := μ)] with ω h1 h2 h3
+      change ⇑(AEEqFun.const α (⊤ : Bool) (μ := μ)) ω ≤
+        ⇑(f ⊔ AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f) ω
       rw [h1, h2, h3]
       exact sup_compl_eq_top.ge
     sdiff_eq f g := by
       apply AEEqFun.ext
       filter_upwards
         [AEEqFun.coeFn_comp₂ (· \ ·) continuous_of_discreteTopology f g,
-         AEEqFun.coeFn_comp₂ (· ⊓ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology g),
+         AEEqFun.coeFn_inf f (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology g),
          AEEqFun.coeFn_comp (·ᶜ) continuous_of_discreteTopology g] with ω h1 h2 h3
       change ⇑(AEEqFun.comp₂ (· \ ·) continuous_of_discreteTopology f g) ω =
-        ⇑(AEEqFun.comp₂ (· ⊓ ·) continuous_of_discreteTopology f
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology g)) ω
+        ⇑(f ⊓ AEEqFun.comp (·ᶜ) continuous_of_discreteTopology g) ω
       rw [h1, h2, h3]
       exact sdiff_eq
     himp_eq f g := by
       apply AEEqFun.ext
       filter_upwards
         [AEEqFun.coeFn_comp₂ (· ⇨ ·) continuous_of_discreteTopology f g,
-         AEEqFun.coeFn_comp₂ (· ⊔ ·) continuous_of_discreteTopology g
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
+         AEEqFun.coeFn_sup g (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f),
          AEEqFun.coeFn_comp (·ᶜ) continuous_of_discreteTopology f] with ω h1 h2 h3
       change ⇑(AEEqFun.comp₂ (· ⇨ ·) continuous_of_discreteTopology f g) ω =
-        ⇑(AEEqFun.comp₂ (· ⊔ ·) continuous_of_discreteTopology g
-          (AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f)) ω
+        ⇑(g ⊔ AEEqFun.comp (·ᶜ) continuous_of_discreteTopology f) ω
       rw [h1, h2, h3]
-      exact himp_eq
-    sSup s :=
-      let g : s → α → ℝ≥0∞ := fun f ω ↦ cond (f.1 ω) 1 0
-      AEEqFun.mk (fun ω ↦ if 0 < iEssSup μ g ω then true else false)
-        ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssSup μ g))
-          measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)
-    isLUB_sSup s := by
-      let g : s → α → ℝ≥0∞ := fun f ω ↦ cond (f.1 ω) 1 0
-      have hg : ∀ f : s, AEMeasurable (g f) μ := fun f ↦
-        (continuous_of_discreteTopology (f := fun b : Bool ↦ cond b (1 : ℝ≥0∞) 0)).measurable.comp_aemeasurable
-          f.1.aemeasurable
-      refine ⟨fun f hf ↦ ?_, fun u hu ↦ ?_⟩
-      · rw [← AEEqFun.coeFn_le]
-        filter_upwards [le_iEssSup_ae hg ⟨f, hf⟩,
-          AEEqFun.coeFn_mk (fun ω ↦ if 0 < iEssSup μ g ω then true else false)
-            ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssSup μ g))
-              measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)] with
-          ω hle hmk
-        rw [hmk]
-        cases hfw : f ω
-        · exact bot_le
-        · have hpos : 0 < iEssSup μ g ω := by
-            have : (1 : ℝ≥0∞) ≤ iEssSup μ g ω := by simpa [g, hfw] using hle
-            exact zero_lt_one.trans_le this
-          simp [hpos]
-      · rw [← AEEqFun.coeFn_le]
-        have hle_u : ∀ f : s, g f ≤ᵐ[μ] fun ω ↦ cond (u ω) 1 0 := fun f ↦ by
-          filter_upwards [(AEEqFun.coeFn_le).mpr (hu f.2)] with ω hle
-          cases hfw : f.1 ω <;> cases huw : u ω <;> simp [g, hfw, huw] at hle ⊢
-          exact absurd hle (by decide)
-        filter_upwards [iEssSup_ae_le hg hle_u,
-          AEEqFun.coeFn_mk (fun ω ↦ if 0 < iEssSup μ g ω then true else false)
-            ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssSup μ g))
-              measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)] with
-          ω hle hmk
-        rw [hmk]
-        cases huw : u ω
-        · have hnot : ¬ (0 < iEssSup μ g ω) := by
-            have h0 : iEssSup μ g ω ≤ 0 := by simpa [huw] using hle
-            exact not_lt.mpr h0
-          simp [hnot]
-        · exact le_top
-    sInf s :=
-      let g : s → α → ℝ≥0∞ := fun f ω ↦ cond (f.1 ω) 1 0
-      AEEqFun.mk (fun ω ↦ if 0 < iEssInf μ g ω then true else false)
-        ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssInf μ g))
-          measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)
-    isGLB_sInf s := by
-      let g : s → α → ℝ≥0∞ := fun f ω ↦ cond (f.1 ω) 1 0
-      have hg : ∀ f : s, AEMeasurable (g f) μ := fun f ↦
-        (continuous_of_discreteTopology (f := fun b : Bool ↦ cond b (1 : ℝ≥0∞) 0)).measurable.comp_aemeasurable
-          f.1.aemeasurable
-      refine ⟨fun f hf ↦ ?_, fun l hl ↦ ?_⟩
-      · rw [← AEEqFun.coeFn_le]
-        filter_upwards [iEssInf_le_ae hg ⟨f, hf⟩,
-          AEEqFun.coeFn_mk (fun ω ↦ if 0 < iEssInf μ g ω then true else false)
-            ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssInf μ g))
-              measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)] with
-          ω hle hmk
-        rw [hmk]
-        cases hfw : f ω
-        · have hnot : ¬ (0 < iEssInf μ g ω) := by
-            have h0 : iEssInf μ g ω ≤ 0 := by simpa [g, hfw] using hle
-            exact not_lt.mpr h0
-          simp [hnot]
-        · exact le_top
-      · rw [← AEEqFun.coeFn_le]
-        have hle_l : ∀ f : s, (fun ω ↦ cond (l ω) 1 0) ≤ᵐ[μ] g f := fun f ↦ by
-          filter_upwards [(AEEqFun.coeFn_le).mpr (hl f.2)] with ω hle
-          cases hlw : l ω <;> cases hfw : f.1 ω <;> simp [g, hlw, hfw] at hle ⊢
-          exact absurd hle (by decide)
-        filter_upwards [ae_le_iEssInf hg hle_l,
-          AEEqFun.coeFn_mk (fun ω ↦ if 0 < iEssInf μ g ω then true else false)
-            ((Measurable.ite (measurableSet_lt measurable_const (measurable_iEssInf μ g))
-              measurable_const measurable_const).stronglyMeasurable.aestronglyMeasurable)] with
-          ω hle hmk
-        rw [hmk]
-        cases hlw : l ω
-        · exact bot_le
-        · have hpos : 0 < iEssInf μ g ω := by
-            have : (1 : ℝ≥0∞) ≤ iEssInf μ g ω := by simpa [hlw] using hle
-            exact zero_lt_one.trans_le this
-          simp [hpos] }
+      exact himp_eq }
 
 open scoped Classical in
-/-- Indicator map from null-measurable sets into `α →ₘ[μ] Bool` (Fremlin 322A). -/
+/-- Indicator map from null-measurable sets into `α →ₘ[μ] Bool` (Fremlin 321H). -/
 def toMeasureAlgebra (μ : Measure α) (s : {s : Set α // NullMeasurableSet s μ}) : α →ₘ[μ] Bool :=
   have hmeas : Measurable (fun ω ↦ if ω ∈ toMeasurable μ s.1 then true else false) :=
     Measurable.ite (measurableSet_toMeasurable μ s.1) measurable_const measurable_const
@@ -1139,7 +998,7 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 open scoped Classical in
 /-- Scoped `ConditionallyCompleteLattice (Lp ℝ p μ)` on `[SFinite μ]` (Meyer-Nieberg Lem. 2.6.1;
-Fremlin 243H). -/
+Fremlin 243H, 244L). -/
 scoped instance instConditionallyCompleteLatticeLpReal [SFinite μ] {p : ℝ≥0∞} :
     ConditionallyCompleteLattice (Lp ℝ p μ) :=
   { Lp.instLattice with
@@ -1226,7 +1085,7 @@ scoped instance instConditionallyCompleteLatticeLpReal [SFinite μ] {p : ℝ≥0
 
 open scoped Classical in
 /-- Arbitrary-measure `ConditionallyCompleteLattice (Lp ℝ p μ)` builder for `0 < p < ∞` (Fremlin
-243H). -/
+244L for `1 ≤ p < ∞`). -/
 @[instance_reducible]
 def conditionallyCompleteLatticeLpRealOfPosNeTop {p : ℝ≥0∞} (hp0 : p ≠ 0) (hpTop : p ≠ ∞) :
     ConditionallyCompleteLattice (Lp ℝ p μ) :=
@@ -1500,13 +1359,14 @@ theorem coeFn_sSup_Lp [SFinite μ] {p : ℝ≥0∞} {s : Set (Lp ℝ p μ)}
     ⇑(sSup s) =ᵐ[μ] iEssSup μ (fun f : s ↦ (f.1 : α → ℝ)) := by
   sorry
 
-/-- Super Dedekind completeness of `Lp ℝ p μ` on `[SFinite μ]` (Fremlin 243H). -/
+/-- Super Dedekind completeness of `Lp ℝ p μ` on `[SFinite μ]` (Fremlin 243H, 244L). -/
 theorem exists_countable_sSup_Lp [SFinite μ] {p : ℝ≥0∞} {s : Set (Lp ℝ p μ)}
     (hne : s.Nonempty) (hbdd : BddAbove s) :
     ∃ t ⊆ s, t.Countable ∧ t.Nonempty ∧ sSup s = sSup t := by
   sorry
 
-/-- Arbitrary-measure super Dedekind completeness of `Lp ℝ p μ` for `0 < p < ∞` (Fremlin 243H). -/
+/-- Arbitrary-measure super Dedekind completeness of `Lp ℝ p μ` for `0 < p < ∞` (Fremlin 244L for
+`1 ≤ p < ∞`). -/
 theorem exists_countable_isLUB_Lp_of_bddAbove {p : ℝ≥0∞} (hp0 : p ≠ 0) (hpTop : p ≠ ∞)
     {s : Set (Lp ℝ p μ)} (hne : s.Nonempty) (hbdd : BddAbove s) :
     ∃ (M : Lp ℝ p μ) (t : Set (Lp ℝ p μ)),
@@ -1538,8 +1398,8 @@ theorem exists_isLUB_and_norm_eq_iSup_Lp_of_directedOn {p : ℝ≥0∞} [Fact (1
       ∀ ε > 0, ∃ f ∈ s, ∀ g ∈ s, f ≤ g → ‖M - g‖ < ε := by
   sorry
 
-/-- Order-boundedness in `Lp ℝ ∞ μ` iff uniform `μ`-a.e. constant upper bound. -/
-theorem bddAbove_Lp_top_iff [SFinite μ] {s : Set (Lp ℝ ∞ μ)} :
+/-- Order-boundedness in `Lp ℝ ∞ μ` iff uniformly bounded above `μ`-a.e. by a constant. -/
+theorem bddAbove_Lp_top_iff {s : Set (Lp ℝ ∞ μ)} :
     BddAbove s ↔ ∃ C : ℝ, ∀ f ∈ s, (f : α → ℝ) ≤ᵐ[μ] fun _ ↦ C := by
   sorry
 
@@ -1812,13 +1672,13 @@ section Layer3_3
 variable {α β ι : Type*} [MeasurableSpace α]
 
 /-- Filter-indexed essential limit inferior `iEssSup_{s ∈ l} iEssInf_{i ∈ s} X i`. -/
-def essLiminf [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
+def essLiminf [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (l : Filter ι) (X : ι → α → β) : α → β :=
   iEssSup μ (fun s : {s : Set ι // s ∈ l} ↦ iEssInf μ (fun i : s.1 ↦ X i.1))
 
 /-- Filter-indexed essential limit superior `iEssInf_{s ∈ l} iEssSup_{i ∈ s} X i`. -/
-def essLimsup [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
+def essLimsup [CompleteLinearOrder β] [TopologicalSpace β]
     [OrderTopology β] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β]
     (μ : Measure α) (l : Filter ι) (X : ι → α → β) : α → β :=
   iEssInf μ (fun s : {s : Set ι // s ∈ l} ↦ iEssSup μ (fun i : s.1 ↦ X i.1))
@@ -2537,7 +2397,8 @@ theorem doob_decomposition_snellEnvelopeInf [SigmaFiniteFiltration μ 𝓕]
       snellEnvelopeInf μ 𝓕 Y = snellMartingale μ 𝓕 Y - snellCompensator μ 𝓕 Y := by
   sorry
 
-/-- Complementary slackness `A_{k+1} = A_k` a.e. on `{k < τ_n^*}` (Neveu Prop. VI-1-3). -/
+/-- Complementary slackness `A_{k+1} = A_k` a.e. on `{k < τ_n^*}` for `n ≤ k` (Neveu Prop.
+VI-1-3). -/
 theorem snellCompensator_succ_ae_eq_of_lt_optimalStoppingTimeInf [SigmaFiniteFiltration μ 𝓕]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -2554,7 +2415,7 @@ theorem optimalStoppingTimeInf_ae_le_greatestOptimalStoppingTimeInf [SigmaFinite
     optimalStoppingTimeInf μ 𝓕 Y n ≤ᵐ[μ] greatestOptimalStoppingTimeInf μ 𝓕 Y n := by
   sorry
 
-/-- Stopped martingale property of `Z^{τ_n^*}` (Neveu Prop. VI-1-3; Shiryaev Ch. 2 §2.2). -/
+/-- Stopped martingale property of `Z^{τ_n^*}` (Neveu Prop. VI-1-3). -/
 theorem condExp_stoppedProcess_snellEnvelopeInf_optimalStoppingTimeInf [SigmaFiniteFiltration μ 𝓕]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hbdd : BddAbove (Set.range fun τ : BoundedStoppingTimeFrom 𝓕 0 ↦ ∫ ω, stoppedValue Y τ.1 ω ∂μ))
@@ -2723,8 +2584,7 @@ theorem supermartingale_and_bellman_snellEnvelopeFin_of_upperBound [IsFiniteMeas
       ∀ n, snellEnvelopeFin μ 𝓕 Y n =ᵐ[μ] Y n ⊔ μ[snellEnvelopeFin μ 𝓕 Y (n + 1) | 𝓕 n] := by
   sorry
 
-/-- Finite-time optimality of `optimalStoppingTimeFin` under A1 + A2 (Ferguson §3.2 Thm. 3; Shiryaev
-Ch. 2 §2.2 Thm. 2.2). -/
+/-- Finite-time optimality of `optimalStoppingTimeFin` under A1 + A2 (Ferguson §3.2 Thm. 3). -/
 theorem optimalStoppingTimeFin_optimal_of_upperBound_tendsto_atBot [IsFiniteMeasure μ]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
     (hup : ∃ W : Ω → ℝ, Integrable W μ ∧ ∀ k, Y k ≤ᵐ[μ] W)
@@ -2779,7 +2639,7 @@ theorem oslaStoppingTime_finiteHorizon [SigmaFiniteFiltration μ 𝓕]
       fun ω ↦ oslaStoppingTime μ 𝓕 Y n ω ⊓ (N : WithTop ℕ) := by
   sorry
 
-/-- Infinite-horizon OSLA optimality over bounded stopping times under vanishing positive tail (CRS
+/-- Infinite-horizon OSLA dominance over bounded stopping times under vanishing positive tail (CRS
 §3.5). -/
 theorem oslaStoppingTime_optimal_bounded [SigmaFiniteFiltration μ 𝓕]
     (hY : StronglyAdapted 𝓕 Y) (hint : ∀ k, Integrable (Y k) μ)
