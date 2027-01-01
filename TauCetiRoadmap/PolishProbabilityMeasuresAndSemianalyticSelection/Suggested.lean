@@ -45,6 +45,227 @@ universe u v w
 
 namespace TauCetiRoadmap.PolishProbabilityMeasuresAndSemianalyticSelection
 
+/-! ## Layer 0: Topological Lusin and Suslin spaces and analytic measurable spaces -/
+
+section Layer0
+
+/-! ### §0.1 Topological Lusin and Suslin spaces -/
+
+/-- Topological Suslin space: Hausdorff with `AnalyticSet univ` (D&M A III.16, III.67). -/
+class IsSuslinTopSpace (X : Type u) [TopologicalSpace X] : Prop where
+  toT2Space : T2Space X
+  analyticSet_univ : AnalyticSet (Set.univ : Set X)
+
+/-- Topological Lusin space: Hausdorff with a finer Polish topology (D&M A III.16, III.67). -/
+class IsLusinTopSpace (X : Type u) [τ : TopologicalSpace X] : Prop where
+  toT2Space : T2Space X
+  exists_polish_le : ∃ τ' : TopologicalSpace X, τ' ≤ τ ∧ @PolishSpace X τ'
+
+attribute [instance 150] IsSuslinTopSpace.toT2Space
+attribute [instance 100] IsLusinTopSpace.toT2Space
+
+/-- `IsLusinTopSpace` instance for `PolishSpace`. -/
+instance PolishSpace.instIsLusinTopSpace {X : Type u} [τ : TopologicalSpace X] [PolishSpace X] :
+    IsLusinTopSpace X :=
+  ⟨inferInstance, τ, le_rfl, inferInstance⟩
+
+/-- `IsSuslinTopSpace` instance for `PolishSpace`. -/
+instance (priority := 150) PolishSpace.instIsSuslinTopSpace {X : Type u}
+    [TopologicalSpace X] [PolishSpace X] :
+    IsSuslinTopSpace X :=
+  ⟨inferInstance, by borelize X; exact MeasurableSet.univ.analyticSet⟩
+
+/-- Every topological Lusin space is topological Suslin (D&M A III.67). -/
+theorem isSuslinTopSpace_of_isLusinTopSpace (X : Type u)
+    [TopologicalSpace X] [IsLusinTopSpace X] :
+    IsSuslinTopSpace X := by
+  sorry
+
+/-- `IsSuslinTopSpace` instance for `IsLusinTopSpace`. -/
+instance (priority := 100) IsLusinTopSpace.instIsSuslinTopSpace {X : Type u}
+    [TopologicalSpace X] [IsLusinTopSpace X] :
+    IsSuslinTopSpace X :=
+  isSuslinTopSpace_of_isLusinTopSpace X
+
+/-- Analyticity iff topological Suslin subspace in a Hausdorff space (D&M A III.16, III.67). -/
+theorem isSuslinTopSpace_subtype_iff_analyticSet {Y : Type u} [TopologicalSpace Y] [T2Space Y]
+    {A : Set Y} :
+    IsSuslinTopSpace A ↔ AnalyticSet A := by
+  sorry
+
+/-- Every topological Lusin Borel space is `StandardBorelSpace` (D&M A III.19–20, III.68; Bogachev
+II Thm. 6.7.4). -/
+theorem IsLusinTopSpace.standardBorelSpace (X : Type u)
+    [TopologicalSpace X] [IsLusinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
+    StandardBorelSpace X := by
+  sorry
+
+/-- Compatible Lusin topology iff `StandardBorelSpace` (D&M A III.19–20, III.68). -/
+theorem exists_isLusinTopSpace_borelSpace_iff_standardBorelSpace (X : Type u) [MeasurableSpace X] :
+    (∃ _ : TopologicalSpace X, BorelSpace X ∧ IsLusinTopSpace X) ↔ StandardBorelSpace X := by
+  refine ⟨fun ⟨τ, hB, hL⟩ ↦ @IsLusinTopSpace.standardBorelSpace X τ hL _ hB, fun h ↦ ?_⟩
+  obtain ⟨τ, hB, hP⟩ := h.polish
+  exact ⟨τ, hB, @PolishSpace.instIsLusinTopSpace X τ hP⟩
+
+/-- Separability and hereditary Lindelöfness of topological Suslin spaces (D&M A III.63, III.67). -/
+theorem IsSuslinTopSpace.separableSpace_and_hereditarilyLindelofSpace (X : Type u)
+    [TopologicalSpace X] [IsSuslinTopSpace X] :
+    SeparableSpace X ∧ HereditarilyLindelofSpace X := by
+  sorry
+
+/-- Product Borel identity `BorelSpace (X × Y)` for Suslin spaces (D&M A III.63, III.67). -/
+theorem IsSuslinTopSpace.borelSpace_prod (X : Type u) (Y : Type v)
+    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X]
+    [TopologicalSpace Y] [IsSuslinTopSpace Y] [MeasurableSpace Y] [BorelSpace Y] :
+    BorelSpace (X × Y) := by
+  sorry
+
+/-- Metrizability of compact subsets of topological Suslin spaces (D&M A III.66–67). -/
+theorem IsSuslinTopSpace.metrizableSpace_of_isCompact {X : Type u}
+    [TopologicalSpace X] [IsSuslinTopSpace X] {K : Set X} (hK : IsCompact K) :
+    MetrizableSpace K := by
+  sorry
+
+/-- Countable separation and compact inner regularity on Suslin Borel spaces (D&M A III.68–69). -/
+theorem countablySeparated_and_innerRegular_of_isSuslinTopSpace (X : Type u)
+    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
+    CountablySeparated X ∧
+      ∀ (μ : Measure X) [IsFiniteMeasure μ], μ.InnerRegularCompactLTTop := by
+  sorry
+
+/-- Continuous image permanence for `IsSuslinTopSpace` and `IsLusinTopSpace`. -/
+theorem isSuslinTopSpace_and_isLusinTopSpace_image {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {f : X → Y} (hf : Continuous f) :
+    (IsSuslinTopSpace X → Surjective f → IsSuslinTopSpace Y) ∧
+      (IsLusinTopSpace X → Bijective f → IsLusinTopSpace Y) := by
+  sorry
+
+/-- Countable products preserve `IsLusinTopSpace`. -/
+theorem IsLusinTopSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, TopologicalSpace (X i)] [∀ i, IsLusinTopSpace (X i)] :
+    IsLusinTopSpace (Π i, X i) := by
+  sorry
+
+/-- Countable products preserve `IsSuslinTopSpace`. -/
+theorem IsSuslinTopSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, TopologicalSpace (X i)] [∀ i, IsSuslinTopSpace (X i)] :
+    IsSuslinTopSpace (Π i, X i) := by
+  sorry
+
+/-- Countable disjoint sums preserve `IsLusinTopSpace`. -/
+theorem IsLusinTopSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, TopologicalSpace (X i)] [∀ i, IsLusinTopSpace (X i)] :
+    IsLusinTopSpace (Σ i, X i) := by
+  sorry
+
+/-- Countable disjoint sums preserve `IsSuslinTopSpace`. -/
+theorem IsSuslinTopSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, TopologicalSpace (X i)] [∀ i, IsSuslinTopSpace (X i)] :
+    IsSuslinTopSpace (Σ i, X i) := by
+  sorry
+
+/-- Borel subsets of topological Lusin spaces are topological Lusin. -/
+theorem IsLusinTopSpace.subtype_of_measurableSet {X : Type u}
+    [TopologicalSpace X] [IsLusinTopSpace X] [MeasurableSpace X] [BorelSpace X]
+    {A : Set X} (hA : MeasurableSet A) :
+    IsLusinTopSpace A := by
+  sorry
+
+/-- Analytic graph theorem between topological Suslin Borel spaces (D&M A III.22, III.68). -/
+theorem analyticSet_graph_iff_measurable_of_isSuslinTopSpace {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X]
+    [TopologicalSpace Y] [IsSuslinTopSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+    {f : X → Y} :
+    AnalyticSet {p : X × Y | p.2 = f p.1} ↔ Measurable f := by
+  sorry
+
+/-! ### §0.2 Analytic measurable spaces and Souslin image preservation -/
+
+/-- Analytic measurable space: countably separated measurable image of `ℕ → ℕ` (Cohn §8.6; D&M A
+III.16). -/
+class AnalyticMeasurableSpace (X : Type u) [MeasurableSpace X] : Prop where
+  countablySeparated : CountablySeparated X
+  exists_surjective : IsEmpty X ∨ ∃ f : (ℕ → ℕ) → X, Measurable f ∧ Surjective f
+
+attribute [instance] AnalyticMeasurableSpace.countablySeparated
+
+/-- Every topological Suslin Borel space is an `AnalyticMeasurableSpace` (D&M A III.68). -/
+theorem analyticMeasurableSpace_of_isSuslinTopSpace (X : Type u)
+    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
+    AnalyticMeasurableSpace X := by
+  sorry
+
+/-- `AnalyticMeasurableSpace` instance for topological Suslin Borel spaces. -/
+instance (priority := 150) IsSuslinTopSpace.instAnalyticMeasurableSpace {X : Type u}
+    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
+    AnalyticMeasurableSpace X :=
+  analyticMeasurableSpace_of_isSuslinTopSpace X
+
+/-- Every `StandardBorelSpace` is an `AnalyticMeasurableSpace`. -/
+theorem analyticMeasurableSpace_of_standardBorelSpace (X : Type u)
+    [MeasurableSpace X] [StandardBorelSpace X] :
+    AnalyticMeasurableSpace X := by
+  sorry
+
+/-- `AnalyticMeasurableSpace` instance for `StandardBorelSpace`. -/
+instance (priority := 100) StandardBorelSpace.instAnalyticMeasurableSpace {X : Type u}
+    [MeasurableSpace X] [StandardBorelSpace X] :
+    AnalyticMeasurableSpace X :=
+  analyticMeasurableSpace_of_standardBorelSpace X
+
+/-- Cantor analytic isomorphism for `AnalyticMeasurableSpace` (Cohn §8.6; D&M A III.20). -/
+theorem analyticMeasurableSpace_iff_exists_measurableEquiv_analyticSet (X : Type u)
+    [MeasurableSpace X] :
+    AnalyticMeasurableSpace X ↔
+      ∃ (A : Set (ℕ → Bool)), AnalyticSet A ∧ Nonempty (X ≃ᵐ A) := by
+  sorry
+
+/-- Topological Suslin characterization of `AnalyticMeasurableSpace` (D&M A III.16, III.68). -/
+theorem analyticMeasurableSpace_iff_exists_isSuslinTopSpace (X : Type u) [MeasurableSpace X] :
+    AnalyticMeasurableSpace X ↔ ∃ _ : TopologicalSpace X, BorelSpace X ∧ IsSuslinTopSpace X := by
+  sorry
+
+/-- Every `AnalyticMeasurableSpace` is countably generated and separates points (Cohn §8.6). -/
+theorem AnalyticMeasurableSpace.countablyGenerated_and_separatesPoints (X : Type u)
+    [MeasurableSpace X] [AnalyticMeasurableSpace X] :
+    CountablyGenerated X ∧ SeparatesPoints X := by
+  sorry
+
+/-- Binary products preserve `AnalyticMeasurableSpace` across universes (Cohn §8.6). -/
+theorem AnalyticMeasurableSpace.prod (X : Type u) (Y : Type v)
+    [MeasurableSpace X] [AnalyticMeasurableSpace X]
+    [MeasurableSpace Y] [AnalyticMeasurableSpace Y] :
+    AnalyticMeasurableSpace (X × Y) := by
+  sorry
+
+/-- Countable products preserve `AnalyticMeasurableSpace`. -/
+theorem AnalyticMeasurableSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, MeasurableSpace (X i)] [∀ i, AnalyticMeasurableSpace (X i)] :
+    AnalyticMeasurableSpace (Π i, X i) := by
+  sorry
+
+/-- Countable disjoint sums preserve `AnalyticMeasurableSpace`. -/
+theorem AnalyticMeasurableSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
+    [∀ i, MeasurableSpace (X i)] [∀ i, AnalyticMeasurableSpace (X i)] :
+    AnalyticMeasurableSpace (Σ i, X i) := by
+  sorry
+
+/-- Measurable subsets preserve `AnalyticMeasurableSpace`. -/
+theorem AnalyticMeasurableSpace.subtype_of_measurableSet {X : Type u}
+    [MeasurableSpace X] [AnalyticMeasurableSpace X] {A : Set X} (hA : MeasurableSet A) :
+    AnalyticMeasurableSpace A := by
+  sorry
+
+/-- Souslin image preservation for `AnalyticMeasurableSpace` (D&M A III.18, III.21; Cohn §8.6). -/
+theorem AnalyticMeasurableSpace.of_measurable_surjective {X : Type u} {Y : Type v}
+    [MeasurableSpace X] [AnalyticMeasurableSpace X]
+    [MeasurableSpace Y] [CountablySeparated Y]
+    {f : X → Y} (hf : Measurable f) (hsurj : Surjective f) :
+    AnalyticMeasurableSpace Y := by
+  sorry
+
+end Layer0
+
 /-! ## Layer 1: Polish and standard Borel spaces of probability measures, measure-valued
 disintegration, and integration functionals -/
 
@@ -54,7 +275,7 @@ section Layer1
 `ProbabilityMeasure` and `FiniteMeasure` -/
 
 /-- Weak embedding of pushforwards along topological embeddings (Billingsley Thm. 2.1; Bogachev II
-Thm. 8.2.3). -/
+Thm. 8.2.3; B&S Lem. 7.10). -/
 theorem isEmbedding_probabilityMeasure_map {X : Type u} {Y : Type v}
     [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
     [TopologicalSpace Y] [HasOuterApproxClosed Y] [MeasurableSpace Y] [BorelSpace Y]
@@ -69,8 +290,8 @@ theorem isGδ_setOf_probabilityMeasure_apply_eq_one_of_isGδ {Y : Type u}
     IsGδ {P : ProbabilityMeasure Y | (P : Measure Y) s = 1} := by
   sorry
 
-/-- Polish embedding induces a weak embedding with `Gδ` range (B&S Props. 7.20, 7.23; Kechris Thm.
-17.23). -/
+/-- Polish embedding induces a weak embedding with `Gδ` range (B&S Lem. 7.10, Prop. 7.23; Kechris
+Thm. 17.23). -/
 theorem isEmbedding_and_isGδ_range_map_probabilityMeasure {X : Type u} {Y : Type v}
     [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
     [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]
@@ -81,7 +302,8 @@ theorem isEmbedding_and_isGδ_range_map_probabilityMeasure {X : Type u} {Y : Typ
       IsGδ (Set.range (fun P : ProbabilityMeasure X ↦ P.map e)) := by
   sorry
 
-/-- Lévy–Prokhorov completeness on `ProbabilityMeasure X` (B&S Prop. 7.20; Billingsley Thm. 6.8). -/
+/-- Lévy–Prokhorov completeness on `ProbabilityMeasure X` (Billingsley Thm. 6.8; Bogachev II Thm.
+8.9.4). -/
 theorem completeSpace_levyProkhorov_probabilityMeasure (X : Type u)
     [MetricSpace X] [CompleteSpace X] [SeparableSpace X] [MeasurableSpace X] [BorelSpace X] :
     CompleteSpace (LevyProkhorov (ProbabilityMeasure X)) := by
@@ -123,7 +345,8 @@ instance instPolishSpaceProbabilityMeasure {X : Type u}
     PolishSpace (ProbabilityMeasure X) :=
   polishSpace_probabilityMeasure X
 
-/-- Standard Borel structure of `ProbabilityMeasure X` (Cohn §8.4). -/
+/-- Standard Borel structure of `ProbabilityMeasure X` (B&S Cor. 7.25.1; Kechris Thms.
+17.23–17.24). -/
 theorem standardBorelSpace_probabilityMeasure (X : Type u)
     [MeasurableSpace X] [StandardBorelSpace X] :
     StandardBorelSpace (ProbabilityMeasure X) := by
@@ -134,6 +357,26 @@ instance instStandardBorelSpaceProbabilityMeasure {X : Type u}
     [MeasurableSpace X] [StandardBorelSpace X] :
     StandardBorelSpace (ProbabilityMeasure X) :=
   standardBorelSpace_probabilityMeasure X
+
+/-- Cemetery-point weak homeomorphism and measurable equivalence for `FiniteMeasure X`. -/
+theorem exists_finiteMeasure_cemetery_homeomorph (X : Type u)
+    [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] :
+    let _ : OpensMeasurableSpace (X ⊕ Unit) :=
+      ⟨MeasurableSpace.generateFrom_le fun _ hs ↦
+        ⟨(hs.preimage continuous_inl).measurableSet, (hs.preimage continuous_inr).measurableSet⟩⟩
+    ∃ e : FiniteMeasure X ≃ₜ {Q : ProbabilityMeasure (X ⊕ Unit) //
+        0 < (Q : Measure (X ⊕ Unit)) {Sum.inr ()}},
+      Measurable e ∧ Measurable e.symm ∧
+      ∀ μ, ((e μ).val : Measure (X ⊕ Unit)) =
+        (1 + (μ : Measure X) Set.univ)⁻¹ •
+          ((μ : Measure X).map Sum.inl + Measure.dirac (Sum.inr ())) := by
+  sorry
+
+/-- Giry–Borel identification on `FiniteMeasure X` for Polish Borel `X`. -/
+theorem borelSpace_finiteMeasure (X : Type u)
+    [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] :
+    BorelSpace (FiniteMeasure X) := by
+  sorry
 
 /-- Polishness of `FiniteMeasure X` (Bogachev II Thm. 8.9.4; Kechris Thm. 17.23). -/
 theorem polishSpace_finiteMeasure (X : Type u)
@@ -147,7 +390,7 @@ instance instPolishSpaceFiniteMeasure {X : Type u}
     PolishSpace (FiniteMeasure X) :=
   polishSpace_finiteMeasure X
 
-/-- Standard Borel structure of `FiniteMeasure X` (Cohn §8.4). -/
+/-- Standard Borel structure of `FiniteMeasure X` (Kechris Thms. 17.23–17.24). -/
 theorem standardBorelSpace_finiteMeasure (X : Type u)
     [MeasurableSpace X] [StandardBorelSpace X] :
     StandardBorelSpace (FiniteMeasure X) := by
@@ -398,7 +641,7 @@ theorem measurable_lintegral_probabilityMeasure_prod {X : Type u} {Y : Type v}
     Measurable (fun p : X × ProbabilityMeasure Y ↦ ∫⁻ y, f (p.1, y) ∂(p.2 : Measure Y)) := by
   sorry
 
-/-- Joint Giry measurability of parametric `erealIntegral` (B&S Props. 7.29, 7.31). -/
+/-- Joint Giry measurability of parametric `erealIntegral` (B&S Prop. 7.29). -/
 theorem measurable_erealIntegral_probabilityMeasure_prod {X : Type u} {Y : Type v}
     [MeasurableSpace X] [MeasurableSpace Y]
     {f : X × Y → EReal} (hf : Measurable f) :
@@ -406,7 +649,7 @@ theorem measurable_erealIntegral_probabilityMeasure_prod {X : Type u} {Y : Type 
       erealIntegral (p.2 : Measure Y) (fun y ↦ f (p.1, y))) := by
   sorry
 
-/-- Measurability of s-finite kernel `erealIntegral` (B&S Prop. 7.31). -/
+/-- Measurability of s-finite kernel `erealIntegral` (B&S Prop. 7.29). -/
 theorem measurable_kernel_erealIntegral {X : Type u} {Y : Type v}
     [MeasurableSpace X] [MeasurableSpace Y]
     (κ : Kernel X Y) [IsSFiniteKernel κ] {f : X × Y → EReal} (hf : Measurable f) :
@@ -611,7 +854,7 @@ theorem erealIntegral_universalExtension {X : Type u} {m : MeasurableSpace X}
       erealIntegral μ f := by
   sorry
 
-/-- Idempotence of `universallyMeasurableSpace` (B&S Lem. 7.27). -/
+/-- Idempotence of `universallyMeasurableSpace` (cf. B&S Lem. 7.26). -/
 theorem universallyMeasurableSpace_idem {X : Type u} (m : MeasurableSpace X) :
     universallyMeasurableSpace (universallyMeasurableSpace m) = universallyMeasurableSpace m := by
   sorry
@@ -668,7 +911,8 @@ theorem prod_universallyMeasurableSpace_le {X : Type u} {Y : Type v}
       universallyMeasurableSpace (mX.prod mY) := by
   sorry
 
-/-- Strict product inclusion `(𝒰(X) ⊗ 𝒰(Y)) < 𝒰(X × Y)` (cf. B&S §7.4; Kechris Thm. 14.2). -/
+/-- Strict product inclusion `(𝒰(X) ⊗ 𝒰(Y)) < 𝒰(X × Y)` (cf. B&S §7.4; Kechris Thm. 14.2,
+§26.A). -/
 theorem prod_universallyMeasurableSpace_lt {X : Type u} {Y : Type v}
     [TopologicalSpace X] [PolishSpace X] [mX : MeasurableSpace X] [BorelSpace X] [Uncountable X]
     [TopologicalSpace Y] [PolishSpace Y] [mY : MeasurableSpace Y] [BorelSpace Y] [Uncountable Y] :
@@ -686,7 +930,7 @@ theorem isUniversallyMeasurableSet_image_snd {X : Type u} {Ω : Type v}
 
 /-! ### §2.2 Universally measurable stochastic kernels, composition, and Fubini–Tonelli -/
 
-/-- Universally measurable kernel `universallyMeasurableSpace mX → mY` (B&S Def. 7.19). -/
+/-- Universally measurable kernel `universallyMeasurableSpace mX → mY` (B&S Defs. 7.12, 7.18). -/
 abbrev UMKernel (X : Type u) (Y : Type v) [mX : MeasurableSpace X] [mY : MeasurableSpace Y] :
     Type _ :=
   @Kernel X Y (universallyMeasurableSpace mX) mY
@@ -703,7 +947,7 @@ theorem UMKernel.sFinite_eval {X : Type u} {Y : Type v}
     SFinite (UMKernel.eval κ x) :=
   @IsSFiniteKernel.sfinite X Y (universallyMeasurableSpace mX) mY κ _ x
 
-/-- Universal measurability of fiberwise `universalExtension` (B&S Lem. 7.28, Prop. 7.45). -/
+/-- Universal measurability of fiberwise `universalExtension` (B&S Lem. 7.28, Prop. 7.46). -/
 theorem measurable_universalExtension_umKernel {X : Type u} {Y : Type v}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y]
     (κ : UMKernel X Y) [IsSFiniteKernel κ] :
@@ -766,7 +1010,7 @@ instance UMKernel.instIsSFiniteKernelUniversalLift {X : Type u} {Y : Type v}
       (UMKernel.universalLift κ) :=
   UMKernel.isSFiniteKernel_universalLift κ
 
-/-- Composition of s-finite universally measurable kernels (B&S Prop. 7.45). -/
+/-- Composition of s-finite universally measurable kernels (B&S Props. 7.45–7.46). -/
 def UMKernel.umComp {X : Type u} {Y : Type v} {Z : Type w}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y] [mZ : MeasurableSpace Z]
     (η : UMKernel Y Z) [IsSFiniteKernel η]
@@ -824,7 +1068,7 @@ def umCompProdMeasure {X : Type u} {Y : Type v} {Z : Type w}
     (universalExtension (UMKernel.eval κ x))
     (fun y ↦ (UMKernel.eval η (x, y)).map (Prod.mk y))
 
-/-- Universal measurability of `umCompProdMeasure κ η` (B&S Prop. 7.45). -/
+/-- Universal measurability of `umCompProdMeasure κ η` (B&S Props. 7.45–7.46). -/
 theorem measurable_umCompProdMeasure {X : Type u} {Y : Type v} {Z : Type w}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y] [mZ : MeasurableSpace Z]
     (κ : UMKernel X Y) [IsSFiniteKernel κ]
@@ -833,7 +1077,7 @@ theorem measurable_umCompProdMeasure {X : Type u} {Y : Type v} {Z : Type w}
       (umCompProdMeasure κ η) := by
   sorry
 
-/-- Composition-product of s-finite universally measurable kernels (B&S Prop. 7.45). -/
+/-- Composition-product of s-finite universally measurable kernels (B&S Props. 7.45–7.46). -/
 def UMKernel.umCompProd {X : Type u} {Y : Type v} {Z : Type w}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y] [mZ : MeasurableSpace Z]
     (κ : UMKernel X Y) [IsSFiniteKernel κ]
@@ -890,7 +1134,7 @@ instance UMKernel.instIsSFiniteKernelUmCompProd {X : Type u} {Y : Type v} {Z : T
     IsSFiniteKernel (UMKernel.umCompProd κ η) :=
   isSFiniteKernel_umCompProd κ η
 
-/-- Kernel-level universally measurable Tonelli theorem (B&S Prop. 7.45). -/
+/-- Kernel-level universally measurable Tonelli theorem (B&S Props. 7.45–7.46). -/
 theorem universallyMeasurable_and_lintegral_umCompProd {X : Type u} {Y : Type v} {Z : Type w}
     [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
     (κ : UMKernel X Y) [IsSFiniteKernel κ]
@@ -934,7 +1178,7 @@ def universalCompProd {X : Type u} {Y : Type v} [mX : MeasurableSpace X] [mY : M
       exact tsum_congr fun n ↦ (MeasureTheory.trim_measurableSet_eq hle hs).symm
   universalExtension prod_base
 
-/-- Measure-level universally measurable Tonelli theorem (B&S Prop. 7.45). -/
+/-- Measure-level universally measurable Tonelli theorem (B&S Props. 7.45–7.46). -/
 theorem lintegral_universalCompProd {X : Type u} {Y : Type v}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y]
     (μ : Measure X) [SFinite μ]
@@ -946,7 +1190,7 @@ theorem lintegral_universalCompProd {X : Type u} {Y : Type v}
         ∫⁻ x, (∫⁻ y, f (x, y) ∂(universalExtension (UMKernel.eval κ x))) ∂(universalExtension μ) := by
   sorry
 
-/-- Universally measurable Fubini theorem for `erealIntegral` (B&S Prop. 7.45). -/
+/-- Universally measurable Fubini theorem for `erealIntegral` (B&S Props. 7.45–7.46). -/
 theorem erealIntegral_universalCompProd {X : Type u} {Y : Type v}
     [mX : MeasurableSpace X] [mY : MeasurableSpace Y]
     (μ : Measure X) [SFinite μ]
@@ -993,12 +1237,19 @@ def umStepKernel (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n +
     (universallyMeasurableSpace inferInstance) inferInstance
     (umStepMeasure κ k) (measurable_umStepMeasure κ k)
 
-/-- `IsMarkovKernel` instance for `umStepKernel`. -/
+/-- Markov property of `umStepKernel κ k`. -/
 theorem isMarkovKernel_umStepKernel
     (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] (k : ℕ) :
     IsMarkovKernel (umStepKernel κ k) := by
   sorry
+
+/-- `IsMarkovKernel` instance for `umStepKernel κ k`. -/
+instance instIsMarkovKernelUmStepKernel
+    (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
+    [∀ n, IsMarkovKernel (κ n)] (k : ℕ) :
+    IsMarkovKernel (umStepKernel κ k) :=
+  isMarkovKernel_umStepKernel κ k
 
 /-- Finite-horizon partial trajectory kernel for `UMKernel`s. -/
 def umPartialTraj (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
@@ -1020,7 +1271,24 @@ def umPartialTraj (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n 
         ⟨UMKernel.umComp (umStepKernel κ k) η_k.1, inferInstance⟩)
       b (Nat.le_of_not_ge h) |>.1
 
-/-- Projectivity of finite-horizon laws of `umPartialTraj` (B&S Prop. 7.46). -/
+/-- Markov property of `umPartialTraj κ a b`. -/
+theorem isMarkovKernel_umPartialTraj
+    (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
+    [∀ n, IsMarkovKernel (κ n)] (a b : ℕ) :
+    IsMarkovKernel (umPartialTraj κ a b) := by
+  unfold umPartialTraj
+  split
+  · infer_instance
+  · exact Subtype.property _
+
+/-- `IsMarkovKernel` instance for `umPartialTraj κ a b`. -/
+instance instIsMarkovKernelUmPartialTraj
+    (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
+    [∀ n, IsMarkovKernel (κ n)] (a b : ℕ) :
+    IsMarkovKernel (umPartialTraj κ a b) :=
+  isMarkovKernel_umPartialTraj κ a b
+
+/-- Projectivity of finite-horizon laws of `umPartialTraj` (B&S Prop. 7.45). -/
 theorem isProjectiveMeasureFamily_umPartialTraj
     (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] {a : ℕ} (x₀ : Π i : Finset.Iic a, X i) :
@@ -1034,7 +1302,7 @@ def umTrajContent (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n 
     AddContent ℝ≥0∞ (measurableCylinders X) :=
   projectiveFamilyContent (isProjectiveMeasureFamily_umPartialTraj κ x₀)
 
-/-- σ-subadditivity of `umTrajContent` on measurable cylinders (B&S Prop. 7.46). -/
+/-- σ-subadditivity of `umTrajContent` on measurable cylinders (B&S Prop. 7.45). -/
 theorem isSigmaSubadditive_umTrajContent
     (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] {a : ℕ} (x₀ : Π i : Finset.Iic a, X i) :
@@ -1056,7 +1324,7 @@ theorem measurable_umTrajFun
       (universallyMeasurableSpace inferInstance) _ (umTrajFun κ a) := by
   sorry
 
-/-- Universally measurable Ionescu–Tulcea trajectory kernel (B&S Prop. 7.46). -/
+/-- Universally measurable Ionescu–Tulcea trajectory kernel (B&S Prop. 7.45). -/
 def umTraj (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] (a : ℕ) :
     UMKernel (Π i : Finset.Iic a, X i) (Π n, X n) :=
@@ -1078,7 +1346,7 @@ instance instIsMarkovKernelUmTraj
     IsMarkovKernel (umTraj κ a) :=
   isMarkovKernel_umTraj κ a
 
-/-- Trajectory probability law on `Π n, X n` (B&S Prop. 7.46). -/
+/-- Trajectory probability law on `Π n, X n` (B&S Prop. 7.45). -/
 def umTrajMeasure (μ₀ : ProbabilityMeasure (X 0))
     (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] :
@@ -1088,7 +1356,7 @@ def umTrajMeasure (μ₀ : ProbabilityMeasure (X 0))
     (fun x₀ ↦ UMKernel.eval (umTraj κ 0)
       ((MeasurableEquiv.piUnique (fun i : Finset.Iic 0 ↦ X i)).symm x₀))
 
-/-- Prefix marginal consistency of `umTraj` (B&S Prop. 7.46). -/
+/-- Prefix marginal consistency of `umTraj` (B&S Prop. 7.45). -/
 theorem umTraj_map_frestrictLe
     (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] (a b : ℕ) (x₀ : Π i : Finset.Iic a, X i) :
@@ -1096,7 +1364,7 @@ theorem umTraj_map_frestrictLe
       UMKernel.eval (umPartialTraj κ a b) x₀ := by
   sorry
 
-/-- Uniqueness of `umTraj` from its prefix marginals (B&S Prop. 7.46). -/
+/-- Uniqueness of `umTraj` from its prefix marginals (B&S Prop. 7.45). -/
 theorem eq_umTraj (κ : (n : ℕ) → UMKernel (Π i : Finset.Iic n, X i) (X (n + 1)))
     [∀ n, IsMarkovKernel (κ n)] {a : ℕ}
     (η : UMKernel (Π i : Finset.Iic a, X i) (Π n, X n))
@@ -1112,7 +1380,7 @@ theorem isProbabilityMeasure_umTrajMeasure (μ₀ : ProbabilityMeasure (X 0))
     IsProbabilityMeasure (umTrajMeasure μ₀ κ) := by
   sorry
 
-/-- Almost-everywhere Borel realization of `umTrajMeasure` (B&S Prop. 7.46, Lem. 7.28). -/
+/-- Almost-everywhere Borel realization of `umTrajMeasure` (B&S Prop. 7.45, Lem. 7.28). -/
 theorem exists_borel_trajMeasure_eq_universalTrajMeasure
     [∀ n, CountablyGenerated (X (n + 1))]
     (μ₀ : ProbabilityMeasure (X 0))
@@ -1130,80 +1398,6 @@ theorem exists_borel_trajMeasure_eq_universalTrajMeasure
 end UMIonescuTulcea
 
 end Layer2
-
-/-! ### Descriptive space classes (§5.1–§5.2 definitions used in Layers 3–5) -/
-
-section DescriptiveSpaceClasses
-
-/-- Topological Suslin space: Hausdorff with `AnalyticSet univ` (D&M A III.16, III.67). -/
-class IsSuslinTopSpace (X : Type u) [TopologicalSpace X] : Prop where
-  toT2Space : T2Space X
-  analyticSet_univ : AnalyticSet (Set.univ : Set X)
-
-/-- Topological Lusin space: Hausdorff with a finer Polish topology (D&M A III.16, III.67). -/
-class IsLusinTopSpace (X : Type u) [τ : TopologicalSpace X] : Prop where
-  toT2Space : T2Space X
-  exists_polish_le : ∃ τ' : TopologicalSpace X, τ' ≤ τ ∧ @PolishSpace X τ'
-
-attribute [instance 150] IsSuslinTopSpace.toT2Space
-attribute [instance 100] IsLusinTopSpace.toT2Space
-
-/-- `IsLusinTopSpace` instance for `PolishSpace`. -/
-instance PolishSpace.instIsLusinTopSpace {X : Type u} [τ : TopologicalSpace X] [PolishSpace X] :
-    IsLusinTopSpace X :=
-  ⟨inferInstance, τ, le_rfl, inferInstance⟩
-
-/-- `IsSuslinTopSpace` instance for `PolishSpace`. -/
-instance (priority := 150) PolishSpace.instIsSuslinTopSpace {X : Type u}
-    [TopologicalSpace X] [PolishSpace X] :
-    IsSuslinTopSpace X :=
-  ⟨inferInstance, by borelize X; exact MeasurableSet.univ.analyticSet⟩
-
-/-- Every topological Lusin space is topological Suslin (D&M A III.67). -/
-theorem isSuslinTopSpace_of_isLusinTopSpace (X : Type u)
-    [TopologicalSpace X] [IsLusinTopSpace X] :
-    IsSuslinTopSpace X := by
-  sorry
-
-/-- `IsSuslinTopSpace` instance for `IsLusinTopSpace`. -/
-instance (priority := 100) IsLusinTopSpace.instIsSuslinTopSpace {X : Type u}
-    [TopologicalSpace X] [IsLusinTopSpace X] :
-    IsSuslinTopSpace X :=
-  isSuslinTopSpace_of_isLusinTopSpace X
-
-/-- Analytic measurable space: countably separated measurable image of `ℕ → ℕ` (Cohn §8.6; D&M A
-III.16). -/
-class AnalyticMeasurableSpace (X : Type u) [MeasurableSpace X] : Prop where
-  countablySeparated : CountablySeparated X
-  exists_surjective : IsEmpty X ∨ ∃ f : (ℕ → ℕ) → X, Measurable f ∧ Surjective f
-
-attribute [instance] AnalyticMeasurableSpace.countablySeparated
-
-/-- Every topological Suslin Borel space is an `AnalyticMeasurableSpace` (D&M A III.68). -/
-theorem analyticMeasurableSpace_of_isSuslinTopSpace (X : Type u)
-    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
-    AnalyticMeasurableSpace X := by
-  sorry
-
-/-- `AnalyticMeasurableSpace` instance for topological Suslin Borel spaces. -/
-instance (priority := 150) IsSuslinTopSpace.instAnalyticMeasurableSpace {X : Type u}
-    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
-    AnalyticMeasurableSpace X :=
-  analyticMeasurableSpace_of_isSuslinTopSpace X
-
-/-- Every `StandardBorelSpace` is an `AnalyticMeasurableSpace`. -/
-theorem analyticMeasurableSpace_of_standardBorelSpace (X : Type u)
-    [MeasurableSpace X] [StandardBorelSpace X] :
-    AnalyticMeasurableSpace X := by
-  sorry
-
-/-- `AnalyticMeasurableSpace` instance for `StandardBorelSpace`. -/
-instance (priority := 100) StandardBorelSpace.instAnalyticMeasurableSpace {X : Type u}
-    [MeasurableSpace X] [StandardBorelSpace X] :
-    AnalyticMeasurableSpace X :=
-  analyticMeasurableSpace_of_standardBorelSpace X
-
-end DescriptiveSpaceClasses
 
 /-! ## Layer 3: Lower and upper semianalytic functions -/
 
@@ -1364,8 +1558,8 @@ def partialSup {X : Type u} {Y : Type v} (D : Set (X × Y)) (f : X × Y → ERea
 
 /-- Restricted-domain partial infimum theorem (B&S Prop. 7.47). -/
 theorem isLowerSemianalytic_partialInf_of_inter {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] [T2Space Y]
-    {D : Set (X × Y)} (hD : AnalyticSet D) {f : X × Y → EReal}
+    [TopologicalSpace X] [TopologicalSpace Y]
+    {D : Set (X × Y)} {f : X × Y → EReal}
     (hf : ∀ c : ℝ, AnalyticSet (D ∩ {z : X × Y | f z < (c : EReal)})) :
     IsLowerSemianalytic (partialInf D f) := by
   sorry
@@ -1376,7 +1570,7 @@ theorem isLowerSemianalytic_partialInf {X : Type u} {Y : Type v}
     {D : Set (X × Y)} (hD : AnalyticSet D)
     {f : X × Y → EReal} (hf : IsLowerSemianalytic f) :
     IsLowerSemianalytic (partialInf D f) :=
-  isLowerSemianalytic_partialInf_of_inter hD fun c ↦ hD.inter (hf c)
+  isLowerSemianalytic_partialInf_of_inter fun c ↦ hD.inter (hf c)
 
 /-- Partial supremum theorem over analytic domains. -/
 theorem isUpperSemianalytic_partialSup {X : Type u} {Y : Type v}
@@ -1480,7 +1674,7 @@ operators -/
 def attainmentSet {X : Type u} {Y : Type v} (D : Set (X × Y)) (f : X × Y → EReal) : Set X :=
   {x : X | ∃ y : Y, (x, y) ∈ D ∧ f (x, y) = partialInf D f x}
 
-/-- One-step discounted Bellman infimum operator (B&S Prop. 8.2). -/
+/-- One-step discounted Bellman infimum operator (B&S Props. 7.47–7.48, §8.2). -/
 def bellmanInf {X : Type u} {A : Type v} [MeasurableSpace X] [MeasurableSpace A]
     (D : Set (X × A)) (q : Kernel (X × A) X) (c : X × A → EReal) (α : ℝ)
     (J : X → EReal) (x : X) : EReal :=
@@ -1525,7 +1719,8 @@ theorem IsLowerSemianalytic.exists_universallyMeasurable_exact_on_attainmentSet
         (partialInf D f x = ⊥ → f (x, g x) ≤ (b x : EReal))) := by
   sorry
 
-/-- One-step Bellman preservation and universally measurable policy selection (B&S Prop. 8.2). -/
+/-- One-step Bellman preservation and universally measurable policy selection (B&S Props. 7.47–7.48,
+7.50, §8.2). -/
 theorem IsLowerSemianalytic.bellmanInf_and_exists_policy {X : Type u} {A : Type v}
     [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X]
     [TopologicalSpace A] [IsSuslinTopSpace A] [MeasurableSpace A] [BorelSpace A] [Nonempty A]
@@ -1554,14 +1749,14 @@ theorem IsLowerSemianalytic.bellmanInf_and_exists_policy {X : Type u} {A : Type 
 /-! ### §4.2 Exact and `ε`-optimal Borel selection under semicontinuity, inf-compactness, and
 Carathéodory integrands -/
 
-/-- `K`-inf-compactness: compact sublevel slices over compact `K ⊆ X` (FKZ12 Thm. 2.1; B&S Prop.
-7.33). -/
+/-- `K`-inf-compactness: compact sublevel slices over compact `K ⊆ X` (FKZ13 Thms. 1.2, 3.1; B&S
+Prop. 7.33). -/
 def IsInfCompact {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (D : Set (X × Y)) (f : X × Y → EReal) : Prop :=
   ∀ (K : Set X), IsCompact K → ∀ c : ℝ,
     IsCompact {p : X × Y | p ∈ D ∧ p.1 ∈ K ∧ f p ≤ (c : EReal)}
 
-/-- Exact Borel minimizer under `IsInfCompact` (FKZ12 Thm. 2.1; FKZ13 Thms. 1.1–1.2). -/
+/-- Exact measurable minimizer under `IsInfCompact` (FKZ13 Thms. 1.2, 3.1, 3.3). -/
 theorem IsInfCompact.exists_measurable_minimizer {X : Type u} {Y : Type v}
     [TopologicalSpace X] [T2Space X] [CompactlyGeneratedSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X]
@@ -1572,10 +1767,10 @@ theorem IsInfCompact.exists_measurable_minimizer {X : Type u} {Y : Type v}
       ∃ g : X → Y, Measurable g ∧ ∀ x, (x, g x) ∈ D ∧ f (x, g x) = partialInf D f x := by
   sorry
 
-/-- Exact Borel minimizer for lower semicontinuous objective on compact `Y` (B&S Prop. 7.33). -/
+/-- Exact measurable minimizer for lower semicontinuous objective on compact `Y` (B&S Prop.
+7.33). -/
 theorem LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [T2Space X] [CompactlyGeneratedSpace X]
-    [MeasurableSpace X] [OpensMeasurableSpace X]
+    [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [TopologicalSpace Y] [CompactSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     {D : Set (X × Y)} (hD : IsClosed D) (hne : ∀ x, ∃ y, (x, y) ∈ D)
     {f : X × Y → EReal} (hf : LowerSemicontinuous f) :
@@ -1583,10 +1778,11 @@ theorem LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace {X : Typ
       ∃ g : X → Y, Measurable g ∧ ∀ x, (x, g x) ∈ D ∧ f (x, g x) = partialInf D f x := by
   sorry
 
-/-- `ε`-optimal Borel selection for upper semicontinuous objective on open `D` (B&S Prop. 7.34). -/
+/-- `ε`-optimal measurable selection for upper semicontinuous objective on open `D` (B&S Lem.
+7.21, Prop. 7.34). -/
 theorem UpperSemicontinuous.exists_measurable_eps_optimal_of_isOpen {X : Type u} {Y : Type v}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    [TopologicalSpace Y] [MetrizableSpace Y] [SeparableSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+    [TopologicalSpace Y] [SeparableSpace Y] [MeasurableSpace Y]
     [Nonempty Y] {D : Set (X × Y)} (hD : IsOpen D)
     {f : X × Y → EReal} (hf : UpperSemicontinuous f)
     {ε : ℝ} (hε : 0 < ε) {b : X → ℝ} (hb : Measurable b) :
@@ -1674,8 +1870,8 @@ theorem weaklyMeasurable_iff_measurable_infDist_and_castaing {Ω : Type u} {Y : 
         ∀ U : Set Y, IsOpen U → UniversallyMeasurableSet {ω : Ω | (Γ ω ∩ U).Nonempty}) := by
   sorry
 
-/-- Aumann `μ`-a.e. measurable selection for s-finite `μ` (Cohn Thm. 8.5.3; Castaing–Valadier Thm.
-III.22). -/
+/-- Aumann `μ`-a.e. measurable selection for s-finite `μ` (Cohn Thm. 8.5.3, Cor. 8.5.4;
+Castaing–Valadier Thm. III.22). -/
 theorem MeasurableSet.exists_measurable_ae_mem {Ω : Type u} {Y : Type v}
     [MeasurableSpace Ω] [MeasurableSpace Y] [AnalyticMeasurableSpace Y] [Nonempty Y]
     (μ : Measure Ω) [SFinite μ]
@@ -1684,7 +1880,7 @@ theorem MeasurableSet.exists_measurable_ae_mem {Ω : Type u} {Y : Type v}
   sorry
 
 /-- Exact measurable projection and selection on a complete s-finite measure space (Cohn Thm.
-8.5.3). -/
+8.5.3, Cor. 8.5.4). -/
 theorem MeasurableSet.exists_measurable_mem_of_isComplete {Ω : Type u} {Y : Type v}
     [MeasurableSpace Ω] [MeasurableSpace Y] [AnalyticMeasurableSpace Y] [Nonempty Y]
     (μ : Measure Ω) [SFinite μ] [μ.IsComplete]
@@ -1695,174 +1891,29 @@ theorem MeasurableSet.exists_measurable_mem_of_isComplete {Ω : Type u} {Y : Typ
 
 end Layer4
 
-/-! ## Layer 5: Lusin, Suslin, and Blackwell spaces -/
+/-! ## Layer 5: Suslin probability-measure permanence and Blackwell spaces -/
 
 section Layer5
 
-/-! ### §5.1 Topological Lusin and Suslin spaces -/
+/-! ### §5.1 Lusin and Suslin permanence of `ProbabilityMeasure` -/
 
-/-- Analyticity iff topological Suslin subspace in a Hausdorff space (D&M A III.16, III.67). -/
-theorem isSuslinTopSpace_subtype_iff_analyticSet {Y : Type u} [TopologicalSpace Y] [T2Space Y]
-    {A : Set Y} :
-    IsSuslinTopSpace A ↔ AnalyticSet A := by
-  sorry
-
-/-- Every topological Lusin Borel space is `StandardBorelSpace` (D&M A III.19–20, III.68; Bogachev
-II Thm. 6.7.4). -/
-theorem IsLusinTopSpace.standardBorelSpace (X : Type u)
-    [TopologicalSpace X] [IsLusinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
-    StandardBorelSpace X := by
-  sorry
-
-/-- Compatible Lusin topology iff `StandardBorelSpace` (D&M A III.19–20, III.68). -/
-theorem exists_isLusinTopSpace_borelSpace_iff_standardBorelSpace (X : Type u) [MeasurableSpace X] :
-    (∃ _ : TopologicalSpace X, BorelSpace X ∧ IsLusinTopSpace X) ↔ StandardBorelSpace X := by
-  refine ⟨fun ⟨τ, hB, hL⟩ ↦ @IsLusinTopSpace.standardBorelSpace X τ hL _ hB, fun h ↦ ?_⟩
-  obtain ⟨τ, hB, hP⟩ := h.polish
-  exact ⟨τ, hB, @PolishSpace.instIsLusinTopSpace X τ hP⟩
-
-/-- Separability and hereditary Lindelöfness of topological Suslin spaces (D&M A III.63, III.67). -/
-theorem IsSuslinTopSpace.separableSpace_and_hereditarilyLindelofSpace (X : Type u)
-    [TopologicalSpace X] [IsSuslinTopSpace X] :
-    SeparableSpace X ∧ HereditarilyLindelofSpace X := by
-  sorry
-
-/-- Product Borel identity `BorelSpace (X × Y)` for Suslin spaces (D&M A III.63, III.67). -/
-theorem IsSuslinTopSpace.borelSpace_prod (X : Type u) (Y : Type v)
-    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X]
-    [TopologicalSpace Y] [IsSuslinTopSpace Y] [MeasurableSpace Y] [BorelSpace Y] :
-    BorelSpace (X × Y) := by
-  sorry
-
-/-- Metrizability of compact subsets of topological Suslin spaces (D&M A III.66–67). -/
-theorem IsSuslinTopSpace.metrizableSpace_of_isCompact {X : Type u}
-    [TopologicalSpace X] [IsSuslinTopSpace X] {K : Set X} (hK : IsCompact K) :
-    MetrizableSpace K := by
-  sorry
-
-/-- Countable separation and compact inner regularity on Suslin Borel spaces (D&M A III.68–69). -/
-theorem countablySeparated_and_innerRegular_of_isSuslinTopSpace (X : Type u)
-    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X] :
-    CountablySeparated X ∧
-      ∀ (μ : Measure X) [IsFiniteMeasure μ], μ.InnerRegularCompactLTTop := by
-  sorry
-
-/-- Continuous image permanence for `IsSuslinTopSpace` and `IsLusinTopSpace`. -/
-theorem isSuslinTopSpace_and_isLusinTopSpace_image {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {f : X → Y} (hf : Continuous f) :
-    (IsSuslinTopSpace X → Surjective f → IsSuslinTopSpace Y) ∧
-      (IsLusinTopSpace X → Bijective f → IsLusinTopSpace Y) := by
-  sorry
-
-/-- Countable products preserve `IsLusinTopSpace`. -/
-theorem IsLusinTopSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, TopologicalSpace (X i)] [∀ i, IsLusinTopSpace (X i)] :
-    IsLusinTopSpace (Π i, X i) := by
-  sorry
-
-/-- Countable products preserve `IsSuslinTopSpace`. -/
-theorem IsSuslinTopSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, TopologicalSpace (X i)] [∀ i, IsSuslinTopSpace (X i)] :
-    IsSuslinTopSpace (Π i, X i) := by
-  sorry
-
-/-- Countable disjoint sums preserve `IsLusinTopSpace`. -/
-theorem IsLusinTopSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, TopologicalSpace (X i)] [∀ i, IsLusinTopSpace (X i)] :
-    IsLusinTopSpace (Σ i, X i) := by
-  sorry
-
-/-- Countable disjoint sums preserve `IsSuslinTopSpace`. -/
-theorem IsSuslinTopSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, TopologicalSpace (X i)] [∀ i, IsSuslinTopSpace (X i)] :
-    IsSuslinTopSpace (Σ i, X i) := by
-  sorry
-
-/-- Borel subsets of topological Lusin spaces are topological Lusin. -/
-theorem IsLusinTopSpace.subtype_of_measurableSet {X : Type u}
-    [TopologicalSpace X] [IsLusinTopSpace X] [MeasurableSpace X] [BorelSpace X]
-    {A : Set X} (hA : MeasurableSet A) :
-    IsLusinTopSpace A := by
-  sorry
-
-/-- `IsLusinTopSpace` permanence for `ProbabilityMeasure X` (D&M A III.60; Bogachev II §8.9;
-Schwartz I.II.5). -/
+/-- `IsLusinTopSpace` permanence for `ProbabilityMeasure X` (Bogachev II Thm. 8.9.6; cf. D&M A
+III.60). -/
 theorem isLusinTopSpace_probabilityMeasure (X : Type u)
     [TopologicalSpace X] [T35Space X] [IsLusinTopSpace X]
     [MeasurableSpace X] [BorelSpace X] :
     IsLusinTopSpace (ProbabilityMeasure X) := by
   sorry
 
-/-- `IsSuslinTopSpace` permanence for `ProbabilityMeasure X` (D&M A III.60; Bogachev II §8.9;
-Schwartz I.II.5). -/
+/-- `IsSuslinTopSpace` permanence for `ProbabilityMeasure X` (Bogachev II Thm. 8.9.6; cf. D&M A
+III.60). -/
 theorem isSuslinTopSpace_probabilityMeasure (X : Type u)
     [TopologicalSpace X] [T35Space X] [IsSuslinTopSpace X]
     [MeasurableSpace X] [BorelSpace X] :
     IsSuslinTopSpace (ProbabilityMeasure X) := by
   sorry
 
-/-- Analytic graph theorem between topological Suslin Borel spaces (D&M A III.22, III.68). -/
-theorem analyticSet_graph_iff_measurable_of_isSuslinTopSpace {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [IsSuslinTopSpace X] [MeasurableSpace X] [BorelSpace X]
-    [TopologicalSpace Y] [IsSuslinTopSpace Y] [MeasurableSpace Y] [BorelSpace Y]
-    {f : X → Y} :
-    AnalyticSet {p : X × Y | p.2 = f p.1} ↔ Measurable f := by
-  sorry
-
-/-! ### §5.2 Analytic measurable spaces and Souslin image preservation -/
-
-/-- Cantor analytic isomorphism for `AnalyticMeasurableSpace` (Cohn §8.6; D&M A III.20). -/
-theorem analyticMeasurableSpace_iff_exists_measurableEquiv_analyticSet (X : Type u)
-    [MeasurableSpace X] :
-    AnalyticMeasurableSpace X ↔
-      ∃ (A : Set (ℕ → Bool)), AnalyticSet A ∧ Nonempty (X ≃ᵐ A) := by
-  sorry
-
-/-- Topological Suslin characterization of `AnalyticMeasurableSpace` (D&M A III.16, III.68). -/
-theorem analyticMeasurableSpace_iff_exists_isSuslinTopSpace (X : Type u) [MeasurableSpace X] :
-    AnalyticMeasurableSpace X ↔ ∃ _ : TopologicalSpace X, BorelSpace X ∧ IsSuslinTopSpace X := by
-  sorry
-
-/-- Every `AnalyticMeasurableSpace` is countably generated and separates points (Cohn §8.6). -/
-theorem AnalyticMeasurableSpace.countablyGenerated_and_separatesPoints (X : Type u)
-    [MeasurableSpace X] [AnalyticMeasurableSpace X] :
-    CountablyGenerated X ∧ SeparatesPoints X := by
-  sorry
-
-/-- Binary products preserve `AnalyticMeasurableSpace` across universes (Cohn §8.6). -/
-theorem AnalyticMeasurableSpace.prod (X : Type u) (Y : Type v)
-    [MeasurableSpace X] [AnalyticMeasurableSpace X]
-    [MeasurableSpace Y] [AnalyticMeasurableSpace Y] :
-    AnalyticMeasurableSpace (X × Y) := by
-  sorry
-
-/-- Countable products preserve `AnalyticMeasurableSpace`. -/
-theorem AnalyticMeasurableSpace.pi {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, MeasurableSpace (X i)] [∀ i, AnalyticMeasurableSpace (X i)] :
-    AnalyticMeasurableSpace (Π i, X i) := by
-  sorry
-
-/-- Countable disjoint sums preserve `AnalyticMeasurableSpace`. -/
-theorem AnalyticMeasurableSpace.sigma {ι : Type*} [Countable ι] {X : ι → Type u}
-    [∀ i, MeasurableSpace (X i)] [∀ i, AnalyticMeasurableSpace (X i)] :
-    AnalyticMeasurableSpace (Σ i, X i) := by
-  sorry
-
-/-- Measurable subsets preserve `AnalyticMeasurableSpace`. -/
-theorem AnalyticMeasurableSpace.subtype_of_measurableSet {X : Type u}
-    [MeasurableSpace X] [AnalyticMeasurableSpace X] {A : Set X} (hA : MeasurableSet A) :
-    AnalyticMeasurableSpace A := by
-  sorry
-
-/-- Souslin image preservation for `AnalyticMeasurableSpace` (D&M A III.18, III.21; Cohn §8.6). -/
-theorem AnalyticMeasurableSpace.of_measurable_surjective {X : Type u} {Y : Type v}
-    [MeasurableSpace X] [AnalyticMeasurableSpace X]
-    [MeasurableSpace Y] [CountablySeparated Y]
-    {f : X → Y} (hf : Measurable f) (hsurj : Surjective f) :
-    AnalyticMeasurableSpace Y := by
-  sorry
-
-/-! ### §5.3 Blackwell and strongly Blackwell spaces, atom determination, and the Borel graph
+/-! ### §5.2 Blackwell and strongly Blackwell spaces, atom determination, and the Borel graph
 theorem -/
 
 /-- Equality of `measurableAtom` partitions for two σ-algebras on `X` (Cohn §8.6). -/
@@ -1930,7 +1981,7 @@ theorem isStronglyBlackwellSpace_iff_eq_of_sameMeasurableAtoms (X : Type u)
           SameMeasurableAtoms m₁ m₂ → m₁ = m₂ := by
   sorry
 
-/-- Blackwell's sub-σ-algebra theorem for `AnalyticMeasurableSpace` (Blackwell Thm. 1; Cohn Thm.
+/-- Blackwell's sub-σ-algebra theorem for `AnalyticMeasurableSpace` (Blackwell Thm. 3; Cohn Thm.
 8.6.7; D&M A III.26). -/
 theorem isStronglyBlackwellSpace_of_analyticMeasurableSpace (X : Type u)
     [MeasurableSpace X] [AnalyticMeasurableSpace X] :
@@ -1943,7 +1994,7 @@ instance AnalyticMeasurableSpace.instIsStronglyBlackwellSpace {X : Type u}
     IsStronglyBlackwellSpace X :=
   isStronglyBlackwellSpace_of_analyticMeasurableSpace X
 
-/-- Mackey–Blackwell theorem on `AnalyticMeasurableSpace` (Blackwell Thms. 4–5; Cohn Thm. 8.6.7; D&M
+/-- Mackey–Blackwell theorem on `AnalyticMeasurableSpace` (Blackwell Thm. 3; Cohn Thm. 8.6.7; D&M
 A III.26). -/
 theorem eq_of_countablyGenerated_separatesPoints {X : Type u}
     [m : MeasurableSpace X] [AnalyticMeasurableSpace X]

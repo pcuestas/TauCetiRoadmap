@@ -2,24 +2,29 @@
 
 **Summary.** The Borel probability measures on a Polish space form a Polish space, and those on a
 standard Borel space form a standard Borel space. On this foundation the roadmap builds the measure
-theory of discrete-time stochastic control on Borel and Suslin spaces: universally measurable sets,
-maps and kernels, lower semianalytic functions, and measurable selection.
+theory of discrete-time stochastic control on Borel and Suslin spaces: topological Lusin and Suslin
+spaces, universally measurable sets, maps and kernels, semianalytic functions, measurable selection,
+and Blackwell spaces.
 
-Layer 1 proves that the Lévy–Prokhorov metric is complete, so that probability and finite Borel
+Layer 0 develops topological Lusin and Suslin spaces and analytic measurable spaces, establishing
+their permanence properties, compact metrizability, compact inner regularity, Cantor analytic
+coding, and the analytic graph theorem. Layer 1 proves that the Lévy–Prokhorov metric is complete
+and builds a cemetery-point homeomorphism for finite measures, so that probability and finite Borel
 measures on a Polish space form Polish spaces; it adds weak embeddings with Gδ ranges, the Giry
 barycenter, regular conditional probabilities as measurable maps into the space of probability
 measures, and joint measurability and semicontinuity of (x, P) ↦ ∫ f(x, y) P(dy) under the
 convention ∞ − ∞ = +∞. Layer 2 constructs the universal σ-algebra, closed under Souslin's operation
 and, on a product of uncountable Polish spaces, strictly larger than the product of the universal
 σ-algebras; s-finite universally measurable kernels compose, satisfy Fubini–Tonelli, and generate
-trajectory laws by the Ionescu–Tulcea theorem. Layer 3 shows that lower and upper semianalytic
-functions are stable under partial infima over analytic domains and under integration against
-s-finite Borel kernels. Layer 4 derives the selection theorems: ε-optimal universally measurable
-selectors that are exact wherever the infimum is attained, yielding one step of the Bellman
-recursion; exact Borel minimizers under inf-compactness; the measurable maximum theorem and
-Filippov's lemma; and the theorems of Sainte-Beuve, Aumann, and Castaing–Valadier over an arbitrary
-measurable base. Layer 5 classifies Lusin, Suslin, and Blackwell spaces, proving their permanence
-properties, Blackwell's sub-σ-algebra theorem, quotient factorization, and the Borel graph theorem.
+trajectory laws by the Ionescu–Tulcea theorem. Layer 3 shows that lower semianalytic functions are
+stable under partial infima, upper semianalytic functions are stable under partial suprema over
+analytic domains, and both classes are stable under integration against s-finite Borel kernels.
+Layer 4 derives the selection theorems: ε-optimal universally measurable selectors exact wherever
+the infimum is attained, yielding one step of the Bellman recursion; exact measurable minimizers
+under inf-compactness; the measurable maximum theorem and Filippov's lemma; and the theorems of
+Sainte-Beuve, Aumann, and Castaing–Valadier over an arbitrary measurable base. Layer 5 proves Lusin
+and Suslin permanence for spaces of probability measures and establishes Blackwell's sub-σ-algebra
+theorem, quotient factorization, and the Borel graph theorem.
 
 The roadmap supplies Polish spaces of measures and universally measurable selection of transport
 plans to [OptimalTransport](../OptimalTransport/README.md), the unfiltered descriptive foundation to
@@ -32,12 +37,14 @@ and [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md).
 
 - **Polish, Suslin, and standard Borel spaces.** A *Polish Borel space* carries
   `[TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]`. A *topological Suslin
-  space* (`IsSuslinTopSpace X`) is a Hausdorff continuous image of `ℕ → ℕ` (or empty), and a
-  *topological Lusin space* (`IsLusinTopSpace X`) is a Hausdorff coarsening of a Polish topology. On
-  `[StandardBorelSpace X]`, `upgradeStandardBorel X` supplies a compatible Polish topology.
+  space* (`IsSuslinTopSpace X`, §0.1) is a Hausdorff continuous image of `ℕ → ℕ` (or empty), and a
+  *topological Lusin space* (`IsLusinTopSpace X`, §0.1) is a Hausdorff coarsening of a Polish
+  topology. On `[StandardBorelSpace X]`, `upgradeStandardBorel X` supplies a compatible Polish
+  topology.
 - **Measure spaces.** `ProbabilityMeasure X` and `FiniteMeasure X` carry Mathlib's weak topology
   under `[OpensMeasurableSpace X]` and the Giry σ-algebra for any `[MeasurableSpace X]`; on Polish
-  Borel spaces, Tau Ceti identifies Giry with weak Borel.
+  Borel spaces, Tau Ceti identifies Giry with weak Borel for `ProbabilityMeasure X` and §1.1 extends
+  this identification to `FiniteMeasure X`.
 - **Extended-real arithmetic.** Objectives take values in `EReal`. Because Mathlib's `+` gives
   `⊤ + ⊥ = ⊥`, §1.3 defines `erealUpperAdd a b := -((-a) + (-b))` (`⊤ ⊕ ⊥ = ⊤`) and
   `erealIntegral μ f` with `∞ − ∞ = +∞` when `∫⁻ f⁺ = ∞` (B&S §7.4.4).
@@ -53,6 +60,112 @@ and [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md).
   `D_x = ∅`. Total selectors `X → Y` assume `[Nonempty Y]`. All target signatures live in
   `TauCetiRoadmap.PolishProbabilityMeasuresAndSemianalyticSelection`.
 
+## Layer 0: Topological Lusin and Suslin spaces and analytic measurable spaces
+
+### 0.1 Topological Lusin and Suslin spaces
+
+**Definitions.**
+
+- `IsSuslinTopSpace` (D&M A III.16, III.67): `[TopologicalSpace X]` with `T2Space X` and
+  `AnalyticSet (Set.univ : Set X)` (`PolishSpace.instIsSuslinTopSpace`,
+  `IsLusinTopSpace.instIsSuslinTopSpace`).
+- `IsLusinTopSpace` (D&M A III.16, III.67): `[τ : TopologicalSpace X]` with `T2Space X` and a finer
+  Polish topology `τ' ≤ τ` (`PolishSpace.instIsLusinTopSpace`).
+
+**Targets.**
+
+1. **Hierarchy, subspaces, and images** (D&M A III.16, III.67–68; Bogachev II §§6.6–6.7). Every
+   `IsLusinTopSpace` is `IsSuslinTopSpace` (`isSuslinTopSpace_of_isLusinTopSpace`); in Hausdorff
+   `Y`, `IsSuslinTopSpace A ↔ AnalyticSet A` (`isSuslinTopSpace_subtype_iff_analyticSet`);
+   continuous Hausdorff surjections preserve `IsSuslinTopSpace` and continuous Hausdorff bijections
+   preserve `IsLusinTopSpace` (`isSuslinTopSpace_and_isLusinTopSpace_image`).
+2. **Standard Borel equivalence and topological structure** (D&M A III.19–20, III.63–69; Bogachev II
+   Thm. 6.7.4). Every `IsLusinTopSpace` Borel space is `StandardBorelSpace`
+   (`IsLusinTopSpace.standardBorelSpace`), characterizing standard Borel spaces by existence of a
+   compatible Lusin topology (`exists_isLusinTopSpace_borelSpace_iff_standardBorelSpace`). Every
+   `IsSuslinTopSpace` is separable and hereditarily Lindelöf
+   (`IsSuslinTopSpace.separableSpace_and_hereditarilyLindelofSpace`), satisfies `BorelSpace (X × Y)`
+   on products (`IsSuslinTopSpace.borelSpace_prod`), has metrizable compact subsets
+   (`IsSuslinTopSpace.metrizableSpace_of_isCompact`), and (when Borel) is `CountablySeparated` with
+   compact inner regular finite Borel measures
+   (`countablySeparated_and_innerRegular_of_isSuslinTopSpace`).
+3. **Permanence** (D&M A III.67–68; Bogachev II §6.6). Countable products (`IsLusinTopSpace.pi`,
+   `IsSuslinTopSpace.pi`) and countable disjoint sums (`IsLusinTopSpace.sigma`,
+   `IsSuslinTopSpace.sigma`) preserve both classes; Borel subsets of `IsLusinTopSpace` Borel spaces
+   are `IsLusinTopSpace` (`IsLusinTopSpace.subtype_of_measurableSet`).
+4. **Analytic graph theorem** (D&M A III.22, III.68). Between `IsSuslinTopSpace` Borel `X, Y`,
+   `AnalyticSet {p : X × Y | p.2 = f p.1} ↔ Measurable f`
+   (`analyticSet_graph_iff_measurable_of_isSuslinTopSpace`).
+
+**Route.**
+
+For `IsLusinTopSpace.standardBorelSpace`, `measurableSet_range_of_continuous_injective` on open sets
+of the finer Polish `τ' ≤ τ` forces `borel τ' = borel τ`. Surjecting `ℕ → ℕ` transfers separability
+and hereditary Lindelöfness, yielding `borelSpace_prod`; on compact `K`, `(K × K) \ Δ` is Lindelöf
+and yields a countable separating family in `C(K, ℝ)` embedding `K` into `ℕ → ℝ` (applying
+`metrizableSpace_of_t3_secondCountable`). Countable separation separates cylinder images by
+`AnalyticSet.measurablySeparable`, and Choquet capacitability gives compact inner regularity.
+Target 4 applies `AnalyticSet.measurableSet_of_compl`.
+
+*Needs:* Mathlib `AnalyticSet.measurablySeparable`, `AnalyticSet.measurableSet_of_compl`,
+`MeasureTheory.measurableSet_range_of_continuous_injective`,
+`PolishSpace.exists_nat_nat_continuous_surjective`, `HereditarilyLindelofSpace`,
+`TopologicalSpace.metrizableSpace_of_t3_secondCountable`, `Measure.InnerRegularCompactLTTop`;
+Tau Ceti `TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`,
+`TauCeti.IsChoquetCapacity.measure`.
+
+**Checks.**
+
+- A separable Hilbert space in its weak topology is `IsLusinTopSpace` and `T35Space` (hence
+  `StandardBorelSpace`), and its closed unit ball is metrizable by target 2.
+- A non-Borel analytic `A ⊆ ℝ` is `IsSuslinTopSpace` and not `IsLusinTopSpace`.
+
+### 0.2 Analytic measurable spaces and Souslin image preservation
+
+**Definitions.**
+
+- `AnalyticMeasurableSpace` (Cohn §8.6; D&M A III.16): `[MeasurableSpace X]` with
+  `CountablySeparated X` and `IsEmpty X ∨ ∃ f : (ℕ → ℕ) → X, Measurable f ∧ Surjective f`.
+
+**Targets.**
+
+1. **Characterizations and inclusions** (Cohn §8.6; D&M A III.16, III.20, III.68).
+   `AnalyticMeasurableSpace X` holds iff `X` is measurably isomorphic (`≃ᵐ`) to an analytic subset
+   of `ℕ → Bool` (`analyticMeasurableSpace_iff_exists_measurableEquiv_analyticSet`), and iff `X`
+   admits a compatible `IsSuslinTopSpace` topology
+   (`analyticMeasurableSpace_iff_exists_isSuslinTopSpace`). Every `IsSuslinTopSpace` Borel space and
+   every `StandardBorelSpace` is `AnalyticMeasurableSpace`
+   (`analyticMeasurableSpace_of_isSuslinTopSpace`, `IsSuslinTopSpace.instAnalyticMeasurableSpace`,
+   `analyticMeasurableSpace_of_standardBorelSpace`,
+   `StandardBorelSpace.instAnalyticMeasurableSpace`).
+2. **Structure and permanence** (Cohn §8.6; D&M A III.18, III.21). Every `AnalyticMeasurableSpace`
+   is `CountablyGenerated` and `SeparatesPoints`
+   (`AnalyticMeasurableSpace.countablyGenerated_and_separatesPoints`). The class is preserved by
+   binary products across universes (`AnalyticMeasurableSpace.prod`), countable products
+   (`AnalyticMeasurableSpace.pi`), countable disjoint sums (`AnalyticMeasurableSpace.sigma`),
+   measurable subsets (`AnalyticMeasurableSpace.subtype_of_measurableSet`), and countably separated
+   measurable surjective images (`AnalyticMeasurableSpace.of_measurable_surjective`).
+
+**Route.**
+
+Embed `[CountablySeparated X]` into `ℕ → Bool` via
+`measurable_injection_nat_bool_of_countablySeparated` (`j`); for measurable `E ⊆ X`, `j '' E` and
+`j '' Eᶜ` are disjoint analytic images of `ℕ → ℕ` and separate by a Borel set via
+`AnalyticSet.measurablySeparable`, proving `j` is a measurable isomorphism onto analytic
+`Set.range j` (whose subspace topology gives the `IsSuslinTopSpace` equivalence). Permanence
+composes surjections from `(ℕ → ℕ)²`, `ℕ → (ℕ → ℕ)`, `ℕ × (ℕ → ℕ)`, and Borel subsets `f ⁻¹' A` of
+`ℕ → ℕ`.
+
+*Needs:* §0.1; Mathlib `MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated`,
+`AnalyticSet.measurablySeparable`, `MeasurableSet.analyticSet_image`.
+
+**Checks.**
+
+- Countable separation on the codomain is sharp in `of_measurable_surjective`: the identity
+  `(ℝ, borel ℝ) → (ℝ, countable-cocountable)` is a measurable surjection onto a
+  non-countably-generated space.
+- Any non-Borel analytic `A ⊆ ℝ` is `AnalyticMeasurableSpace` and not `StandardBorelSpace`.
+
 ## Layer 1: Polish and standard Borel spaces of probability measures, measure-valued disintegration, and integration functionals
 
 ### 1.1 Lévy–Prokhorov completeness, Polish and standard Borel measure spaces, and Giry barycenters
@@ -65,26 +178,29 @@ and [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md).
 **Targets.**
 
 1. **Weak embeddings and `Gδ` concentration** (Billingsley Thm. 2.1; Bogachev II Thm. 8.2.3; B&S
-   Lem. 7.21, Props. 7.20, 7.23; Kechris Thms. 17.20, 17.23). Pushforward along a topological
+   Lem. 7.10, Props. 7.21, 7.23; Kechris Thms. 17.20, 17.23). Pushforward along a topological
    embedding from Borel `X` into Borel `[HasOuterApproxClosed Y]` is a weak embedding
    (`isEmbedding_probabilityMeasure_map`). For `Gδ` `s ⊆ Y` under
    `[HasOuterApproxClosed Y] [OpensMeasurableSpace Y]`, `{P | P s = 1}` is `Gδ`
    (`isGδ_setOf_probabilityMeasure_apply_eq_one_of_isGδ`). Between Polish Borel spaces,
    `P ↦ P.map e` embeds onto `{Q | Q (Set.range e) = 1}`, which is `Gδ`
    (`isEmbedding_and_isGδ_range_map_probabilityMeasure`).
-2. **Lévy–Prokhorov completeness** (B&S Prop. 7.20; Billingsley Thm. 6.8; Bogachev II Thm. 8.9.4).
-   On complete separable metric Borel `X`, `LevyProkhorov (ProbabilityMeasure X)` and
+2. **Lévy–Prokhorov completeness** (Billingsley Thm. 6.8; Bogachev II Thm. 8.9.4). On complete
+   separable metric Borel `X`, `LevyProkhorov (ProbabilityMeasure X)` and
    `LevyProkhorov (FiniteMeasure X)` are complete (`completeSpace_levyProkhorov_probabilityMeasure`,
    `instCompleteSpaceLevyProkhorovProbabilityMeasure`, `completeSpace_levyProkhorov_finiteMeasure`,
    `instCompleteSpaceLevyProkhorovFiniteMeasure`).
-3. **Polish and standard Borel structure** (B&S Prop. 7.23; Kechris Thm. 17.23; Bogachev II Thm.
-   8.9.4; Cohn §8.4). For Polish Borel `X`, `ProbabilityMeasure X` is completely metrizable and
-   Polish (`isCompletelyMetrizableSpace_probabilityMeasure`, `polishSpace_probabilityMeasure`,
-   `instPolishSpaceProbabilityMeasure`) and `FiniteMeasure X` is Polish
-   (`polishSpace_finiteMeasure`, `instPolishSpaceFiniteMeasure`). For `[StandardBorelSpace X]`, both
-   are standard Borel (`standardBorelSpace_probabilityMeasure`,
-   `instStandardBorelSpaceProbabilityMeasure`, `standardBorelSpace_finiteMeasure`,
-   `instStandardBorelSpaceFiniteMeasure`).
+3. **Polish and standard Borel structure** (B&S Prop. 7.23, Cor. 7.25.1; Kechris Thms. 17.23–17.24;
+   Bogachev II Thm. 8.9.4). For Polish Borel `X`, `ProbabilityMeasure X` is completely metrizable
+   and Polish (`isCompletelyMetrizableSpace_probabilityMeasure`, `polishSpace_probabilityMeasure`,
+   `instPolishSpaceProbabilityMeasure`), and `FiniteMeasure X` maps by a cemetery-point weak
+   homeomorphism and measurable equivalence `μ ↦ (1 + μ univ)⁻¹ • (μ.map Sum.inl + δ_{Sum.inr ()})`
+   onto the open subspace `{Q | 0 < Q {Sum.inr ()}}` of `ProbabilityMeasure (X ⊕ Unit)`
+   (`exists_finiteMeasure_cemetery_homeomorph`), yielding Giry–Borel identification
+   (`borelSpace_finiteMeasure`) and Polishness (`polishSpace_finiteMeasure`,
+   `instPolishSpaceFiniteMeasure`). For `[StandardBorelSpace X]`, both are standard Borel
+   (`standardBorelSpace_probabilityMeasure`, `instStandardBorelSpaceProbabilityMeasure`,
+   `standardBorelSpace_finiteMeasure`, `instStandardBorelSpaceFiniteMeasure`).
 4. **Convex mixtures and Giry barycenter** (Giry; Kechris §17.E). `ProbabilityMeasure.convexComb` is
    jointly continuous under `[OpensMeasurableSpace X]` (`continuous_convexComb`). `barycenter` is
    Giry measurable (`measurable_barycenter`), satisfies the unit (`barycenter_diracProba`) and
@@ -98,12 +214,20 @@ and [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md).
 
 For reverse net convergence in target 1, approximate `∫ g dμ_i` (`0 ≤ g ≤ 1`) to error `1 / k` by
 `(1 / k) ∑_{j=1}^k μ_i({g ≥ j / k})` and apply closed-set portmanteau. For Lévy–Prokhorov
-completeness, singleton tightness and the Cauchy property give concentric `2⁻ᵐ`-balls of uniform
-mass `> 1 - ε · 2⁻⁽ᵐ⁺¹⁾`, so Prokhorov compactness extracts a limit; normalizing nonzero mass
-handles `FiniteMeasure X`. Polishness transports completeness via `probabilityMeasureHomeomorph` and
-Tau Ceti second countability, while `FiniteMeasure X` splits into `{0}` and
-`Ioi (0 : ℝ≥0) × ProbabilityMeasure X`. Standard Borel uses `upgradeStandardBorel X`; Giry laws
-follow from `Measure.bind`.
+completeness on `ProbabilityMeasure X`, fix `ε > 0` and summable `ε_m`: for each `m`, choose a
+Cauchy index `N_m`, approximate `P_{N_m}` by a compact set (`isTightMeasureSet_singleton`), cover it
+by finitely many `2⁻⁽ᵐ⁺¹⁾`-balls, transfer mass to `n ≥ N_m` via the Lévy–Prokhorov inequality, and
+cover the finitely many `n < N_m` similarly to obtain closed sets `F_m` covered by finitely many
+`2⁻ᵐ`-balls with `inf_n P_n(F_m) ≥ 1 - ε_m`; then `⋂ m, F_m` is closed and totally bounded, hence
+compact, so Prokhorov compactness extracts a limit. For `FiniteMeasure X`, first prove total mass
+converges: if the limiting mass is `0`, `FiniteMeasure.tendsto_zero_of_tendsto_zero_mass` finishes
+directly; if positive, normalize to `ProbabilityMeasure X`. Polishness of `ProbabilityMeasure X`
+transports completeness via `probabilityMeasureHomeomorph` and Tau Ceti second countability. For
+`FiniteMeasure X`, the cemetery-point map into `ProbabilityMeasure (X ⊕ Unit)` (`Sum.borelSpace`,
+works even for empty `X`) lands homeomorphically and measurably on the open set
+`{Q | 0 < Q {Sum.inr ()}}`, immediately transporting `BorelSpace`, `PolishSpace`, and
+`StandardBorelSpace` without a disjoint-sum split. Standard Borel uses `upgradeStandardBorel X`;
+Giry laws follow from `Measure.bind`.
 
 *Needs:* Mathlib `LevyProkhorov.probabilityMeasureHomeomorph`,
 `isCompact_closure_of_isTightMeasureSet`, `isTightMeasureSet_singleton`,
@@ -114,15 +238,19 @@ follow from `Measure.bind`.
 `FiniteMeasure.tendsto_zero_of_tendsto_zero_mass`, `isProbabilityMeasure_bind`; Tau Ceti
 `MeasureTheory.ProbabilityMeasure.convexComb`,
 `MeasureTheory.ProbabilityMeasure.instSecondCountableTopology`,
-`TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace`.
+`TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace`, `Sum.borelSpace`.
 
 **Checks.**
 
 - For empty `X`, `ProbabilityMeasure X = ∅` and `FiniteMeasure X = {0}`, both Polish and standard
-  Borel.
-- `[HasOuterApproxClosed Y]` is sharp: on `[0, ω₁]`, the Dieudonné measure `P` has `P([0, ω₁)) = 1`
-  and `P({ω₁}) = 0` yet `∫ f dP = f(ω₁)` for all `f ∈ C([0, ω₁])` (Bogachev II Ex. 7.1.3). Both
-  `[BorelSpace X]` (`borel ⊔ {E}`) and `[BorelSpace Y]` (`mY = ⊤`) are likewise needed.
+  Borel; the cemetery map sends `0` to `δ_{Sum.inr ()}` in `ProbabilityMeasure (Empty ⊕ Unit)`.
+- `HasOuterApproxClosed Y` cannot in general be omitted: on `[0, ω₁]`, the Dieudonné measure `P` has
+  `P([0, ω₁)) = 1` and `P({ω₁}) = 0` yet `∫ f dP = f(ω₁)` for all `f ∈ C([0, ω₁])`, refuting `Gδ`
+  concentration (Bogachev II Ex. 7.1.3); for weak embedding, on `Y = {a, b, c}` with opens
+  `∅, {c}, {a, c}, {b, c}, Y` and discrete `X = {a, b}`, every `f ∈ C(Y, ℝ)` is constant, so
+  `δ_a` and `δ_b` become topologically indistinguishable after pushforward. `[BorelSpace X]` and
+  `[BorelSpace Y]` supply measurability of the pushforward and identify measures from continuous
+  integrals.
 - On incomplete `(0, 1]`, `diracProba (1 / (n + 1))` is Lévy–Prokhorov Cauchy without a limit.
 
 ### 1.2 Measure-valued Markov kernels and regular conditional probabilities
@@ -132,7 +260,8 @@ follow from `Measure.bind`.
 - `ofProbabilityMeasure`: unbundles measurable `p : α → ProbabilityMeasure Ω` into a Markov kernel
   (`isMarkovKernel_ofProbabilityMeasure`, `ofProbabilityMeasure_apply`).
 - `markovKernelEquivMeasurableProbabilityMeasure`: equivalence
-  `{κ : Kernel α Ω // IsMarkovKernel κ} ≃ {p : α → ProbabilityMeasure Ω // Measurable p}`.
+  `{κ : Kernel α Ω // IsMarkovKernel κ} ≃ {p : α → ProbabilityMeasure Ω // Measurable p}`
+  (B&S Def. 7.12, Prop. 7.26).
 - `condProbabilityMeasure`: `ρ.condKernel.probabilityMeasure : β → ProbabilityMeasure Ω` for finite
   `ρ` on `β × Ω` with nonempty standard Borel `Ω`.
 - `condDistribProbabilityMeasure`:
@@ -194,13 +323,14 @@ using `instStandardBorelSpaceProbabilityMeasure` (§1.1).
 
 **Targets.**
 
-1. **Algebraic and Bochner laws**. `erealIntegral μ f = erealUpperAdd (∫⁻ f⁺ ∂μ) (-∫⁻ f⁻ ∂μ)`
-   (`erealIntegral_eq_erealUpperAdd`); it agrees with the Bochner integral on `Integrable f μ`
-   (`erealIntegral_coe_eq_integral`), and distributes over `erealUpperAdd` when either both negative
-   parts or both positive parts have finite integral (`erealIntegral_upperAdd`).
-2. **Joint Giry measurability** (B&S Props. 7.29, 7.31). On measurable spaces `X, Y`,
-   `(x, P) ↦ ∫⁻ y, f (x, y) ∂P` and `(x, P) ↦ erealIntegral P (f (x, ·))` are jointly measurable
-   (`measurable_lintegral_probabilityMeasure_prod`,
+1. **Algebraic and Bochner laws** (B&S §7.4.4).
+   `erealIntegral μ f = erealUpperAdd (∫⁻ f⁺ ∂μ) (-∫⁻ f⁻ ∂μ)` (`erealIntegral_eq_erealUpperAdd`); it
+   agrees with the Bochner integral on `Integrable f μ` (`erealIntegral_coe_eq_integral`), and for
+   `AEMeasurable f μ` and `AEMeasurable g μ` distributes over `erealUpperAdd` when either both
+   negative parts or both positive parts have finite integral (`erealIntegral_upperAdd`).
+2. **Joint Giry measurability** (B&S Prop. 7.29). On measurable spaces `X, Y`, for `Measurable f`,
+   `(x, P) ↦ ∫⁻ y, f (x, y) ∂P` (`ℝ≥0∞`-valued) and `(x, P) ↦ erealIntegral P (f (x, ·))`
+   (`EReal`-valued) are jointly measurable (`measurable_lintegral_probabilityMeasure_prod`,
    `measurable_erealIntegral_probabilityMeasure_prod`), and `x ↦ erealIntegral (κ x) (f (x, ·))` is
    measurable for any `[IsSFiniteKernel κ]` (`measurable_kernel_erealIntegral`).
 3. **Parametric semicontinuity and continuity** (B&S Props. 7.30–7.31). On separable
@@ -230,8 +360,10 @@ Mathlib's `ProbabilityMeasure.continuous_integral_boundedContinuousFunction`.
 
 **Checks.**
 
-- On `[0, ∞)` with Lebesgue measure, `f(x) = x` and `g(x) = -x` satisfy `erealUpperAdd f g = 0` with
-  integral `0 ≠ ⊤ = erealUpperAdd ⊤ ⊥`, showing one-sided finiteness is needed in target 1.
+- `AEMeasurable` and one-sided finiteness are needed in target 1: on a two-point space with trivial
+  σ-algebra, complementary singleton indicators have lower integral `0` and sum `1`, while on
+  `[0, ∞)` with Lebesgue measure `f(x) = x` and `g(x) = -x` satisfy `erealUpperAdd f g = 0` with
+  integral `0 ≠ ⊤ = erealUpperAdd ⊤ ⊥`.
 - Boundedness below is sharp in target 3: for `f(x, y) = -y²` and
   `P_n = (1 - 1 / n) δ_0 + (1 / n) δ_n → δ_0`, `erealIntegral P_n f = -n → -∞ < 0`.
 
@@ -243,9 +375,10 @@ Mathlib's `ProbabilityMeasure.continuous_integral_boundedContinuousFunction`.
 
 - `universallyMeasurableSpace` (B&S Def. 7.18; Cohn §8.4):
   `⨅ P : @ProbabilityMeasure X m, @NullMeasurableSpace.instMeasurableSpace X m P`.
-- `UniversallyMeasurableSet`, `UniversallyMeasurable` (B&S Def. 7.18): measurability in
+- `UniversallyMeasurableSet`, `UniversallyMeasurable` (B&S Defs. 7.18, 7.20): measurability in
   `universallyMeasurableSpace m`, and from `universallyMeasurableSpace mX` to `mY`.
-- `analyticSigmaAlgebra`: `MeasurableSpace.generateFrom {s : Set X | AnalyticSet s}`.
+- `analyticSigmaAlgebra` (B&S Def. 7.19):
+  `MeasurableSpace.generateFrom {s : Set X | AnalyticSet s}`.
 - `universalExtension` (B&S Lem. 7.26): trim of `μ.completion` to `universallyMeasurableSpace m`.
 
 **Targets.**
@@ -263,18 +396,19 @@ Mathlib's `ProbabilityMeasure.continuous_integral_boundedContinuousFunction`.
    probability, finite, and s-finite measures (`instIsProbabilityMeasure_universalExtension`,
    `instIsFiniteMeasure_universalExtension`, `sFinite_universalExtension`,
    `instSFinite_universalExtension`), is the unique extension trimming to `μ`
-   (`eq_universalExtension_of_trim_eq`), and matches raw `μ` on `lintegral` and `erealIntegral`
-   (`lintegral_universalExtension`, `erealIntegral_universalExtension`).
-3. **Idempotence, Souslin closure, analytic sets, and projection** (B&S Lem. 7.27, Prop. 7.42; Cohn
-   Thm. 8.4.1, Prop. 8.4.4; Fremlin 431A, 434D; D&M A III.28, III.33(a); Bogachev I Thm. 1.10.5).
-   `universallyMeasurableSpace` is idempotent (`universallyMeasurableSpace_idem`) and closed under
-   Souslin's operation (`universallyMeasurableSet_souslinOperation`). On Polish Borel `X`,
-   `mX ≤ analyticSigmaAlgebra X` (`borel_le_analyticSigmaAlgebra`); on Hausdorff
+   (`eq_universalExtension_of_trim_eq`), and matches raw `μ` on `lintegral` and `erealIntegral` of
+   `UniversallyMeasurable` functions (`lintegral_universalExtension`,
+   `erealIntegral_universalExtension`).
+3. **Idempotence, Souslin closure, analytic sets, and projection** (B&S Lems. 7.26–7.27, Prop. 7.42;
+   Cohn Thm. 8.4.1, Prop. 8.4.4; Fremlin 431A, 434D; D&M A III.28, III.33(a); Bogachev I Thm.
+   1.10.5). `universallyMeasurableSpace` is idempotent (`universallyMeasurableSpace_idem`) and
+   closed under Souslin's operation (`universallyMeasurableSet_souslinOperation`). On Polish Borel
+   `X`, `mX ≤ analyticSigmaAlgebra X` (`borel_le_analyticSigmaAlgebra`); on Hausdorff
    `[OpensMeasurableSpace X]`, `analyticSigmaAlgebra X ≤ universallyMeasurableSpace mX`
    (`analyticSigmaAlgebra_le_universallyMeasurableSpace`, `AnalyticSet.universallyMeasurableSet`).
-   Projections along a standard Borel factor stay universally measurable
-   (`isUniversallyMeasurableSet_image_snd`).
-4. **Composition and products** (B&S Prop. 7.44; Cohn §8.4; cf. B&S §7.4; Kechris Thm. 14.2).
+   Projections of product-measurable sets `s ⊆ X × Ω` along a standard Borel factor `X` stay
+   universally measurable (`isUniversallyMeasurableSet_image_snd`).
+4. **Composition and products** (B&S Prop. 7.44; Cohn §8.4; Kechris Thm. 14.2, §26.A).
    `UniversallyMeasurable f` holds iff `f` is measurable between universal σ-algebras
    (`universallyMeasurable_iff_measurable_universallyMeasurableSpace`), giving composition closure
    (`UniversallyMeasurable.comp`). The inclusion `𝒰(X) ⊗ 𝒰(Y) ≤ 𝒰(X × Y)` holds in general
@@ -285,23 +419,33 @@ Mathlib's `ProbabilityMeasure.continuous_integral_boundedContinuousFunction`.
 
 Dominate s-finite `μ` via `exists_isFiniteMeasure_absolutelyContinuous` and sum
 `universalExtension (sfiniteSeq μ n)`. Uniqueness sandwiches `E₁ ⊆ s ⊆ E₂` in `m` with
-`μ (E₂ \ E₁) = 0`; integration uses `lintegral_trim`. Souslin closure replaces scheme entries by
-`P`-conull `m`-envelopes and invokes Choquet capacitability. For strictness on products, take a
-universal `Σ¹₁` set `U ⊆ X × Y` and atomless `μ`: any `S ∈ 𝒰(X) ⊗ 𝒰(Y)` agrees on `C ×ˢ univ` (`C`
-`μ`-conull Borel) with an `(mX.prod 𝒰(Y))`-measurable set, contradicting `Σ¹₁`-universality on
-uncountable Polish `C`.
+`μ (E₂ \ E₁) = 0`. For `lintegral_universalExtension`, first pass from `UniversallyMeasurable f` to
+a raw `m`-measurable representative `f₀ =ᵐ[μ] f` (which agrees `universalExtension μ`-a.e. since
+null sets coincide), then invoke `lintegral_trim` on `f₀` (and split into positive/negative parts
+for `erealIntegral`). For Souslin closure on any measurable space `(X, m)`, fix
+`P : ProbabilityMeasure X` and replace the countably many scheme entries `f l` (`l : List ℕ`)
+simultaneously by raw `m`-measurable `g l` with `P (f l Δ g l) = 0`; outside the `P`-null set
+`⋃ l, f l Δ g l`, the Souslin set agrees with
+`Prod.snd '' {(a, x) : (ℕ → ℕ) × X | ∀ n, x ∈ g (a|_{≤ n})}`, which is
+`P`-null-measurable by `MeasurableSet.nullMeasurableSet_image_snd`. For strictness on uncountable
+Polish Borel `X, Y`, transport a universal `Σ¹₁` set (constructed on `(ℕ → ℕ)²` as in Kechris Thm.
+14.2, §26.A) to `U ⊆ X × Y` whose `Y`-sections exhaust `Σ¹₁(X)`, and take an atomless probability
+`μ` on `X`: any `S ∈ 𝒰(X) ⊗ 𝒰(Y)` uses countably many `𝒰(X)`-generators, which agree with Borel sets
+on a `μ`-conull `Gδ` (hence uncountable Polish) subset `C ⊆ X`, making every section `S^y ∩ C` Borel
+in `C` and contradicting existence of an analytic non-Borel subset of `C`.
 
 *Needs:* §1.3; Mathlib `NullMeasurableSpace`, `Measure.completion`, `Measure.trim`,
 `MeasureTheory.trim_measurableSet_eq`, `MeasureTheory.lintegral_trim`,
 `exists_isFiniteMeasure_absolutelyContinuous`, `sfiniteSeq`, `sum_sfiniteSeq`; Tau Ceti
-`MeasureTheory.AnalyticSet.nullMeasurableSet`, `MeasurableSet.nullMeasurableSet_image_snd`,
-`TauCeti.souslinOperation`, `TauCeti.souslinClosure`, `TauCeti.IsChoquetCapacity`.
+`MeasureTheory.AnalyticSet.nullMeasurableSet`, `MeasurableSet.nullMeasurableSet_image_snd`.
 
 **Checks.**
 
 - On empty or countable discrete `X`, `universallyMeasurableSpace m = m`.
-- Composing two `analyticSigmaAlgebra`-measurable maps can leave `σ(Σ¹₁)`, whereas `𝒰` is closed
-  under composition (B&S Props. 7.44, 7.50).
+- Composing two maps measurable from `analyticSigmaAlgebra` to the raw Borel σ-algebra can leave
+  `analyticSigmaAlgebra` (whereas maps between copies of `analyticSigmaAlgebra` compose trivially,
+  and `UniversallyMeasurable` maps compose into raw Borel targets by target 4; B&S Props. 7.44,
+  7.50).
 - `prod_universallyMeasurableSpace_lt` holds in ZFC, forcing §§2.2–2.3 to use
   `universallyMeasurableSpace (mX.prod mY)`.
 
@@ -309,48 +453,58 @@ uncountable Polish `C`.
 
 **Definitions.**
 
-- `UMKernel` (B&S Def. 7.19): `@Kernel X Y (universallyMeasurableSpace mX) mY`, with fiber
+- `UMKernel` (B&S Defs. 7.12, 7.18): `@Kernel X Y (universallyMeasurableSpace mX) mY`, with fiber
   evaluation `UMKernel.eval`.
 - `UMKernel.universalLift`: lift of s-finite `κ : UMKernel X Y` to target
   `universallyMeasurableSpace mY` (`UMKernel.instIsMarkovKernelUniversalLift`,
   `UMKernel.instIsFiniteKernelUniversalLift`, `UMKernel.instIsSFiniteKernelUniversalLift`).
-- `UMKernel.umComp` (B&S Prop. 7.45): composition of s-finite `UMKernel`s via
+- `UMKernel.umComp` (B&S Props. 7.45–7.46): composition of s-finite `UMKernel`s via
   `UMKernel.universalLift` and `Kernel.comp` (`UMKernel.instIsSFiniteKernelUmComp`,
   `UMKernel.instIsMarkovKernelUmComp`).
-- `umCompProdMeasure`, `UMKernel.umCompProd` (B&S Prop. 7.45): fiberwise binding of
+- `umCompProdMeasure`, `UMKernel.umCompProd` (B&S Props. 7.45–7.46): fiberwise binding of
   `universalExtension (UMKernel.eval κ x)` with `y ↦ (UMKernel.eval η (x, y)).map (Prod.mk y)`
   (`UMKernel.instIsMarkovKernelUmCompProd`, `UMKernel.instIsFiniteKernelUmCompProd`,
   `UMKernel.instIsSFiniteKernelUmCompProd`).
-- `universalCompProd` (B&S Prop. 7.45): composition-product measure on
+- `universalCompProd` (B&S Props. 7.45–7.46): composition-product measure on
   `universallyMeasurableSpace (mX.prod mY)` for s-finite `μ` and s-finite `κ : UMKernel X Y`.
 
 **Targets.**
 
 Assume s-finite `μ`, `κ : UMKernel X Y`, and `η`:
 
-1. **Universal lift and composition** (B&S Lem. 7.28, Prop. 7.45). Fibers are s-finite
+1. **Universal lift and composition** (B&S Lem. 7.28, Props. 7.45–7.46). Fibers are s-finite
    (`UMKernel.sFinite_eval`), fiberwise `universalExtension` is universally measurable
    (`measurable_universalExtension_umKernel`), and `UMKernel.universalLift` is s-finite
    (`UMKernel.isSFiniteKernel_universalLift`). `UMKernel.umComp` evaluates by universal integration
    (`UMKernel.umComp_apply`) and is associative (`UMKernel.umComp_assoc`).
-2. **Kernel composition-product and Tonelli** (B&S Prop. 7.45). `umCompProdMeasure κ η` is
+2. **Kernel composition-product and Tonelli** (B&S Props. 7.45–7.46). `umCompProdMeasure κ η` is
    universally measurable (`measurable_umCompProdMeasure`), `UMKernel.umCompProd` preserves Markov,
    finite, and s-finite kernels (`isMarkovKernel_umCompProd`, `isFiniteKernel_umCompProd`,
    `isSFiniteKernel_umCompProd`), and universally measurable `f : X × Y × Z → ℝ≥0∞` satisfies
    kernel-level universal Tonelli (`universallyMeasurable_and_lintegral_umCompProd`).
-3. **Measure-level Tonelli and `EReal` Fubini** (B&S Prop. 7.45). Every `UniversallyMeasurable`
-   `f : X × Y → ℝ≥0∞` satisfies Tonelli for `universalCompProd μ κ` (`lintegral_universalCompProd`),
-   and every `UniversallyMeasurable` `f : X × Y → EReal` with finite positive- or negative-part
-   joint integral satisfies Fubini for `erealIntegral` (`erealIntegral_universalCompProd`).
+3. **Measure-level Tonelli and `EReal` Fubini** (B&S Props. 7.45–7.46). Every
+   `UniversallyMeasurable` `f : X × Y → ℝ≥0∞` satisfies Tonelli for `universalCompProd μ κ`
+   (`lintegral_universalCompProd`), and every `UniversallyMeasurable` `f : X × Y → EReal` with
+   finite positive- or negative-part joint integral satisfies Fubini for `erealIntegral`
+   (`erealIntegral_universalCompProd`).
 
 **Route.**
 
-Decompose s-finite kernels via `Kernel.seq` into finite pieces. For finite `κ`,
-`P : ProbabilityMeasure X`, and `B ∈ 𝒰(Y)`, sandwich `E₁ ⊆ B ⊆ E₂` in `mY` with
-`((universalExtension P).bind κ) (E₂ \ E₁) = 0` to obtain `P`-a.e. equality
-`universalExtension (κ x) B = κ x E₁`. Applying the same sandwiching under `universalCompProd P κ`
-together with π-λ induction on rectangles gives target 2, and summing over `ℕ × ℕ` extends to
-s-finite kernels and target 3.
+Proceed in seven acyclic stages, using `Kernel.seq` to reduce s-finite inputs to finite pieces:
+(1) for finite `μ` and finite `κ`, construct `prod_base := ((universalExtension μ) ⊗ₘ κ).trim hle`
+on `mX.prod mY` and define `universalCompProd μ κ := universalExtension prod_base`;
+(2) prove integration on raw `(mX.prod mY)`-measurable rectangles and functions via
+`Measure.lintegral_compProd`;
+(3) sandwich any `B ∈ 𝒰(Y)` or `S ∈ 𝒰(X × Y)` between raw measurable sets `E₁ ⊆ S ⊆ E₂` with
+`prod_base (E₂ \ E₁) = 0`, establishing `measurable_universalExtension_umKernel` and
+`UMKernel.umComp`;
+(4) prove measure-level universal Tonelli (`lintegral_universalCompProd`) by testing indicators via
+stage 3 and monotone convergence, then split `f⁺`/`f⁻` for `erealIntegral_universalCompProd`;
+(5) test `umCompProdMeasure κ η` against arbitrary `P : ProbabilityMeasure X` using stage 4 on
+`universalCompProd P κ` to obtain `measurable_umCompProdMeasure` without assuming
+`𝒰(X × Y) = 𝒰(X) ⊗ 𝒰(Y)`;
+(6) build `UMKernel.umCompProd`, kernel-level Tonelli, and `UMKernel.umComp_assoc`;
+(7) sum over `ℕ × ℕ` via `Kernel.seq` for s-finite kernels.
 
 *Needs:* §1.3, §2.1; Mathlib `ProbabilityTheory.Kernel.comp`, `ProbabilityTheory.Kernel.seq`,
 `MeasureTheory.Measure.compProd`, `MeasureTheory.Measure.bind_apply`,
@@ -369,18 +523,19 @@ s-finite kernels and target 3.
 **Definitions.**
 
 - `umStepMeasure`, `umStepKernel`: one-step prefix extension of `x : Π i : Finset.Iic k, X i` via
-  `κ k` and `IicProdIoc k (k + 1)` (`isMarkovKernel_umStepKernel`).
+  `κ k` and `IicProdIoc k (k + 1)` (`isMarkovKernel_umStepKernel`,
+  `instIsMarkovKernelUmStepKernel`).
 - `umPartialTraj`: finite-horizon iterated `UMKernel` built via `UMKernel.umComp` and
-  `umStepKernel`.
-- `umTrajContent`, `umTrajFun`, `umTraj` (B&S Prop. 7.46): projective cylinder content, Carathéodory
+  `umStepKernel` (`isMarkovKernel_umPartialTraj`, `instIsMarkovKernelUmPartialTraj`).
+- `umTrajContent`, `umTrajFun`, `umTraj` (B&S Prop. 7.45): projective cylinder content, Carathéodory
   extension, and infinite-horizon trajectory kernel (`instIsMarkovKernelUmTraj`).
-- `umTrajMeasure` (B&S Prop. 7.46): law on `Π n, X n` binding `universalExtension μ₀` with
+- `umTrajMeasure` (B&S Prop. 7.45): law on `Π n, X n` binding `universalExtension μ₀` with
   `umTraj κ 0`.
 
 **Targets.**
 
 For Markov transition kernels `κ n : UMKernel (Π i : Finset.Iic n, X i) (X (n + 1))` (B&S Prop.
-7.46, Lem. 7.28):
+7.45, Lem. 7.28):
 
 1. **Cylinder extension**. `umStepMeasure κ k` is universally measurable
    (`measurable_umStepMeasure`), `umPartialTraj κ a b x₀` is a projective family
@@ -430,12 +585,12 @@ apply Tau Ceti's `Kernel.eq_trajMeasure`.
 
 1. **Duality, sublevels, epigraphs, and indicators** (B&S Lem. 7.30).
    `IsUpperSemianalytic f ↔ IsLowerSemianalytic (-f)`
-   (`isUpperSemianalytic_iff_isLowerSemianalytic_neg`). On `[T2Space X]`, strict sublevels equal
-   non-strict sublevels (`isLowerSemianalytic_iff_forall_le`). On `[TopologicalSpace X]`,
-   `IsLowerSemianalytic f` is equivalent to analyticity of the strict epigraph
-   `{(x, c) | f x < (c : EReal)}` (`isLowerSemianalytic_iff_analyticSet_epigraph`). On
-   `[IsSuslinTopSpace X]`, `A` is analytic iff `-1_A` is lower semianalytic
-   (`isLowerSemianalytic_neg_indicator_iff`).
+   (`isUpperSemianalytic_iff_isLowerSemianalytic_neg`). On `[T2Space X]`, analyticity of all strict
+   sublevels is equivalent to analyticity of all non-strict sublevels
+   (`isLowerSemianalytic_iff_forall_le`). On `[TopologicalSpace X]`, `IsLowerSemianalytic f` is
+   equivalent to analyticity of the strict epigraph `{(x, c) | f x < (c : EReal)}`
+   (`isLowerSemianalytic_iff_analyticSet_epigraph`). On `[IsSuslinTopSpace X]`, `A` is analytic iff
+   `-1_A` is lower semianalytic (`isLowerSemianalytic_neg_indicator_iff`).
 2. **Borel comparison and universal measurability** (B&S Lem. 7.30). On topological Suslin Borel
    `X`, every Borel measurable function is lower semianalytic (`Measurable.isLowerSemianalytic`),
    and every l.s.c. function on `[IsSuslinTopSpace X]` is lower semianalytic
@@ -460,11 +615,13 @@ The strict epigraph is `⋃ q : ℚ, {f < q} ×ˢ Ioi q`, and its slice `{f < c}
 `AnalyticSet.inter_preimage` on `Prod.snd` into `T2Space ℝ` (requiring no separation on `X`).
 `Measurable.isLowerSemianalytic` intersects `IsSuslinTopSpace.analyticSet_univ` via
 `AnalyticSet.inter_measurableSet`; Borel equivalence uses `AnalyticSet.measurableSet_of_compl`.
-`IsSuslinTopSpace.analyticSet_univ` handles empty `iSup` and `0 * f`; rational splitting gives `+`
-and `erealUpperAdd`, and Borel precomposition pulls back along the analytic graph (§5.1) via
-`AnalyticSet.relPreimage`.
+`IsSuslinTopSpace.analyticSet_univ` handles empty `iSup` and `0 * f`. For `erealUpperAdd`,
+`{erealUpperAdd f g < c} = ⋃_{q + r < c} ({f < q} ∩ {g < r})` (`q, r : ℚ`) handles `⊥ +^u ⊤ = ⊤`
+directly; for ordinary `+`, `{f + g < c}` adjoins the analytic sets `{f = ⊥} ∪ {g = ⊥}` (each
+`⋂ n : ℕ, {· < -n}`) to account for `⊥ + ⊤ = ⊥`. Borel precomposition pulls back along the analytic
+graph (§0.1) via `AnalyticSet.relPreimage`.
 
-*Needs:* §1.3, §2.1, §5.1; Mathlib `AnalyticSet.iUnion`, `AnalyticSet.iInter`,
+*Needs:* §0.1, §1.3, §2.1; Mathlib `AnalyticSet.iUnion`, `AnalyticSet.iInter`,
 `AnalyticSet.measurableSet_of_compl`; Tau Ceti `MeasureTheory.AnalyticSet.inter`,
 `MeasureTheory.AnalyticSet.inter_measurableSet`, `MeasureTheory.AnalyticSet.inter_preimage`,
 `MeasureTheory.AnalyticSet.union`, `MeasureTheory.AnalyticSet.prod`,
@@ -475,7 +632,8 @@ and `erealUpperAdd`, and Borel precomposition pulls back along the analytic grap
 - `AnalyticSet univ` is sharp for empty `iSup` and `0 * f`: on a discrete space of cardinality
   `> 𝔠`, `univ` is not analytic.
 - Precomposition fails for non-Borel `UniversallyMeasurable` `g`: if `B ⊆ ℝ` is universally
-  measurable and non-analytic, `(-1) ∘ B.indicator 1` has strict sublevel `B ∉ Σ¹₁`.
+  measurable and non-analytic, `fun x ↦ -B.indicator (1 : ℝ → EReal) x` has strict sublevel
+  `B ∉ Σ¹₁`.
 
 ### 3.2 Partial infimum and supremum theorems over analytic domains
 
@@ -486,26 +644,28 @@ and `erealUpperAdd`, and Borel precomposition pulls back along the analytic grap
 
 **Targets.**
 
-On Hausdorff spaces `X, Y`:
-
-1. **Partial infimum theorem** (B&S Prop. 7.47). If `D ⊆ X × Y` is analytic and
-   `D ∩ {z | f z < (c : EReal)}` is analytic for every `c : ℝ` (in particular whenever
-   `IsLowerSemianalytic f`), then `partialInf D f` is `IsLowerSemianalytic`
-   (`isLowerSemianalytic_partialInf_of_inter`, `isLowerSemianalytic_partialInf`).
-2. **Partial supremum theorem**. Dually, for analytic `D` and `IsUpperSemianalytic f`,
-   `partialSup D f` is `IsUpperSemianalytic` (`isUpperSemianalytic_partialSup`).
+1. **Partial infimum theorem** (B&S Prop. 7.47). On topological spaces `X, Y`, if
+   `D ∩ {z | f z < (c : EReal)}` is analytic for every `c : ℝ`, then `partialInf D f` is
+   `IsLowerSemianalytic` (`isLowerSemianalytic_partialInf_of_inter`); in particular, on Hausdorff
+   `X, Y`, analytic `D ⊆ X × Y` and `IsLowerSemianalytic f` yield
+   `IsLowerSemianalytic (partialInf D f)` (`isLowerSemianalytic_partialInf`).
+2. **Partial supremum theorem**. Dually, on Hausdorff `X, Y`, analytic `D` and
+   `IsUpperSemianalytic f` imply `IsUpperSemianalytic (partialSup D f)`
+   (`isUpperSemianalytic_partialSup`).
 
 **Route.**
 
 `{x | partialInf D f x < (c : EReal)} = Prod.fst '' (D ∩ {z | f z < (c : EReal)})` is analytic by
-`AnalyticSet.image_fst` (and `AnalyticSet.inter`); target 2 negates via §3.1.
+`AnalyticSet.image_fst` (requiring no separation on `X, Y`); intersecting `D` with `{f < c}` uses
+`AnalyticSet.inter` on Hausdorff `X, Y`, and target 2 negates via §3.1.
 
 *Needs:* §3.1; Tau Ceti `MeasureTheory.AnalyticSet.inter`, `MeasureTheory.AnalyticSet.image_fst`.
 
 **Checks.**
 
-- For closed `F ⊆ ℝ × ℝ` with non-Borel analytic projection `A`, `partialInf univ (-1_F) = -1_A` is
-  lower semianalytic and not Borel.
+- For closed `F ⊆ ℝ × (ℕ → ℕ)` with non-Borel analytic projection `A`,
+  `partialInf univ (-1_F) = -1_A` is lower semianalytic and not Borel (by contrast, any closed
+  `F ⊆ ℝ × ℝ` has `F_σ`, hence Borel, projection).
 - Coanalytic `D` fails: if `C ⊆ ℝ × ℝ` is coanalytic with `Σ¹₂ \ Σ¹₁` projection,
   `{partialInf C 0 < 1} = Prod.fst '' C` is not analytic.
 
@@ -540,11 +700,17 @@ measurable uniformizer of `F_x` (`AnalyticSet.exists_measurable_uniformization` 
 approximation on `[0, 1]`, monotone truncation, and `erealUpperAdd` give the lower-semianalytic
 measure integral; for the upper dual, `c < erealIntegral P (f (x, ·))` holds iff either `∫⁻ f⁺ = ∞`
 (`⋂ M : ℕ, {M < ∫⁻ f⁺}`, analytic) or `∃ r q : ℚ, c < r - q ∧ r < ∫⁻ f⁺ ∧ ∫⁻ f⁻ < q` (analytic
-because `f⁻` is lower semianalytic). For s-finite `q` on Suslin Borel `X, Y`, embed into `ℕ → Bool`
-(§5.1), decompose `q = ∑ n, q_n` via `Kernel.seq`, normalize on `{q_n x univ > 0}`, and sum positive
-and negative parts.
+because `f⁻` is lower semianalytic). For s-finite `q` on Suslin Borel `X, Y`, code `X, Y` measurably
+onto analytic subsets `A_X, A_Y ⊆ (ℕ → Bool)` (§0.2), transport analytic cuts through the coding,
+and extend `f` off `A_X × A_Y` by `⊤` (for lower semianalytic) or `⊥` (for upper semianalytic) so
+semianalyticity is preserved. Decompose `q = ∑ n, q_n` via `Kernel.seq`, form the nonnegative Borel
+weights `w_n(x) = (q_n x univ).toReal`, normalize `q_n x` to a probability kernel on `{w_n x > 0}`
+(fixing an arbitrary law on `{w_n x = 0}` where the contribution is `0`), multiply each nonnegative
+part by `w_n(x)` (showing multiplication by a nonnegative Borel weight preserves semianalyticity,
+including `0 * ∞ = 0`, via rational splitting on `{w_n > 0}` and `{w_n = 0}`), sum the `f⁺` and `f⁻`
+series separately, and combine via `erealUpperAdd`.
 
-*Needs:* §1.1, §1.3, §2.1, §3.1, §5.1; Mathlib `AnalyticSet.image_of_continuous`,
+*Needs:* §0.1, §0.2, §1.1, §1.3, §2.1, §3.1; Mathlib `AnalyticSet.image_of_continuous`,
 `ProbabilityMeasure.continuous_map`, `ProbabilityTheory.Kernel.seq`; Tau Ceti
 `TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace`,
 `ProbabilityTheory.Kernel.measurable_probabilityMeasure`,
@@ -566,7 +732,7 @@ and negative parts.
 **Definitions.**
 
 - `attainmentSet` (B&S Prop. 7.50): `{x : X | ∃ y : Y, (x, y) ∈ D ∧ f (x, y) = partialInf D f x}`.
-- `bellmanInf` (B&S Prop. 8.2):
+- `bellmanInf` (B&S Props. 7.47–7.48, §8.2):
   `partialInf D (fun xa ↦ erealUpperAdd (c xa) ((α : EReal) * erealIntegral (q xa) J))`.
 
 **Targets.**
@@ -584,11 +750,12 @@ For analytic `D ⊆ X × Y`, lower semianalytic `f`, `ε > 0`, and Borel fallbac
    (`[Nonempty Y]`), a single `UniversallyMeasurable` `g : X → Y` attains `partialInf D f x` on
    `attainmentSet D f` and satisfies the `ε` and `b` bounds on `Prod.fst '' D`
    (`IsLowerSemianalytic.exists_universallyMeasurable_exact_on_attainmentSet`).
-3. **One-step Bellman preservation and policy selection** (B&S Prop. 8.2). For topological Suslin
-   Borel `X, A` (`[Nonempty A]`), analytic `D ⊆ X × A`, s-finite Borel `q : Kernel (X × A) X`, lower
-   semianalytic `c, J`, and `α ≥ 0`, `bellmanInf D q c α J` is `IsLowerSemianalytic` and admits a
-   `UniversallyMeasurable` policy `π : X → A` that is exact on its attainment set and `ε`-optimal
-   (with `⊥`-fallback `b`) on `Prod.fst '' D` (`IsLowerSemianalytic.bellmanInf_and_exists_policy`).
+3. **One-step Bellman preservation and policy selection** (B&S Props. 7.47–7.48, 7.50, §8.2). For
+   topological Suslin Borel `X, A` (`[Nonempty A]`), analytic `D ⊆ X × A`, s-finite Borel
+   `q : Kernel (X × A) X`, lower semianalytic `c, J`, and `α ≥ 0`, `bellmanInf D q c α J` is
+   `IsLowerSemianalytic` and admits a `UniversallyMeasurable` policy `π : X → A` that is exact on
+   its attainment set and `ε`-optimal (with `⊥`-fallback `b`) on `Prod.fst '' D`
+   (`IsLowerSemianalytic.bellmanInf_and_exists_policy`).
 
 **Route.**
 
@@ -601,7 +768,7 @@ Neumann uniformizer `Ψ : X × ℝ → Y` back along `x ↦ (x, (partialInf D f 
 `UniversallyMeasurable.comp` (§2.1), and glue with the `f = ⊥` slice and target 1. Target 3 chains
 §§3.1–3.3 with target 2.
 
-*Needs:* §1.3, §2.1, §3.1, §3.2, §3.3, §5.1; Tau Ceti
+*Needs:* §0.1, §1.3, §2.1, §3.1, §3.2, §3.3; Tau Ceti
 `MeasureTheory.AnalyticSet.exists_measurable_uniformization`, `MeasureTheory.AnalyticSet.inter`,
 `MeasureTheory.AnalyticSet.inter_measurableSet`, `MeasureTheory.AnalyticSet.union`.
 
@@ -611,31 +778,33 @@ Neumann uniformizer `Ψ : X × ℝ → Y` back along `x ↦ (x, (partialInf D f 
 - Target 1 lands in `σ(Σ¹₁)`, whereas exact selection in target 2 composes two `σ(Σ¹₁)`-measurable
   maps and lands in `𝒰(X)` (B&S Prop. 7.50).
 
-### 4.2 Semicontinuous, inf-compact, and Carathéodory Borel selection
+### 4.2 Semicontinuous, inf-compact, and Carathéodory measurable selection
 
 **Definitions.**
 
-- `IsInfCompact` (FKZ12 Thm. 2.1; B&S Prop. 7.33): for every compact `K ⊆ X` and `c : ℝ`,
+- `IsInfCompact` (FKZ13 Thms. 1.2, 3.1; B&S Prop. 7.33): for every compact `K ⊆ X` and `c : ℝ`,
   `{p ∈ D | p.1 ∈ K ∧ f p ≤ (c : EReal)}` is compact.
 
 **Targets.**
 
-1. **Inf-compact exact Borel selection** (FKZ12 Thm. 2.1; FKZ13 Thms. 1.1–1.2; B&S Prop. 7.33). For
+1. **Inf-compact exact measurable selection** (FKZ13 Thms. 1.2, 3.1, 3.3; B&S Prop. 7.33). For
    compactly generated Hausdorff `[OpensMeasurableSpace X]`, Polish Borel `Y`, `IsInfCompact D f`,
    and `∀ x, ∃ y, (x, y) ∈ D ∧ f (x, y) < ⊤`, `partialInf D f` is `LowerSemicontinuous` and admits
-   an exact Borel minimizer `g : X → Y` (`IsInfCompact.exists_measurable_minimizer`).
-2. **Compact action space selection** (B&S Prop. 7.33). For compactly generated Hausdorff
-   `[OpensMeasurableSpace X]`, compact Polish Borel `Y`, closed `D ⊆ X × Y` with nonempty sections,
-   and l.s.c. `f : X × Y → EReal`, `partialInf D f` is `LowerSemicontinuous` and admits an exact
-   Borel minimizer (`LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace`).
-3. **Upper semicontinuous `ε`-optimal Borel selection** (B&S Prop. 7.34). For
-   `[OpensMeasurableSpace X]`, separable metrizable Borel `Y` (`[Nonempty Y]`), open `D ⊆ X × Y`,
-   u.s.c. `f : X × Y → EReal`, `ε > 0`, and Borel fallback `b : X → ℝ`, `partialInf D f` is
-   `UpperSemicontinuous` and admits an `ε`-optimal Borel selector on `Prod.fst '' D`
+   an exact `mX`-measurable minimizer `g : X → Y` (Borel when `[BorelSpace X]`)
+   (`IsInfCompact.exists_measurable_minimizer`).
+2. **Compact action space selection** (B&S Prop. 7.33). For `[OpensMeasurableSpace X]`, compact
+   Polish Borel `Y`, closed `D ⊆ X × Y` with nonempty sections, and l.s.c. `f : X × Y → EReal`,
+   `partialInf D f` is `LowerSemicontinuous` and admits an exact `mX`-measurable minimizer (Borel
+   when `[BorelSpace X]`) (`LowerSemicontinuous.exists_measurable_minimizer_of_compactSpace`).
+3. **Upper semicontinuous `ε`-optimal measurable selection** (B&S Lem. 7.21, Prop. 7.34). For
+   `[OpensMeasurableSpace X]`, separable `[MeasurableSpace Y]` (`[Nonempty Y]`), open `D ⊆ X × Y`,
+   u.s.c. `f : X × Y → EReal`, `ε > 0`, and `mX`-measurable fallback `b : X → ℝ`, `partialInf D f`
+   is `UpperSemicontinuous` and admits an `ε`-optimal `mX`-measurable selector on `Prod.fst '' D`
+   (Borel when `[BorelSpace X]` and `b` is Borel)
    (`UpperSemicontinuous.exists_measurable_eps_optimal_of_isOpen`).
 4. **Measurable Maximum Theorem** (Aliprantis–Border Thm. 18.19; Brown–Purves Thms. 1–2). For
    measurable `Ω`, Polish Borel `Y`, weakly measurable nonempty compact-valued `Γ : Ω → Set Y`, and
-   Carathéodory `f : Ω × Y → ℝ`, `ω ↦ ⨅ y ∈ Γ ω, (f (ω, y) : EReal)` is measurable, the argmin
+   Carathéodory `f : Ω × Y → ℝ`, `ω ↦ sInf ((fun y ↦ f (ω, y)) '' Γ ω)` is measurable, the argmin
    correspondence is weakly measurable with nonempty compact values, and an exact measurable
    minimizer `g : Ω → Y` exists (`exists_measurable_minimizer_of_caratheodory`).
 5. **Filippov's implicit function lemma** (Aliprantis–Border Thm. 18.17; Castaing–Valadier Thm.
@@ -646,19 +815,23 @@ Neumann uniformizer `Ψ : X × ℝ → Y` back along `x ↦ (x, (partialInf D f 
 
 **Route.**
 
-Compactly generated Hausdorff `X` is `CompactlyCoherentSpace X`, so closedness is tested on compact
-`K ⊆ X` (`CompactlyCoherentSpace.isClosed_iff`); Cantor's intersection theorem on
+In target 1, compactly generated Hausdorff `X` is `CompactlyCoherentSpace X`, so closedness is
+tested on compact `K ⊆ X` (`CompactlyCoherentSpace.isClosed_iff`); Cantor's intersection theorem on
 `C_n = {p ∈ D | p.1 ∈ K ∧ f p ≤ c + (n + 1)⁻¹}` shows
 `⋂ n, Prod.fst '' C_n = {x ∈ K | partialInf D f x ≤ c}`. Repeating for `D ∩ (univ ×ˢ F)` (`F`
-closed) makes the compact-valued minimizer correspondence weakly Borel measurable, and
-Kuratowski–Ryll-Nardzewski (`TauCeti.exists_measurable_forall_mem`) selects `g`. Target 2 splits on
-`{partialInf D f < ⊤}` and `{partialInf D f = ⊤}`; target 3 uses `isOpenMap_fst` and least-index
-selection from a countable dense sequence. Target 4 uses a measurable Castaing representation of `Γ`
-and compactness on a countable base of `Y` to verify weak measurability of the argmin
-correspondence; target 5 minimizes `(ω, y) ↦ dist (f (ω, y)) (h ω)`.
+closed) makes the compact-valued minimizer correspondence weakly `mX`-measurable, and
+Kuratowski–Ryll-Nardzewski (`TauCeti.exists_measurable_forall_mem`) selects `g`. In target 2,
+`isClosedMap_fst_of_compactSpace` yields closed projections directly for any topological space `X`,
+splitting on `{partialInf D f < ⊤}` and `{partialInf D f = ⊤}`. Target 3 uses `isOpenMap_fst` and
+least-index selection from a countable dense sequence in `Y` (piecewise constant on a countable
+`mX`-measurable partition, hence measurable for any `[MeasurableSpace Y]`). Target 4 builds a
+measurable Castaing sequence directly via KRN on `closure (Γ ω ∩ ball (u n) (k + 1)⁻¹)` (falling
+back to `Γ ω` off the measurable hit set) and uses compactness on a countable base of `Y` to verify
+weak measurability of the argmin correspondence; target 5 minimizes
+`(ω, y) ↦ dist (f (ω, y)) (h ω)`.
 
 *Needs:* §3.2; Mathlib `CompactlyGeneratedSpace`, `CompactlyCoherentSpace.isClosed_iff`,
-`isOpenMap_fst`, `TopologicalSpace.exists_dense_seq`; Tau Ceti
+`isClosedMap_fst_of_compactSpace`, `isOpenMap_fst`, `TopologicalSpace.exists_dense_seq`; Tau Ceti
 `TauCeti.exists_measurable_forall_mem`, `IsClosed.exists_measurable_forall_mem`.
 
 **Checks.**
@@ -666,9 +839,12 @@ correspondence; target 5 minimizes `(ω, y) ↦ dist (f (ω, y)) (h ω)`.
 - The `< ⊤` hypothesis is sharp in target 1: if `D ⊆ (ℕ → ℕ)²` is closed without a Borel
   uniformization and `f ≡ ⊤`, `IsInfCompact D f` holds vacuously with no Borel selector.
 - `[CompactlyGeneratedSpace X]` strictly generalizes `[MetrizableSpace X]` (covering sequential and
-  locally compact Hausdorff spaces) and cannot be dropped without net inf-compactness (FKZ13).
-- On `Y = [0, 1]`, `f(x, y) = 1_{y > 0}` is l.s.c. and discontinuous; target 2 succeeds where
-  `Continuous.exists_measurable_isMinOn` does not.
+  locally compact Hausdorff spaces) and cannot in general be dropped in target 1 without net
+  inf-compactness (FKZ13), whereas compact `Y` in target 2 requires neither compact generation nor
+  Hausdorffness on `X`.
+- In target 3, `[OpensMeasurableSpace X]` yields `mX`-measurability rather than Borel measurability:
+  for `X = ℝ` with `mX = ⊤`, `D = ℝ²`, `f(x, y) = y`, and `b` below every Borel function at its
+  indexed point, no Borel selector satisfies `g ≤ b`.
 
 ### 4.3 Universal Sainte-Beuve–Aumann selection and Castaing–Valadier equivalences
 
@@ -685,27 +861,36 @@ For a measurable space `(Ω, mΩ)` and `[AnalyticMeasurableSpace Y]`:
    III.22, III.30). For nonempty Polish Borel `Y` and nonempty closed-valued `Γ : Ω → Set Y` with
    measurable graph, there is a sequence `φ : ℕ → Ω → Y` of universally measurable selections with
    `closure (Set.range (φ · ω)) = Γ ω` (`exists_universallyMeasurable_castaing_representation`). For
-   `[PseudoMetricSpace Y] [PolishSpace Y]`, weak measurability of `Γ`, measurability of
-   `ω ↦ Metric.infDist y (Γ ω)` for all `y : Y`, and existence of an `mΩ`-measurable Castaing
-   representation are equivalent (`weaklyMeasurable_iff_measurable_infDist_and_castaing`).
-3. **Aumann a.e. and complete-measure selection** (Cohn Thm. 8.5.3; Castaing–Valadier Thm. III.22).
-   For s-finite `μ` on `Ω` and nonempty `Y`, measurable `S ⊆ Ω × Y` admits an `mΩ`-measurable
-   `g : Ω → Y` selecting `S` for `μ`-a.e. `ω ∈ Prod.fst '' S`
+   `[PseudoMetricSpace Y] [PolishSpace Y]`, weak measurability of `Γ` is equivalent both to
+   measurability of `ω ↦ Metric.infDist y (Γ ω)` for all `y : Y` and to existence of an
+   `mΩ`-measurable Castaing representation; moreover, weak measurability implies measurable graph,
+   and measurable graph implies universally measurable open-hit sets
+   (`weaklyMeasurable_iff_measurable_infDist_and_castaing`).
+3. **Aumann a.e. and complete-measure selection** (Cohn Thm. 8.5.3, Cor. 8.5.4; Castaing–Valadier
+   Thm. III.22). For s-finite `μ` on `Ω` and nonempty `Y`, measurable `S ⊆ Ω × Y` admits an
+   `mΩ`-measurable `g : Ω → Y` selecting `S` for `μ`-a.e. `ω ∈ Prod.fst '' S`
    (`MeasurableSet.exists_measurable_ae_mem`); under `[μ.IsComplete]`, `Prod.fst '' S` is
    `mΩ`-measurable and `g` selects `S` everywhere on `Prod.fst '' S`
    (`MeasurableSet.exists_measurable_mem_of_isComplete`).
 
 **Route.**
 
-Pull `S` back along a measurable surjection `π : (ℕ → ℕ) → Y` (§5.2) to `S̃ ⊆ Ω × (ℕ → ℕ)`. Factor
+In target 1, handle empty `Y` directly for projection; for nonempty `Y`, pull `S` back along a
+measurable surjection `π : (ℕ → ℕ) → Y` (§0.2) to `S̃ ⊆ Ω × (ℕ → ℕ)`, factor
 `S̃ = (Prod.map q id) ⁻¹' S₀` for measurable `q : Ω → (ℕ → Bool)` and Borel `S₀` via Tau Ceti's
 `Measurable.exists_eq_measurable_comp_prodMap`, uniformize `S₀` by Jankov–von Neumann to `g₀`, and
-set `g = π ∘ g₀ ∘ q` via §2.1. Target 2 applies target 1 (or Kuratowski–Ryll-Nardzewski for the
-`mΩ`-measurable equivalence) to `Γ ω ∩ ball (u n) (k + 1)⁻¹` for a dense sequence `(u n)`. Target 3
-replaces the `μ`-null-measurable lift `g₀ ∘ q` by a `μ`-a.e. equal `mΩ`-measurable map into `ℕ → ℕ`
-and uses `NullMeasurable.measurable_of_complete` when complete.
+set `g = π ∘ g₀ ∘ q` via §2.1. For universal Castaing in target 2, first select a global universally
+measurable fallback `φ₀ : Ω → Y` from `Γ` via target 1, then for each `(n, k)` select on
+`{ω | (Γ ω ∩ ball (u n) (k + 1)⁻¹).Nonempty}` (universally measurable by target 1) and patch with
+`φ₀` off that domain. For the `mΩ`-measurable Castaing equivalence, apply KRN
+(`TauCeti.exists_measurable_forall_mem`) to the nonempty closed-valued correspondence equal to
+`closure (Γ ω ∩ ball (u n) (k + 1)⁻¹)` on the measurable hit set
+`{ω | (Γ ω ∩ ball (u n) (k + 1)⁻¹).Nonempty}` and `Γ ω` on its complement (noting open `V` meets
+the closure iff it meets the original intersection). Target 3 replaces the `μ`-null-measurable lift
+`g₀ ∘ q` by a `μ`-a.e. equal `mΩ`-measurable map into `ℕ → ℕ` and uses
+`NullMeasurable.measurable_of_complete` when complete.
 
-*Needs:* §2.1, §5.2; Mathlib `Metric.infDist`, `TopologicalSpace.exists_dense_seq`,
+*Needs:* §0.2, §2.1; Mathlib `Metric.infDist`, `TopologicalSpace.exists_dense_seq`,
 `NullMeasurable.measurable_of_complete`; Tau Ceti `MeasurableSet.nullMeasurableSet_image_snd`,
 `Measurable.exists_eq_measurable_comp_prodMap`, `TauCeti.exists_measurable_forall_mem`,
 `MeasureTheory.AnalyticSet.exists_measurable_uniformization`.
@@ -717,121 +902,37 @@ and uses `NullMeasurable.measurable_of_complete` when complete.
 - Without `[μ.IsComplete]`, `UniversallyMeasurable g` cannot be strengthened to `Measurable g`: a
   Borel set `S ⊆ [0, 1]²` with non-Borel projection admits no total Borel selector.
 
-## Layer 5: Lusin, Suslin, and Blackwell spaces
+## Layer 5: Suslin probability-measure permanence and Blackwell spaces
 
-### 5.1 Topological Lusin and Suslin spaces
-
-**Definitions.**
-
-- `IsSuslinTopSpace` (D&M A III.16, III.67): `[TopologicalSpace X]` with `T2Space X` and
-  `AnalyticSet (Set.univ : Set X)` (`PolishSpace.instIsSuslinTopSpace`,
-  `IsLusinTopSpace.instIsSuslinTopSpace`).
-- `IsLusinTopSpace` (D&M A III.16, III.67): `[τ : TopologicalSpace X]` with `T2Space X` and a finer
-  Polish topology `τ' ≤ τ` (`PolishSpace.instIsLusinTopSpace`).
+### 5.1 Lusin and Suslin permanence of `ProbabilityMeasure`
 
 **Targets.**
 
-1. **Hierarchy, subspaces, and images** (D&M A III.16, III.67–68; Bogachev II §§6.6–6.7; Schwartz
-   I.II). Every `IsLusinTopSpace` is `IsSuslinTopSpace` (`isSuslinTopSpace_of_isLusinTopSpace`); in
-   Hausdorff `Y`, `IsSuslinTopSpace A ↔ AnalyticSet A` (`isSuslinTopSpace_subtype_iff_analyticSet`);
-   continuous Hausdorff surjections preserve `IsSuslinTopSpace` and continuous Hausdorff bijections
-   preserve `IsLusinTopSpace` (`isSuslinTopSpace_and_isLusinTopSpace_image`).
-2. **Standard Borel equivalence and topological structure** (D&M A III.19–20, III.63–69; Bogachev II
-   Thm. 6.7.4). Every `IsLusinTopSpace` Borel space is `StandardBorelSpace`
-   (`IsLusinTopSpace.standardBorelSpace`), characterizing standard Borel spaces by existence of a
-   compatible Lusin topology (`exists_isLusinTopSpace_borelSpace_iff_standardBorelSpace`). Every
-   `IsSuslinTopSpace` is separable and hereditarily Lindelöf
-   (`IsSuslinTopSpace.separableSpace_and_hereditarilyLindelofSpace`), satisfies `BorelSpace (X × Y)`
-   on products (`IsSuslinTopSpace.borelSpace_prod`), has metrizable compact subsets
-   (`IsSuslinTopSpace.metrizableSpace_of_isCompact`), and (when Borel) is `CountablySeparated` with
-   compact inner regular finite Borel measures
-   (`countablySeparated_and_innerRegular_of_isSuslinTopSpace`).
-3. **Permanence** (D&M A III.60, III.67–68; Bogachev II §6.6, §8.9; Schwartz I.II.5). Countable
-   products (`IsLusinTopSpace.pi`, `IsSuslinTopSpace.pi`) and countable disjoint sums
-   (`IsLusinTopSpace.sigma`, `IsSuslinTopSpace.sigma`) preserve both classes; Borel subsets of
-   `IsLusinTopSpace` Borel spaces are `IsLusinTopSpace`
-   (`IsLusinTopSpace.subtype_of_measurableSet`); for `[T35Space X]`, `ProbabilityMeasure X`
+1. **Probability-measure permanence** (Bogachev II Thm. 8.9.6; cf. D&M A III.60). For
+   `[TopologicalSpace X] [T35Space X] [MeasurableSpace X] [BorelSpace X]`, `ProbabilityMeasure X`
    preserves both `IsLusinTopSpace` and `IsSuslinTopSpace` (`isLusinTopSpace_probabilityMeasure`,
    `isSuslinTopSpace_probabilityMeasure`).
-4. **Analytic graph theorem** (D&M A III.22, III.68). Between `IsSuslinTopSpace` Borel `X, Y`,
-   `AnalyticSet {p : X × Y | p.2 = f p.1} ↔ Measurable f`
-   (`analyticSet_graph_iff_measurable_of_isSuslinTopSpace`).
 
 **Route.**
 
-For `IsLusinTopSpace.standardBorelSpace`, `measurableSet_range_of_continuous_injective` on open sets
-of the finer Polish `τ' ≤ τ` forces `borel τ' = borel τ`. Surjecting `ℕ → ℕ` transfers separability
-and hereditary Lindelöfness, yielding `borelSpace_prod`; on compact `K`, `(K × K) \ Δ` is Lindelöf
-and yields a countable separating family in `C(K, ℝ)` embedding `K` into `ℕ → ℝ` (or via
-`metrizableSpace_of_t3_secondCountable`). Countable separation separates cylinder images by
-`AnalyticSet.measurablySeparable`, and Choquet capacitability gives compact inner regularity. For
-`ProbabilityMeasure X`, `[T35Space X]` makes the weak topology Hausdorff, a finer Polish `τ' ≤ τ`
-gives a continuous bijection from §1.1 in the Lusin case, and Jankov–von Neumann lifting along a
-continuous surjection `(ℕ → ℕ) → X` gives surjectivity from `ProbabilityMeasure (ℕ → ℕ)` in the
-Suslin case. Target 4 applies `AnalyticSet.measurableSet_of_compl`.
+`[T35Space X]` makes the weak topology on `ProbabilityMeasure X` Hausdorff. In the Lusin case, a
+finer Polish topology `τ' ≤ τ` with `borel τ' = borel τ` (§0.1) makes the identity a continuous
+bijection from Polish `ProbabilityMeasure (X, τ')` (§1.1) onto `ProbabilityMeasure (X, τ)`. In the
+Suslin case, lifting measures along a continuous surjection `(ℕ → ℕ) → X` via a universally
+measurable section (`AnalyticSet.exists_measurable_uniformization` + §2.1) yields a continuous
+surjection from Polish `ProbabilityMeasure (ℕ → ℕ)` (§1.1) onto `ProbabilityMeasure X`.
 
-*Needs:* §1.1, §2.1; Mathlib `AnalyticSet.measurablySeparable`,
-`AnalyticSet.measurableSet_of_compl`, `MeasureTheory.measurableSet_range_of_continuous_injective`,
-`PolishSpace.exists_nat_nat_continuous_surjective`, `HereditarilyLindelofSpace`,
-`TopologicalSpace.metrizableSpace_of_t3_secondCountable`, `Measure.InnerRegularCompactLTTop`; Tau
-Ceti `TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`,
-`TauCeti.IsChoquetCapacity.measure`, `MeasureTheory.AnalyticSet.exists_measurable_uniformization`.
+*Needs:* §0.1, §1.1, §2.1; Mathlib `ProbabilityMeasure.continuous_map`; Tau Ceti
+`MeasureTheory.AnalyticSet.exists_measurable_uniformization`.
 
 **Checks.**
 
-- A separable Hilbert space in its weak topology is `IsLusinTopSpace` and `T35Space` (hence
-  `StandardBorelSpace`), and its closed unit ball is metrizable by target 2.
-- `[T35Space X]` is sharp for `ProbabilityMeasure X`: on a Hausdorff Suslin space with only constant
-  continuous real functions, the weak topology is indiscrete.
-- A non-Borel analytic `A ⊆ ℝ` is `IsSuslinTopSpace` and not `IsLusinTopSpace`.
+- A separation hypothesis (such as `[T35Space X]`) cannot in general be omitted: on a Hausdorff
+  Suslin space admitting only constant continuous real functions, the weak topology on
+  `ProbabilityMeasure X` is indiscrete and fails Hausdorffness.
+- For Polish `X`, both targets agree with `polishSpace_probabilityMeasure` (§1.1).
 
-### 5.2 Analytic measurable spaces and Souslin image preservation
-
-**Definitions.**
-
-- `AnalyticMeasurableSpace` (Cohn §8.6; D&M A III.16): `[MeasurableSpace X]` with
-  `CountablySeparated X` and `IsEmpty X ∨ ∃ f : (ℕ → ℕ) → X, Measurable f ∧ Surjective f`.
-
-**Targets.**
-
-1. **Characterizations and inclusions** (Cohn §8.6; D&M A III.16, III.20, III.68).
-   `AnalyticMeasurableSpace X` holds iff `X` is measurably isomorphic (`≃ᵐ`) to an analytic subset
-   of `ℕ → Bool` (`analyticMeasurableSpace_iff_exists_measurableEquiv_analyticSet`), and iff `X`
-   admits a compatible `IsSuslinTopSpace` topology
-   (`analyticMeasurableSpace_iff_exists_isSuslinTopSpace`). Every `IsSuslinTopSpace` Borel space and
-   every `StandardBorelSpace` is `AnalyticMeasurableSpace`
-   (`analyticMeasurableSpace_of_isSuslinTopSpace`, `IsSuslinTopSpace.instAnalyticMeasurableSpace`,
-   `analyticMeasurableSpace_of_standardBorelSpace`,
-   `StandardBorelSpace.instAnalyticMeasurableSpace`).
-2. **Structure and permanence** (Cohn §8.6; D&M A III.18, III.21). Every `AnalyticMeasurableSpace`
-   is `CountablyGenerated` and `SeparatesPoints`
-   (`AnalyticMeasurableSpace.countablyGenerated_and_separatesPoints`). The class is preserved by
-   binary products across universes (`AnalyticMeasurableSpace.prod`), countable products
-   (`AnalyticMeasurableSpace.pi`), countable disjoint sums (`AnalyticMeasurableSpace.sigma`),
-   measurable subsets (`AnalyticMeasurableSpace.subtype_of_measurableSet`), and countably separated
-   measurable surjective images (`AnalyticMeasurableSpace.of_measurable_surjective`).
-
-**Route.**
-
-Embed `[CountablySeparated X]` into `ℕ → Bool` via
-`measurable_injection_nat_bool_of_countablySeparated` (`j`); for measurable `E ⊆ X`, `j '' E` and
-`j '' Eᶜ` are disjoint analytic images of `ℕ → ℕ` and separate by a Borel set via
-`AnalyticSet.measurablySeparable`, proving `j` is a measurable isomorphism onto analytic
-`Set.range j` (whose subspace topology gives the `IsSuslinTopSpace` equivalence). Permanence
-composes surjections from `(ℕ → ℕ)²`, `ℕ → (ℕ → ℕ)`, `ℕ × (ℕ → ℕ)`, and Borel subsets `f ⁻¹' A` of
-`ℕ → ℕ`.
-
-*Needs:* §5.1; Mathlib `MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated`,
-`AnalyticSet.measurablySeparable`, `MeasurableSet.analyticSet_image`.
-
-**Checks.**
-
-- Countable separation on the codomain is sharp in `of_measurable_surjective`: the identity
-  `(ℝ, borel ℝ) → (ℝ, countable-cocountable)` is a measurable surjection onto a
-  non-countably-generated space.
-- Any non-Borel analytic `A ⊆ ℝ` is `AnalyticMeasurableSpace` and not `StandardBorelSpace`.
-
-### 5.3 Blackwell and strongly Blackwell spaces, atom determination, and the Borel graph theorem
+### 5.2 Blackwell and strongly Blackwell spaces, atom determination, and the Borel graph theorem
 
 **Definitions.**
 
@@ -852,8 +953,8 @@ composes surjections from `(ℕ → ℕ)²`, `ℕ → (ℕ → ℕ)`, `ℕ × (�
    (`exists_countable_measurableSet_separating_atoms`). `IsStronglyBlackwellSpace X` holds iff
    `CountablyGenerated X` and any two countably generated `m₁, m₂ ≤ m` with
    `SameMeasurableAtoms m₁ m₂` coincide (`isStronglyBlackwellSpace_iff_eq_of_sameMeasurableAtoms`).
-2. **Blackwell and Mackey–Blackwell theorems** (Blackwell Thms. 1, 4–5; Cohn Thm. 8.6.7; D&M A
-   III.25–26). Every `AnalyticMeasurableSpace` is `IsStronglyBlackwellSpace`
+2. **Blackwell and Mackey–Blackwell theorems** (Blackwell Thm. 3; Cohn Thm. 8.6.7; D&M A III.25–26).
+   Every `AnalyticMeasurableSpace` is `IsStronglyBlackwellSpace`
    (`isStronglyBlackwellSpace_of_analyticMeasurableSpace`,
    `AnalyticMeasurableSpace.instIsStronglyBlackwellSpace`), and every countably generated
    point-separating sub-σ-algebra of an `AnalyticMeasurableSpace` equals the ambient σ-algebra
@@ -862,9 +963,9 @@ composes surjections from `(ℕ → ℕ)²`, `ℕ → (ℕ → ℕ)`, `ℕ × (�
    `IsBlackwellSpace` (`IsBlackwellSpace.subtype_of_measurableSet`) and `IsStronglyBlackwellSpace`
    (`IsStronglyBlackwellSpace.subtype_of_measurableSet`); countably generated measurable surjective
    images preserve `IsStronglyBlackwellSpace` (`IsStronglyBlackwellSpace.of_measurable_surjective`).
-4. **Bijections, quotient factorization, and Borel graph theorems** (Cohn §8.6; D&M A III.22, III.26
-   & Rem. (b)). Every measurable bijection from a Blackwell space onto a countably generated,
-   point-separating space is a `MeasurableEquiv`
+4. **Bijections, quotient factorization, and Borel graph theorems** (Blackwell Thms. 4–5; Cohn §8.6;
+   D&M A III.22, III.26 & Rem. (b)). Every measurable bijection from a Blackwell space onto a
+   countably generated, point-separating space is a `MeasurableEquiv`
    (`IsBlackwellSpace.isMeasurableEquiv_of_bijective`). For a measurable surjection `p : X → Y` from
    strongly Blackwell `X` onto countably generated, point-separating `Y`, any `h : Y → Z` into an
    arbitrary measurable space `Z` with `Measurable (h ∘ p)` is `Measurable`
@@ -884,7 +985,7 @@ adjoining `A` and `{C ∩ Aᶜ | C ∈ natGeneratingSequence X}` inside `m`; sur
 atom-saturated sets back along `f`. Target 4 applies the definitions to `mY.comap f`, `mY.comap p`,
 and `Prod.fst` on the graph subtype.
 
-*Needs:* §5.2; Mathlib `measurableAtom`,
+*Needs:* §0.2; Mathlib `measurableAtom`,
 `MeasurableSpace.measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`,
 `MeasurableSpace.mapNatBool`, `AnalyticSet.measurablySeparable`; Tau Ceti
 `MeasurableSpace.CountablyGenerated.iSup`.
@@ -905,35 +1006,36 @@ and `Prod.fst` on the graph subtype.
    semianalytic terminal penalty `J` and Borel stage cost `c`, §§3.2–3.3 preserve lower
    semianalyticity of `bellmanInf D q c α J`, §4.1 yields a universally measurable policy exact on
    its attainment set and `ε`-optimal elsewhere, and §§2.2–2.3 integrate infinite-horizon
-   trajectories via `umTrajMeasure`. If `c, J` are bounded-below l.s.c. and coercive, §§1.3 and 4.2
-   upgrade the policy to an exact Borel minimizer.
+   trajectories via `umTrajMeasure`. If `c, J` are bounded-below l.s.c. and coercive and every `x`
+   admits a feasible `a` with finite total one-step cost `< ⊤`, §§1.3 and 4.2 upgrade the policy to
+   an exact Borel minimizer.
 2. **Belief-state filtering and randomized rules.** For Polish hidden states `X`, belief states live
    in Polish standard Borel `ProbabilityMeasure X` (§1.1), Bayes updates are measurable via
    `condProbabilityMeasure` (§1.2), and laws over beliefs admit iterated disintegration (§1.2) and
    weakly continuous barycenters (§1.1). On a statistical experiment `(Ω, ℱ, {P_θ})`, a measurable
    posterior constraint `S ⊆ Ω × ProbabilityMeasure ℝ` admits one `UniversallyMeasurable` randomized
-   rule valid simultaneously for every `P_θ` (§4.3).
+   rule valid for every `ω ∈ Prod.fst '' S` simultaneously under all `P_θ` (§4.3).
 
 ## Scope and ownership
 
-This roadmap owns the Polish and standard Borel geometry of `ProbabilityMeasure` and
+This roadmap owns topological Lusin/Suslin spaces, analytic measurable spaces, and (strongly)
+Blackwell spaces, the Polish and standard Borel geometry of `ProbabilityMeasure` and
 `FiniteMeasure`, universal measurability and s-finite universally measurable kernels with
-Ionescu–Tulcea, descriptive semianalytic calculus and measurable selection, and Lusin, Suslin,
-analytic, and (strongly) Blackwell spaces (Layers 1–5).
+Ionescu–Tulcea, and descriptive semianalytic calculus and measurable selection (Layers 0–5).
 
 | Area | Owner | Boundary |
 |---|---|---|
-| Polish & standard Borel `ProbabilityMeasure` / `FiniteMeasure`, Giry barycenter, measure-valued disintegration, parametric `EReal` integration | This roadmap (§§1.1–1.3) | Consumes Mathlib weak topology/Lévy–Prokhorov and Tau Ceti Giry–Borel; supplies [OptimalTransport](../OptimalTransport/README.md) |
-| `universallyMeasurableSpace`, Souslin closure, `universalExtension`, s-finite `UMKernel` calculus, UM Ionescu–Tulcea | This roadmap (§§2.1–2.3) | Consumes Tau Ceti `AnalyticSet.nullMeasurableSet` and `TauCeti.souslinOperation` without duplicating them |
+| `IsSuslinTopSpace`, `IsLusinTopSpace`, `AnalyticMeasurableSpace`, `IsBlackwellSpace`, `IsStronglyBlackwellSpace` | This roadmap (§§0.1–0.2, §§5.1–5.2) | Effros Borel space and Polish group actions live in [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md); [FunctionalMonotoneClassAndRegularDisintegration](../FunctionalMonotoneClassAndRegularDisintegration/README.md) keeps two local `AnalyticSet univ` helper lemmas so its Radon/Suslin kernel disintegration layer stays independent |
+| Polish & standard Borel `ProbabilityMeasure` / `FiniteMeasure`, Giry barycenter, measure-valued disintegration, parametric `EReal` integration | This roadmap (§§1.1–1.3) | Consumes Mathlib weak topology/Lévy–Prokhorov and Tau Ceti Giry–Borel; supplies [OptimalTransport](../OptimalTransport/README.md). `Kernel`-valued Radon, compact-approximable, and proper disintegrations live in [FunctionalMonotoneClassAndRegularDisintegration](../FunctionalMonotoneClassAndRegularDisintegration/README.md) |
+| `universallyMeasurableSpace`, Souslin closure, `universalExtension`, s-finite `UMKernel` calculus, UM Ionescu–Tulcea | This roadmap (§§2.1–2.3) | Consumes Tau Ceti `AnalyticSet.nullMeasurableSet` and `MeasurableSet.nullMeasurableSet_image_snd` without duplicating them |
 | Descriptive `IsLowerSemianalytic` / `IsUpperSemianalytic`, `partialInf`, measure-set analyticity, s-finite Borel kernel integration | This roadmap (§§3.1–3.3) | Distinct from real-analytic `TauCeti.IsSemianalytic`; shares analytic-set closure with [BorelEquivalenceRelations](../BorelEquivalenceRelations/README.md) |
-| Semianalytic `ε`/exact selection & Bellman operator, inf-compact/Carathéodory/Filippov Borel selection, Sainte-Beuve–Aumann–Castaing | This roadmap (§§4.1–4.3) | Consumes Tau Ceti KRN and Jankov–von Neumann; feeds [MarkovDecisionProcesses](../MarkovDecisionProcesses/README.md) and [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) (which owns filtrations, debut, and paving sections) |
-| `IsSuslinTopSpace`, `IsLusinTopSpace`, `AnalyticMeasurableSpace`, `IsBlackwellSpace`, `IsStronglyBlackwellSpace` | This roadmap (§§5.1–5.3) | Effros Borel space and Polish group actions live in [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md) |
+| Semianalytic `ε`/exact selection & Bellman operator, inf-compact/Carathéodory/Filippov measurable selection, Sainte-Beuve–Aumann–Castaing | This roadmap (§§4.1–4.3) | Consumes Tau Ceti KRN and Jankov–von Neumann; feeds [MarkovDecisionProcesses](../MarkovDecisionProcesses/README.md) and [GeneralTheoryOfProcesses](../GeneralTheoryOfProcesses/README.md) (which owns filtrations, debut, and paving sections) |
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- `Mathlib/MeasureTheory/Measure/{ProbabilityMeasure,FiniteMeasure,DiracProba,FiniteMeasureProd,HasOuterApproxClosed,Portmanteau,Prokhorov,LevyProkhorovMetric,GiryMonad}.lean`:
+- `Mathlib/MeasureTheory/Measure/{ProbabilityMeasure,FiniteMeasure,DiracProba,FiniteMeasureProd,HasOuterApproxClosed,Portmanteau,Prokhorov,Tight,LevyProkhorovMetric,GiryMonad}.lean`:
   `ProbabilityMeasure`, `FiniteMeasure`, `FiniteMeasure.continuous_mass`,
   `FiniteMeasure.tendsto_zero_of_tendsto_zero_mass`, `HasOuterApproxClosed`, `diracProba`,
   `continuous_diracProba`, `ProbabilityMeasure.continuous_map`,
@@ -946,23 +1048,28 @@ analytic, and (strongly) Blackwell spaces (Layers 1–5).
   `LevyProkhorov.probabilityMeasureHomeomorph`, `isProbabilityMeasure_bind`,
   `Measurable.measure_of_isPiSystem_of_isProbabilityMeasure`.
 - `Mathlib/Topology/MetricSpace/{Polish,HausdorffDistance}.lean`,
+  `Mathlib/Topology/Metrizable/{CompletelyMetrizable,Urysohn}.lean`,
   `Mathlib/Topology/Compactness/{CompactlyGeneratedSpace,CompactlyCoherentSpace,Lindelof}.lean`,
-  `Mathlib/Topology/Metrizable/Urysohn.lean`,
+  `Mathlib/Topology/Maps/Proper/Basic.lean`,
   `Mathlib/MeasureTheory/Constructions/Polish/Basic.lean`: `PolishSpace`,
   `IsCompletelyMetrizableSpace`, `TopologicalSpace.upgradeIsCompletelyMetrizable`,
   `CompactlyGeneratedSpace`, `CompactlyCoherentSpace`, `CompactlyCoherentSpace.isClosed_iff`,
-  `HereditarilyLindelofSpace`, `TopologicalSpace.metrizableSpace_of_t3_secondCountable`,
-  `Metric.infDist`, `StandardBorelSpace`, `upgradeStandardBorel`, `eq_borel_upgradeStandardBorel`,
+  `isClosedMap_fst_of_compactSpace`, `HereditarilyLindelofSpace`,
+  `TopologicalSpace.metrizableSpace_of_t3_secondCountable`, `Metric.infDist`, `StandardBorelSpace`,
+  `upgradeStandardBorel`, `eq_borel_upgradeStandardBorel`,
   `PolishSpace.exists_nat_nat_continuous_surjective`, `MeasureTheory.AnalyticSet`,
   `MeasurableSet.analyticSet`, `MeasurableSet.analyticSet_image`, `AnalyticSet.iUnion`,
   `AnalyticSet.iInter`, `AnalyticSet.image_of_continuous`, `AnalyticSet.measurablySeparable`,
   `AnalyticSet.measurableSet_of_compl`, `MeasureTheory.measurableSet_range_of_continuous_injective`.
 - `Mathlib/MeasureTheory/Measure/{NullMeasurable,Trim,Typeclasses/SFinite}.lean`,
+  `Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean`,
   `Mathlib/MeasureTheory/MeasurableSpace/{Constructions,CountablyGenerated}.lean`,
-  `Mathlib/Probability/Kernel/{Defs,CondDistrib,MeasurableLIntegral,Composition/Comp,Composition/CompProd,Disintegration/Basic,Disintegration/StandardBorel,Disintegration/Unique,IonescuTulcea/Maps,IonescuTulcea/PartialTraj,IonescuTulcea/Traj}.lean`,
-  `Mathlib/MeasureTheory/Constructions/ProjectiveFamilyContent.lean`: `NullMeasurableSpace`,
-  `NullMeasurableSet`, `NullMeasurable.measurable_of_complete`, `Measure.completion`,
-  `Measure.IsComplete`, `Measure.trim`, `MeasureTheory.trim_measurableSet_eq`,
+  `Mathlib/MeasureTheory/Constructions/{Cylinders,ProjectiveFamilyContent}.lean`,
+  `Mathlib/MeasureTheory/OuterMeasure/OfAddContent.lean`,
+  `Mathlib/Order/Restriction.lean`,
+  `Mathlib/Probability/Kernel/{Defs,CondDistrib,MeasurableLIntegral,Composition/Comp,Composition/CompProd,Composition/MeasureCompProd,Disintegration/Basic,Disintegration/StandardBorel,Disintegration/Unique,IonescuTulcea/Maps,IonescuTulcea/PartialTraj,IonescuTulcea/Traj}.lean`:
+  `NullMeasurableSpace`, `NullMeasurableSet`, `NullMeasurable.measurable_of_complete`,
+  `Measure.completion`, `Measure.IsComplete`, `Measure.trim`, `MeasureTheory.trim_measurableSet_eq`,
   `MeasureTheory.lintegral_trim`, `exists_isFiniteMeasure_absolutelyContinuous`, `sfiniteSeq`,
   `sum_sfiniteSeq`, `measurableAtom`,
   `MeasurableSpace.measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`,
@@ -981,9 +1088,10 @@ analytic, and (strongly) Blackwell spaces (Layers 1–5).
 
 ### From Tau Ceti
 
-- `TauCeti/MeasureTheory/Measure/ProbabilityMeasure/{Convex,Separable,Borel}.lean`,
+- `TauCeti/MeasureTheory/Constructions/BorelSpace/Sum.lean`,
+  `TauCeti/MeasureTheory/Measure/ProbabilityMeasure/{Convex,Separable,Borel}.lean`,
   `TauCeti/MeasureTheory/Measure/{LevyProkhorovMetric,LowerSemicontinuousLintegral}.lean`:
-  `MeasureTheory.ProbabilityMeasure.convexComb`,
+  `Sum.borelSpace`, `MeasureTheory.ProbabilityMeasure.convexComb`,
   `MeasureTheory.ProbabilityMeasure.instSeparableSpace`,
   `MeasureTheory.ProbabilityMeasure.instSecondCountableTopology`,
   `TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace`,
@@ -991,13 +1099,13 @@ analytic, and (strongly) Blackwell spaces (Layers 1–5).
   `MeasureTheory.Measure.levyProkhorovEDist_map_le_of_edist_le`,
   `TauCeti.lowerSemicontinuous_lintegral_probabilityMeasure`.
 - `TauCeti/MeasureTheory/Constructions/Polish/{Analytic,Capacitability,Graph}.lean`,
-  `TauCeti/MeasureTheory/MeasurableSpace/{Analytic,CountablyGenerated,Projection,Selection,Souslin,Uniformization}.lean`:
+  `TauCeti/MeasureTheory/MeasurableSpace/{Analytic,CountablyGenerated,Projection,Selection,Uniformization}.lean`:
   `MeasureTheory.AnalyticSet.inter`, `MeasureTheory.AnalyticSet.inter_measurableSet`,
   `MeasureTheory.AnalyticSet.inter_preimage`, `MeasureTheory.AnalyticSet.union`,
   `MeasureTheory.AnalyticSet.prod`, `MeasureTheory.AnalyticSet.image_fst`,
   `MeasureTheory.AnalyticSet.image_snd`, `MeasureTheory.AnalyticSet.relPreimage`,
-  `TauCeti.souslinOperation`, `TauCeti.souslinClosure`, `TauCeti.IsChoquetCapacity`,
-  `TauCeti.IsChoquetCapacity.measure`, `TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`,
+  `TauCeti.IsChoquetCapacity`, `TauCeti.IsChoquetCapacity.measure`,
+  `TauCeti.IsChoquetCapacity.analyticSet_eq_biSup_isCompact`,
   `TauCeti.measurableSet_graph_iff_measurable`, `TauCeti.analyticSet_graph_iff_measurable`,
   `MeasureTheory.AnalyticSet.nullMeasurableSet`,
   `MeasureTheory.NullMeasurableSet.of_generateFrom_analyticSet`,
@@ -1019,33 +1127,30 @@ analytic, and (strongly) Blackwell spaces (Layers 1–5).
 - **[Aliprantis–Border]** C. D. Aliprantis and K. C. Border, *Infinite Dimensional Analysis: A
   Hitchhiker's Guide*, 3rd ed., Springer, 2006. Ch. 18 (Thms. 18.17, 18.19).
 - **[B&S]** D. P. Bertsekas and S. E. Shreve, *Stochastic Optimal Control: The Discrete-Time Case*,
-  Academic Press, 1978 (reprinted Athena Scientific, 1996). Ch. 7 (§§7.4–7.7: Props. 7.20, 7.23,
-  7.27, 7.29–7.31, 7.33–7.34, 7.42–7.48, 7.50; Lems. 7.21, 7.26–7.28, 7.30; Defs. 7.18–7.19, 7.21);
-  Ch. 8 (§8.2, Prop. 8.2).
+  Academic Press, 1978 (reprinted Athena Scientific, 1996). Ch. 7 (§§7.4–7.7: Defs. 7.12,
+  7.18–7.21; Lems. 7.10, 7.21, 7.26–7.28, 7.30; Props. 7.20–7.21, 7.23, 7.26–7.27, 7.29–7.31,
+  7.33–7.34, 7.42–7.48, 7.50; Cors. 7.25.1, 7.27.2); Ch. 8 (§8.2).
 - **[Bhaskara Rao–Rao]** K. P. S. Bhaskara Rao and B. V. Rao, *Borel Spaces*, Dissertationes
   Mathematicae **190**, Polish Academy of Sciences, 1981. Ch. 2 (§§8–11, Blackwell and strongly
   Blackwell spaces).
 - **[Billingsley]** P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley, 1999. §2
   (Thm. 2.1), §6 (Thm. 6.8).
 - **[Blackwell]** D. Blackwell, *On a class of probability spaces*, Proc. Third Berkeley Symp. Math.
-  Statist. Probab., Vol. II, Univ. of California Press, 1956. Thms. 1, 4–5.
+  Statist. Probab., Vol. II, Univ. of California Press, 1956. Thms. 3–5.
 - **[Bogachev I]** V. I. Bogachev, *Measure Theory*, Vol. I, Springer, 2007. §1.10 (Thm. 1.10.5).
 - **[Bogachev II]** V. I. Bogachev, *Measure Theory*, Vol. II, Springer, 2007. §§6.6–6.7 (Thm.
-  6.7.4), §7.1 (Ex. 7.1.3), §8.2 (Thm. 8.2.3), §8.9 (Thm. 8.9.4).
+  6.7.4), §7.1 (Ex. 7.1.3), §8.2 (Thm. 8.2.3), §8.9 (Thms. 8.9.4, 8.9.6).
 - **[Brown–Purves]** L. D. Brown and R. Purves, *Measurable selections of extrema*, Ann. Statist.
   **1** (1973), no. 5, 902–912. Thms. 1–2.
 - **[Castaing–Valadier]** C. Castaing and M. Valadier, *Convex Analysis and Measurable
   Multifunctions*, Lecture Notes in Mathematics **580**, Springer, 1977. Ch. III (Thms. III.9,
   III.22, III.30, III.38).
 - **[Cohn]** D. L. Cohn, *Measure Theory*, 2nd ed., Birkhäuser, 2013. §§8.4–8.6 (Thms. 8.4.1, 8.5.3,
-  8.6.7; Prop. 8.4.4), §10.4.
+  8.6.7; Prop. 8.4.4; Cor. 8.5.4), §10.4.
 - **[D&M A]** C. Dellacherie and P.-A. Meyer, *Probabilities and Potential* (Part A, Chs. I–IV),
   North-Holland, 1978. Ch. III (III.16, III.18–22, III.24–26, III.28, III.33(a), III.60, III.63–69).
-- **[FKZ12]** E. A. Feinberg, P. O. Kasyanov, and N. V. Zadoianchuk, *Average cost Markov decision
-  processes with weakly continuous transition probabilities*, Math. Oper. Res. **37** (2012), no. 4,
-  591–607. Thm. 2.1.
 - **[FKZ13]** E. A. Feinberg, P. O. Kasyanov, and N. V. Zadoianchuk, *Berge's theorem for noncompact
-  image sets*, J. Math. Anal. Appl. **397** (2013), no. 1, 255–259. Thms. 1.1–1.2.
+  image sets*, J. Math. Anal. Appl. **397** (2013), no. 1, 255–259. Thms. 1.2, 3.1, 3.3.
 - **[Fremlin]** D. H. Fremlin, *Measure Theory*, Vol. 4: *Topological Measure Spaces*, Torres
   Fremlin, 2003. Ch. 43 (431A, 434D).
 - **[Giry]** M. Giry, *A categorical approach to probability theory*, in *Categorical Aspects of
@@ -1053,10 +1158,9 @@ analytic, and (strongly) Blackwell spaces (Layers 1–5).
 - **[Kallenberg]** O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021. Ch.
   8 (Thm. 8.5).
 - **[Kechris]** A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics
-  **156**, Springer, 1995. §14 (Thm. 14.2), §17 (§17.E; Thms. 17.20, 17.23), §29 (Thm. 29.26).
+  **156**, Springer, 1995. §14 (Thm. 14.2), §17 (§17.E; Thms. 17.20, 17.23–17.24), §26 (§26.A), §29
+  (Thm. 29.26).
 - **[Maitra]** A. Maitra, *Coanalytic sets that are not Blackwell spaces*, Fund. Math. **67**
   (1970), 251–254.
 - **[Sainte-Beuve]** M.-F. Sainte-Beuve, *On the extension of von Neumann–Aumann's theorem*, J.
   Funct. Anal. **17** (1974), no. 1, 112–129. Thms. 3–4.
-- **[Schwartz]** L. Schwartz, *Radon Measures on Arbitrary Topological Spaces and Cylindrical
-  Measures*, Oxford University Press, 1973. Part I, Ch. II (§§1–2, §5).
