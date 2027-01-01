@@ -20,10 +20,10 @@ criterion, the Bartle–Dunford–Schwartz control measure, and the Vitali–Hah
 Brooks–Jewett theorems without finite variation, followed by the Dunford–Pettis compactness
 criterion, weak sequential completeness, and one-sided weak-to-strong convergence in L¹ for an
 arbitrary measure. Layer 4 constructs liftings of L^∞ on σ-finite spaces and disintegrations beyond
-standard Borel spaces: Suslin Radon regularity and disintegrations, Pachl's theorem for Radon and
-compact-approximable marginals, and almost-everywhere properness of regular conditional
-probabilities given countably generated sub-σ-algebras, alongside the counterexamples of
-Blackwell–Ryll-Nardzewski and Dieudonné.
+standard Borel spaces: Suslin Radon regularity and disintegrations, Pachl's Radon disintegration
+over completed bases, uncompleted compact-approximable disintegrations into countably generated
+targets, and almost-everywhere properness of regular conditional probabilities given countably
+generated sub-σ-algebras, alongside the counterexamples of Blackwell–Ryll-Nardzewski and Dieudonné.
 
 [BanachSpaceTheory](../BanachSpaceTheory/README.md) and [BochnerSpaces](../BochnerSpaces/README.md)
 supply the finite-measure Dunford–Pettis criterion and the metric space of measured sets;
@@ -39,6 +39,8 @@ inductions, completed Fubini, and general-measure weak compactness in L¹.
 - **Scalars and vector measures.** Scalar `L¹` and vector-measure statements use `[RCLike 𝕜]`
   (`SignedMeasure`, `ComplexMeasure`); general vector measures use `[NormedAddCommGroup E]` (and
   `[NormedSpace ℝ E]` for `VectorMeasure.semivariation`), with `ν ≪ᵥ lam.toENNRealVectorMeasure`.
+  Matching Mathlib's `integral_prod`, completed Bochner Fubini statements omit `[CompleteSpace E]`
+  (on incomplete normed spaces, Mathlib defines the Bochner integral to be `0`).
 - **Weak compactness, regularity, and kernels.** Weak relative compactness in `Lp 𝕜 1 μ` is
   `IsCompact (closure (toWeakSpace 𝕜 (Lp 𝕜 1 μ) '' A))`. Finite Radon measures use
   `[ν.InnerRegularCompactLTTop]`, compact systems `IsCompactSystem`, Suslin Hausdorff spaces
@@ -89,8 +91,8 @@ Tau Ceti `TauCeti.BoundedBorelFunction`, `TauCeti.BoundedBorelFunction.indicator
 ### 1.2 Multiplicative and lattice functional monotone class theorems
 
 **Definitions.**
-- `IsMultiplicativeClass` (D&M A I.21): uniformly bounded `M : Set (X → ℝ)` closed under pointwise
-  multiplication (`bounded`, `mul_mem`).
+- `IsMultiplicativeClass` (D&M A I.21): family `M : Set (X → ℝ)` of bounded functions closed under
+  pointwise multiplication (`bounded`, `mul_mem`).
 - `generateFromFunctions`: σ-algebra `⨆ f ∈ M, MeasurableSpace.comap f inferInstance`.
 
 **Targets.**
@@ -117,11 +119,21 @@ Tau Ceti `TauCeti.BoundedBorelFunction`, `TauCeti.BoundedBorelFunction.indicator
    generates a σ-algebra strictly coarser than `borel` (Bogachev II Ex. 7.1.3;
    `generateFromFunctions_boundedContinuousFunction_lt_borel_Iic_omega1`).
 
-**Route.** In Target 2, Weierstrass polynomial approximation of `|·|` on `[-C, C]` plus §1.1 gives
-`|·|` closure; in Target 3, `min (n · (f - c)⁺) 1 ↑ 1_{f > c}` shows `{s | s.indicator 1 ∈ H₁}`
-contains `{f > c}`. In Target 4, Zorn gives a maximal `⊓`-closed vector space `C ⊆ 𝒜₀ ⊆ H`,
-positive/negative coefficient splitting gives monotone closure, and `(f ⊓ 1)⁺ ^ n` (supremum of
-affine functions) approximates `1_{f ≥ 1}`. In Target 5, `⨅ k ≤ n, hF.apprSeq k ↓ 1_F`.
+**Route.** For Target 2, `{h | ∃ C, ∀ x, |h x| ≤ C}` is a bounded monotone class containing `M`,
+so `H₁ := generatedBoundedMonotoneClass M` consists of bounded functions; for fixed `f ∈ M` with
+`|f| ≤ C`, shifting `f + C ≥ 0` shows `{g | f * g ∈ H₁}` is a bounded monotone class containing `M`,
+hence contains `H₁`, and repeating for fixed `g ∈ H₁` gives multiplication closure; Weierstrass
+polynomial approximation of `|·|` on `[-C, C]` plus uniform-limit closure (§1.1) gives `|·|`
+closure. In Target 3, `min (n · (f - c)⁺) 1 ↑ 1_{f > c}` places `{f > c}` indicators in `H₁`, and
+multiplication closure supplies indicators of the generating π-system of finite intersections
+before §1.1. In Target 4, let `H₀ ⊆ H` be the smallest class containing `C` and closed under
+bounded increasing and decreasing pointwise limits: every `f ∈ H₀` is bounded; real scaling
+preserves `H₀` (swapping monotone and antitone limits for `c < 0`); two-step fixed-element
+arguments show `H₀` is closed under `+` and `⊓` (hence `⊔` via negation), making `H₀` a `⊓`-closed
+bounded monotone class; `((n : ℝ) • (f - c)⁺) ⊓ 1 ↑ 1_{f > c}` and finite meets feed §1.1. In
+Target 5, the decreasing sequence
+`((Finset.range (n + 1)).inf' Finset.nonempty_range_add_one (fun k ↦ (hF.apprSeq k x : ℝ)))`
+converges pointwise to `1_F x`.
 
 *Needs:* §1.1; Mathlib `Polynomial` Weierstrass approximation, `BoundedContinuousFunction`,
 `HasOuterApproxClosed`, `Ordinal.omega`.
@@ -154,23 +166,27 @@ Global and localized (σ-finite) monotone cone theorems (D&M A I.19–22).
 3. **Localized conical theorem** (D&M A I.19–22). For a π-system `C` containing a covering sequence
    `A`, a localized monotone cone containing indicators of `C` contains every
    `generateFrom C`-measurable `f : X → ℝ≥0∞` (`IsLocalizedMonotoneCone.mem_of_measurable`).
-4. **Multiplicative conical theorems.** Global and localized versions for nonnegative
-   multiplicative `M` (`IsMonotoneCone.mem_of_multiplicativeClass`,
-   `IsLocalizedMonotoneCone.mem_of_multiplicativeClass`).
+4. **Multiplicative conical theorems.** Global version for nonnegative multiplicative `M` with
+   `ENNReal.ofReal ∘ f ∈ K` for `f ∈ M` (`IsMonotoneCone.mem_of_multiplicativeClass`), and
+   localized version for spanning `generateFromFunctions M`-measurable `A` (`hAm`) with
+   `(A n).indicator 1 ∈ K` (`hAK`) and `(A n).indicator (ENNReal.ofReal ∘ f) ∈ K` for all `n` and
+   `f ∈ M` (`hMK`) (`IsLocalizedMonotoneCone.mem_of_multiplicativeClass`).
 
 **Route.** Apply `MeasurableSpace.induction_on_inter` to indicators (localized to `s ∩ A n` and
 disjointified by `A n \ ⋃ k < n, A k` in Target 3), scale via `(n : ℝ≥0) ↑ ∞`, and conclude by
 `Measurable.ennreal_induction`. For Target 4, apply §1.2 to
-`{f | ∃ C ≥ 0, |f| ≤ C ∧ ofReal ∘ (f + C) ∈ K ∧ ofReal ∘ (C - f) ∈ K}` via
-`f = C · (1 - (C - f) / C)`, and localize on `{g | (A n).indicator g ∈ K}`.
+`{f | ∃ C ≥ 0, |f| ≤ C ∧ ofReal ∘ (f + C) ∈ K ∧ ofReal ∘ (C - f) ∈ K}`, splitting `C = 0` (where
+`f = 0`) before dividing in `ofReal ∘ (C - g) = C · (1 - ofReal ∘ (g / C))` for bounded nonnegative
+limits, and localize on `{g | (A n).indicator g ∈ K}`.
 
 *Needs:* §1.1, §1.2; Mathlib `MeasurableSpace.induction_on_inter`, `Measurable.ennreal_induction`.
 
 **Checks.**
 - Dropping `sub_one_mem` breaks Target 2: on `Bool` with `C = {{false}, univ}`,
   `{f | f true ≤ f false}` misses `{true}.indicator 1`.
-- On `(ℝ, volume)` with `C = {Ioc a b | a ≤ b}` and `A n = Ioc (-n : ℝ) n`,
-  `{f | ∫⁻ f ∂μ = ∫⁻ f ∂ν}` satisfies `IsLocalizedMonotoneCone A` even when `∫⁻ 1 = ∞`.
+- On `(ℝ, volume)` with `C = {Ioc a b | a ≤ b}` and `A n = Ioc (-n : ℝ) n`, for measures `μ, ν`
+  finite on every `A n`, `{f | Measurable f ∧ ∫⁻ f ∂μ = ∫⁻ f ∂ν}` satisfies
+  `IsLocalizedMonotoneCone A` even when `∫⁻ 1 = ∞` (`Measurable f` is required for `add_mem`).
 
 ### 1.4 Application templates: measures, products, kernels, conditional expectations and processes
 
@@ -180,20 +196,23 @@ Uniqueness and measurability corollaries of §§1.1–1.3 (D&M A I.19–22; Cohn
 1. **Measure and product uniqueness.** Equal-mass finite measures agreeing on a generating
    multiplicative class `M` are equal (`measure_eq_of_integral_eq_on_mulClass`), as are measures
    agreeing on `w` and `f * w` (`f ∈ M`) for strictly positive integrable `w`
-   (`measure_ext_of_sigmaFinite_integral_eq_of_mul`); equal-mass finite product measures agreeing on
+   (`measure_ext_of_sigmaFinite_integral_eq_of_mul`); finite measures on a product agreeing on
    bounded elementary products `f x * g y` are equal (`measure_prod_eq_of_integral_mul`); measures
-   agreeing and finite on a spanning sequence in a generating π-system have equal `lintegral`
-   (`lintegral_eq_of_eq_on_piSystem_spanning`).
+   agreeing on all `s ∈ C` for a generating π-system `C` and finite on a spanning sequence
+   `A n ∈ C` have equal `lintegral` (`lintegral_eq_of_eq_on_piSystem_spanning`).
 2. **Kernel uniqueness.** Pointwise finite equal-mass kernels `κ, η : Kernel α β` agreeing on a
    generating multiplicative class `M` are equal (`kernel_eq_of_integral_eq_on_mulClass`).
 3. **Banach `condExp` uniqueness.** For Banach `E`, `hm : m ≤ m₀` with `[SigmaFinite (μ.trim hm)]`,
    and `m = generateFromFunctions M`, integrable `X, Y` satisfy `μ[X | m] =ᵐ[μ] μ[Y | m]` once
    `∫ X = ∫ Y` and `∫ g • X = ∫ g • Y` on `M` (`condExp_ae_eq_of_integral_mul_eq_on_mulClass`).
-4. **Parametrized integral measurability.** For `μ : α → Measure β` and `m ≤ ⊤.prod mβ`,
-   measurability of `a ↦ ∫ b, f (a, b) ∂μ a` or `∫⁻` propagates from a generating multiplicative
-   class `M` (finite `μ a` with measurable total mass) or from a generating π-system `C` with
-   finite-section spanning sequence `A` (`measurable_integral_of_mulClass`,
-   `measurable_lintegral_of_mulClass`, `measurable_lintegral_of_piSystem_spanning`).
+4. **Parametrized integral measurability.** For `μ : α → Measure β` and `m ≤ ⊤.prod mβ`:
+   measurability of `a ↦ ∫ b, f (a, b) ∂μ a` for bounded `m`-measurable real `f` propagates from a
+   generating multiplicative class `M` when each `μ a` is finite with measurable total mass
+   (`measurable_integral_of_mulClass`); measurability of `a ↦ ∫⁻ b, g (a, b) ∂μ a` for
+   `m`-measurable `g : α × β → ℝ≥0∞` propagates from a nonnegative generating multiplicative class
+   `M` under the same finite-mass hypotheses (`measurable_lintegral_of_mulClass`), or from a
+   generating π-system `C` containing a spanning sequence `A` with `μ a (Prod.mk a ⁻¹' A n) < ∞`
+   (`measurable_lintegral_of_piSystem_spanning`).
 5. **Predictable process induction.** `@[elab_as_elim]` bounded-monotone-class eliminators for
    `Filtration.predictable` on `ι × Ω` (`[LinearOrder ι] [OrderBot ι]`) from `{⊥} ×ˢ A` and
    `Ioi s ×ˢ A` (`predictable_bounded_induction`), and from `{⊥} ×ˢ A` and `Ioc s t ×ˢ A` when
@@ -211,7 +230,10 @@ convergence, `withDensity (ofReal ∘ w)` in Target 1, and Tau Ceti's
 - On `ℝ × ℝ`, Target 1 plus §1.2 Target 5 shows probability measures agree once they agree on
   `f x * g y` for all `f, g ∈ C_b(ℝ, ℝ)`.
 - Countable cofinality `[(atTop : Filter ι).IsCountablyGenerated]` cannot be dropped from
-  `predictable_bounded_Ioc_induction`: on `ω₁`, countable unions of `Ioc s t` stay bounded above.
+  `predictable_bounded_Ioc_induction`: on `ι = ω₁` and `Ω = Bool` with the constant full filtration,
+  subsets of `ι × Ω` that are eventually `∅` or eventually `univ` across both outcomes form a
+  σ-algebra containing every `{⊥} ×ˢ A` and `Ioc s t ×ˢ A` yet omitting the predictable set
+  `(0, ω₁) × {true}`.
 
 ## Layer 2: Completed product measures and completed Fubini–Tonelli
 
@@ -244,9 +266,13 @@ Cohn §5.2).
    incomplete (`not_isComplete_volume_completion_prod`) and gives strictness on `ℝ²`
    (`completionProdMeasurableSpace_lt_prodCompletionMeasurableSpace_real`).
 
-**Route.** For `A =ᵐ[μ] A₀` and `B =ᵐ[ν] B₀`, `(A ×ˢ B) ∆ (A₀ ×ˢ B₀)` lies in the `(μ.prod ν)`-null
-strips `(toMeasurable μ (A ∆ A₀)) ×ˢ univ` and `univ ×ˢ (toMeasurable ν (B ∆ B₀))`. For Target 4,
-`V ×ˢ B` is `(μ.prod ν)`-null, yet its section at `b ∈ B` is `V ∉ ℱ_μ`.
+**Route.** Sets differing from a raw-product measurable representative on a countable union of
+`(μ.prod ν)`-null strips `(toMeasurable μ N) ×ˢ univ` or `univ ×ˢ (toMeasurable ν M)` form a
+σ-algebra containing all completed rectangles, proving Target 2. Under `[SFinite ν]`, each such
+null strip has zero outer measure for both `μ.completion.prod ν.completion` and `μ.prod ν`, so the
+raw-product integral formula identifies the two measures on every `(ℱ_μ ⊗ 𝒢_ν)`-measurable set;
+passing to arbitrary sets through measurable envelopes yields Target 3. For Target 4, `V ×ˢ B` is
+`(μ.prod ν)`-null, yet its section at `b ∈ B` is `V ∉ ℱ_μ`.
 
 *Needs:* Mathlib `Measure.completion`, `Measure.prod`, `MeasurePreserving`; Tau Ceti
 `Measure.completion.isFiniteMeasure`, `sigmaFinite_iff_of_forall_apply_eq`.
@@ -267,11 +293,11 @@ Null-section measurability and the completed Tonelli theorem (Folland §2.5 Thm.
 2. **Completion invariance.** For every `μ`, completion leaves `lintegral`, Bochner `Integrable`
    (`[NormedAddCommGroup E]`), and Bochner `integral` (`[NormedSpace ℝ E]`) unchanged
    (`lintegral_completion_eq`, `integrable_completion_iff`, `integral_completion_eq`).
-3. **Completed sections.** For `[SFinite ν]`, almost every vertical section of a `(μ.prod ν)`-null
-   or null-measurable set is `ν`-null or `ν`-null-measurable, the section measure is
+3. **Completed sections.** For `[SFinite ν]`, almost every vertical section of a
+   `(μ.prod ν)`-null-measurable set is `ν`-null-measurable, the section measure is
    `μ`-null-measurable, and its completed integral equals `(μ.prod ν).completion s`
-   (`ae_measure_prodMk_left_eq_zero_of_null`, `ae_nullMeasurableSet_prodMk_left`,
-   `nullMeasurable_measure_prodMk_left`, `completion_prod_apply`).
+   (`ae_nullMeasurableSet_prodMk_left`, `nullMeasurable_measure_prodMk_left`,
+   `completion_prod_apply`).
 4. **Completed Tonelli theorem** (Folland §2.5 Thm. 2.39; Cohn §5.2). For `[SFinite ν]` and
    `NullMeasurable f (μ.prod ν)` into `ℝ≥0∞`, vertical slices are `μ`-a.e. `ν`-null-measurable, the
    inner completed `lintegral` is `μ`-null-measurable, and the completed product `lintegral` equals
@@ -280,12 +306,18 @@ Null-section measurability and the completed Tonelli theorem (Folland §2.5 Thm.
    for `[SFinite μ] [SFinite ν]` (`lintegral_completion_prod_symm`).
 
 **Route.** Target 1 takes a measurable null union covering `(f ⁻¹' B_n) ∆ A_n` along a countable
-generating family `(B_n)` and makes `f` constant there. Target 2 combines
-`measurePreserving_id_completion` with `stronglyMeasurable_nullMeasurableSpace_iff`. Targets 3–4
-pass to an a.e.-equal product-measurable `g` via Target 1 and invoke Mathlib's `lintegral_prod` and
+generating family `(B_n)` and makes `f` constant there. For `lintegral_completion_eq` on arbitrary
+`f`, compare measurable simple minorants: replace each level set of a `μ.completion`-measurable
+simple minorant by a raw measurable representative and zero it on a raw measurable null cover of
+the mismatches, preserving the pointwise minorant bound; for the Bochner results in Target 2, pass
+through a strongly measurable representative with separable range before applying
+`stronglyMeasurable_nullMeasurableSpace_iff` and `measurePreserving_id_completion`. Targets 3–4
+apply `Measure.measure_ae_null_of_prod_null` and `Measure.prod_apply₀` for completed sections, pass
+to an a.e.-equal product-measurable `g` via Target 1, and invoke `lintegral_prod` and
 `ae_ae_of_ae_prod`.
 
 *Needs:* §2.1; Mathlib `lintegral_prod`, `Measure.ae_ae_of_ae_prod`, `Measure.measure_prod_null`,
+`Measure.measure_ae_null_of_prod_null`, `Measure.prod_apply₀`,
 `MeasurableSpace.CountablyGenerated`; Tau Ceti `stronglyMeasurable_nullMeasurableSpace_iff`,
 `Measure.measurePreserving_id_completion`, `Measure.ae_ae_snd_of_ae_prod`.
 
@@ -298,7 +330,8 @@ pass to an a.e.-equal product-measurable `g` via Target 1 and invoke Mathlib's `
 ### 2.3 Completed Fubini theorem for Bochner integrals
 
 Completed Fubini theorem for `[NormedAddCommGroup E] [NormedSpace ℝ E]` (Folland §2.5 Thm. 2.39;
-Cohn §5.2).
+Cohn §5.2); matching Mathlib's `integral_prod`, statements omit `[CompleteSpace E]` (where the
+Bochner integral defaults to `0`).
 
 **Targets.**
 1. **Completed-slice strong measurability.** For `[SFinite ν]` and `StronglyMeasurable f` on
@@ -309,17 +342,22 @@ Cohn §5.2).
    `Integrable f (μ.prod ν).completion` alone gives a.e. strongly measurable integrable slices and
    a strongly measurable integrable partial integral
    (`stronglyMeasurable_and_integrable_completion_integral_prod_right`).
-2. **Completed Bochner Fubini** (Folland §2.5 Thm. 2.39; Cohn §5.2). Integrability criterion and
-   right-first iterated integral for `[SFinite ν]` (`integrable_completion_prod_iff`,
-   `integral_completion_prod`), plus symmetric order and swap for `[SFinite μ] [SFinite ν]`
-   (`integral_completion_prod_symm`, `integral_completion_integral_swap`).
-3. **Real specialization.** For `[SFinite ν]` and real `NullMeasurable f (μ.prod ν)` integrable on
-   `(μ.prod ν).completion`, slice null-measurability/integrability, outer null-measurability, and
-   iterated integral equality hold (`integral_completion_prod_real`).
+2. **Completed Bochner Fubini** (Folland §2.5 Thm. 2.39; Cohn §5.2). For `[SFinite ν]`,
+   integrability criterion for `AEStronglyMeasurable f (μ.prod ν).completion`
+   (`integrable_completion_prod_iff`) and right-first iterated integral for
+   `Integrable f (μ.prod ν).completion` (`integral_completion_prod`), plus symmetric order and swap
+   for `[SFinite μ] [SFinite ν]` (`integral_completion_prod_symm`,
+   `integral_completion_integral_swap`).
+3. **Real specialization.** For `[SFinite ν]` and real `f` integrable on `(μ.prod ν).completion`,
+   slice null-measurability/integrability, outer null-measurability, and iterated integral equality
+   hold (`integral_completion_prod_real`).
 
-**Route.** Bochner integrals of functions valued in a closed separable subspace stay in that
-subspace, so `stronglyMeasurable_nullMeasurableSpace_iff` reduces Target 1 to a product-measurable
-representative; Targets 2–3 follow from §2.2, `integral_prod`, and `integrable_prod_iff`.
+**Route.** Any strongly (or a.e. strongly) measurable function admits a strongly measurable
+representative valued in a closed separable subspace, and Bochner integrals preserve that subspace;
+applying `stronglyMeasurable_nullMeasurableSpace_iff` to this separable-range representative
+reduces Target 1 to a product-measurable representative. Targets 2–3 combine this reduction with
+§2.2, `integral_prod`, and `integrable_prod_iff` (in Target 3, integrability on complete
+`(μ.prod ν).completion` supplies `NullMeasurable f (μ.prod ν)`).
 
 *Needs:* §2.2; Mathlib `integral_prod`, `integrable_prod_iff`; Tau Ceti
 `stronglyMeasurable_nullMeasurableSpace_iff`.
@@ -378,8 +416,8 @@ via Borel–Cantelli; extracting a `2⁻ᵏ`-fast subsequence gives Target 2, an
 
 **Targets.**
 1. **Variation control measure.** For finite-variation `(μ n)`, `controlMeasure μ` is finite,
-   dominates each `(μ n).variation`, and inherits `≪ lam` (`isFiniteMeasure_controlMeasure`,
-   `absolutelyContinuous_controlMeasure`).
+   satisfies `(μ n).variation ≪ controlMeasure μ` for every `n`, and inherits `≪ lam`
+   (`isFiniteMeasure_controlMeasure`, `absolutelyContinuous_controlMeasure`).
 2. **Pettis** (Diestel–Uhl I.2 Thm. 1) **and Bartle–Dunford–Schwartz** (Diestel–Uhl I.2 Cor. 6).
    For `[NormedAddCommGroup E]`, `μ ≪ᵥ lam.toENNRealVectorMeasure` iff `ε`–`δ` AC holds
    (`vectorMeasure_absolutelyContinuous_iff_forall_exists_norm_le`); for `[NormedSpace ℝ E]`,
@@ -403,11 +441,20 @@ via Borel–Cantelli; extracting a `2⁻ᵏ`-fast subsequence gives Target 2, an
    `nikodym_boundedness`.
 
 **Route.** Pettis extracts disjoint `t_j = s_{k_j} \ E_{k_{j+1}}` with `‖μ t_j‖ > ε / 2`;
-exhaustion over `{(μ.mapRange ℓ).variation | ‖ℓ‖ ≤ 1}` builds the BDS control measure. Baire
-category on `F_k = {s | ∀ m n ≥ k, ‖μ m s - μ n s‖ ≤ ε}` (§3.1) proves finite-`lam` VHS, and
-summing BDS control measures lifts to any `lam`. Scalar `nikodym_boundedness` plus
-`banach_steinhaus` on `StrongDual ℝ E` gives `nikodym_boundedness_banach`; `brooks_jewett` embeds
-into `UniformSpace.Completion E`; scalar variation uses `ν.variation s ≤ 4 · ⨆ t ⊆ s, ‖ν t‖ₑ`.
+exhaustion over `{(μ.mapRange ℓ).variation | ‖ℓ‖ ≤ 1}` builds the BDS control measure `lam_n`. When
+`μ n ≪ᵥ lam`, every dual variation `(μ n.mapRange ℓ).variation` is `≪ lam` (testing subsets of
+`lam`-null sets), so `lam_n ≪ lam` and the normalized summable control measure
+`∑ n, (2 ^ (n + 1) * (1 + lam_n univ))⁻¹ • lam_n` is finite and `≪ lam`, reducing general-`lam` VHS
+to finite-`lam` Baire category on `F_k = {s | ∀ m n ≥ k, ‖μ m s - μ n s‖ ≤ ε}` (§3.1). For scalar
+`nikodym_boundedness`, if `⨆ i, (μ i).variation univ = ∞`, splitting sets with infinite variation
+supremum extracts pairwise disjoint `B_k` with `‖μ i_k B_k‖ → ∞`, and finite variation of each
+`μ i_k` selects a sliding-hump subsequence whose union contradicts setwise boundedness;
+`banach_steinhaus` on `StrongDual ℝ E` lifts to `nikodym_boundedness_banach`. For `brooks_jewett`,
+failure along disjoint `(s k)` yields strongly additive differences `ν_j = μ p_j - μ q_j`
+(`p_j, q_j → ∞`) with `‖ν_j (s k_j)‖ > ε / 2`; repeatedly partitioning an infinite index set into
+pairwise disjoint infinite blocks and applying `tendsto_disjoint` isolates a tail block where
+`‖ν_j‖` stays `≤ ε / 8` uniformly over subunions, producing a measurable union `⋃ m, s k_{j_m}`
+contradicting `ν_{j_m} → 0`. Scalar variation uses `ν.variation s ≤ 4 · ⨆ t ⊆ s, ‖ν t‖ₑ`.
 
 *Needs:* §3.1; Mathlib `VectorMeasure.variation`, `VectorMeasure.semivariation`,
 `VectorMeasure.bound`, `banach_steinhaus`; Tau Ceti `VectorMeasure.isFiniteMeasure_variation`,
@@ -417,9 +464,9 @@ into `UniformSpace.Completion E`; scalar variation uses `ν.variation s ≤ 4 ·
 - Dvoretzky–Rogers: on `ℕ` into `lp (fun _ : ℕ ↦ ℝ) 2`, `μ_n s = ∑_{k ∈ s, k < n} (k + 1)⁻¹ e_k`
   converges setwise to a limit with finite `semivariation` but infinite `variation`.
 - `[CompleteSpace E]` cannot be dropped from `nikodym_convergence_banach`: in `c₀₀`,
-  `μ_n s = ∑_{k ∈ s, k < n} 2⁻ᵏ e_k` is setwise Cauchy with no limit.
-- Algebra convergence fails: on `(ℕ, ⊤)`, `δ_n → 0` on finite/cofinite sets yet oscillates on
-  evens and fails uniform countable additivity on `Ici k`.
+  `μ_n s = ∑_{k ∈ s, k < n} 2⁻ᵏ e_k` is setwise Cauchy yet has no limit in `c₀₀` at `univ`.
+- Algebra convergence fails: on `(ℕ, ⊤)`, `δ_n` converges to `0` on finite sets and `1` on cofinite
+  sets, yet oscillates on evens and fails uniform countable additivity on `Ici k`.
 
 ### 3.3 Tail tightness in `L¹` and the general Dunford–Pettis theorem
 
@@ -432,9 +479,10 @@ into `UniformSpace.Completion E`; scalar variation uses `ν.variation s ≤ 4 ·
    `[IsFiniteMeasure μ]` (`hasUniformFiniteMeasureTails_of_isFiniteMeasure`); for `[SigmaFinite μ]`
    and `UnifIntegrable`, this is equivalent to uniform decay along `(spanningSets μ n)ᶜ`
    (`hasUniformFiniteMeasureTails_iff_spanningSets`).
-2. **General Dunford–Pettis theorem** (D&M A II.25; Dunford–Schwartz IV.8.9; Bogachev I
-   Thm. 4.7.18). For every `μ`, `A ⊆ Lp 𝕜 1 μ` has weakly compact closure iff it is
-   `UniformIntegrable` and satisfies `HasUniformFiniteMeasureTails A`
+2. **General Dunford–Pettis theorem** (Dunford–Schwartz IV.8.9; Bogachev I Thm. 4.7.20(iv)).
+   Extending the finite-measure criterion (D&M A II.25; Bogachev I Thm. 4.7.18) to every `μ`,
+   `A ⊆ Lp 𝕜 1 μ` has weakly compact closure iff it is `UniformIntegrable` and satisfies
+   `HasUniformFiniteMeasureTails A`
    (`isCompact_closure_toWeakSpace_iff_uniformIntegrable_and_tails`), equivalently iff `A` is
    `IsBounded`, has uniformly AC integrals, and has uniform finite-measure tails
    (`isCompact_closure_toWeakSpace_iff_classical`).
@@ -442,9 +490,11 @@ into `UniformSpace.Completion E`; scalar variation uses `ν.variation s ≤ 4 ·
 **Route.** For `spanningSets`, pick finite-measure `s` with tail `≤ ε / 2` and `n` with
 `μ (s ∩ (spanningSets μ n)ᶜ) ≤ δ`. For sufficiency, restrict to finite-measure `s`, apply
 `Lp.isCompact_closure_toWeakSpace_of_uniformIntegrable`, push back via `extendByZeroRestrict`, and
-invoke Grothendieck's lemma; for necessity, combine Šmulian's theorem,
-`Lp.uniformIntegrable_of_isCompact_closure_toWeakSpace`, and disjoint tail shells against
-`tendsto_setIntegral_norm_of_pairwise_disjoint`.
+invoke Grothendieck's lemma. For necessity, combine Šmulian's theorem and
+`Lp.uniformIntegrable_of_isCompact_closure_toWeakSpace`; if tail tightness fails, extract `u_k ∈ A`
+and pairwise disjoint finite-measure shells `E_k` with `∫_{E_k} ‖u_k‖ > ε`, pass to a weakly
+convergent subsequence `u_{n_k} → f`, and apply `tendsto_setIntegral_norm_of_pairwise_disjoint` to
+the centered weakly null sequence `u_{n_k} - f` (since `∫_{E_{n_k}} ‖f‖ → 0`).
 
 *Needs:* Mathlib `MeasureTheory.spanningSets`, `unifIntegrable_iff'`; Tau Ceti
 `Lp.isCompact_closure_toWeakSpace_of_uniformIntegrable`,
@@ -464,31 +514,37 @@ invoke Grothendieck's lemma; for necessity, combine Šmulian's theorem,
 ### 3.4 Weak sequential completeness of `L¹`, weak-to-strong convergence, and measure families
 
 **Targets.** For any measure `μ` (and `[SigmaFinite μ]` in Target 4):
-1. **Weak sequential completeness** (Dunford–Schwartz IV.8.6; Bogachev I Thm. 4.7.18). Every weakly
-   Cauchy sequence in `Lp 𝕜 1 μ` converges weakly
+1. **Weak sequential completeness** (Dunford–Schwartz IV.8.6). Extending the finite-measure case
+   (Bogachev I Thm. 4.7.18), every weakly Cauchy sequence in `Lp 𝕜 1 μ` converges weakly
    (`exists_tendsto_toWeakSpace_of_forall_cauchySeq_general`).
-2. **Setwise-integral weak convergence** (Dunford–Schwartz IV.8.9–11; Bogachev I Thm. 4.7.20). A
-   sequence `(u n)` in `Lp 𝕜 1 μ` converges weakly iff `∫ x in s, u n x ∂μ` is Cauchy on every
-   measurable `s` (`exists_tendsto_toWeakSpace_iff_forall_cauchySeq_setIntegral`), and converges
-   weakly to `f` iff `∫ x in s, u n x ∂μ → ∫ x in s, f x ∂μ` on every measurable `s`
+2. **Setwise-integral weak convergence** (Dunford–Schwartz IV.8.9–11). Derived via §3.2 VHS and
+   σ-finite support reduction, a sequence `(u n)` in `Lp 𝕜 1 μ` converges weakly iff
+   `∫ x in s, u n x ∂μ` is Cauchy on every measurable `s`
+   (`exists_tendsto_toWeakSpace_iff_forall_cauchySeq_setIntegral`), and converges weakly to `f` iff
+   `∫ x in s, u n x ∂μ → ∫ x in s, f x ∂μ` on every measurable `s`
    (`tendsto_toWeakSpace_iff_forall_tendsto_setIntegral`).
 3. **One-sided weak-to-strong `L¹` convergence** (D&M A II.26). If `u n → f` weakly in `Lp ℝ 1 μ`
    and `f ≤ liminf u n` a.e. on measurable `A` (in `EReal`), then
    `∫ x in A, |u n x - f x| ∂μ → 0`
    (`tendsto_setIntegral_abs_sub_of_tendsto_toWeakSpace_of_le_liminf`).
 4. **Weak compactness of Radon–Nikodym densities** (Dunford–Schwartz IV.8.9; Bogachev I
-   Thm. 4.7.18). For `F ⊆ {ν : VectorMeasure α 𝕜 | ν ≪ᵥ μ.toENNRealVectorMeasure}`,
+   Thm. 4.7.20(iv)). For `F ⊆ {ν : VectorMeasure α 𝕜 | ν ≪ᵥ μ.toENNRealVectorMeasure}`,
    `scalarRNDeriv · μ '' F` has weakly compact closure in `Lp 𝕜 1 μ` iff `F` is uniformly bounded
    in variation, `UniformlyAbsolutelyContinuous` against `μ`, and uniformly tight in variation
    outside finite-`μ`-measure sets (`isCompact_closure_scalarRNDeriv_iff`).
 
-**Route.** In Targets 1–2, restrict to the σ-finite support `S = ⋃ n, {u n ≠ 0}` via
-`LpToLpRestrictCLM` and `extendByZeroRestrict`, then apply §3.2, §3.3, and `scalarRNDeriv`. In
-Target 3, `(f - u n)⁺ → 0` a.e. on `A` and is uniformly integrable and tight (§3.3), so
-`∫_A (f - u n)⁺ → 0`; combine with `∫_A (u n - f) → 0` and `|u n - f| = (u n - f) + 2 (f - u n)⁺`.
+**Route.** In Targets 1–2, restrict to the σ-finite support `S = ⋃ n, {u n ≠ 0}` (including
+`{f ≠ 0}` when proving convergence to `f`) via `LpToLpRestrictCLM` and `extendByZeroRestrict`, then
+apply §3.2, §3.3, and `scalarRNDeriv`. In Target 3, `(f - u n)⁺ → 0` a.e. on `A` and is uniformly
+integrable and tight (§3.3), so `∫_A (f - u n)⁺ → 0`; combine with `∫_A (u n - f) → 0` and
+`|u n - f| = (u n - f) + 2 (f - u n)⁺`. In Target 4, `ν ≪ᵥ μ.toENNRealVectorMeasure` implies
+`ν.variation ≪ μ` (testing every measurable subset of a `μ`-null set in the variation definition),
+so `VectorMeasure.variation_eq_withDensity_enorm_scalarRNDeriv` identifies `ν.variation s` with
+`∫⁻ x in s, ‖scalarRNDeriv ν μ x‖ₑ ∂μ` and reduces to §3.3.
 
 *Needs:* §3.2, §3.3; Mathlib `MeasureTheory.LpToLpRestrictCLM`; Tau Ceti
 `VectorMeasure.scalarRNDeriv`, `VectorMeasure.withDensityᵥ_scalarRNDeriv`,
+`VectorMeasure.variation_eq_withDensity_enorm_scalarRNDeriv`,
 `unifIntegrable_of_forall_cauchySeq_setIntegral`, `TauCeti.isBounded_range_of_forall_cauchySeq`,
 `TauCeti.tendsto_toWeakSpace_of_forall_cauchySeq_of_tendsto_subseq`, `TauCeti.extendByZeroRestrict`,
 `Lp.toDual`, `Lp.toDual_surjective`.
@@ -511,7 +567,8 @@ Target 3, `(f - u n)⁺ → 0` a.e. on `A` and is uniformly integrable and tight
   (`SetLifting`).
 - `PositiveLinearLifting` and `AlgebraLifting` (Bogachev II Def. 10.5.1): for `[NeZero μ]`,
   `μ`-null-measurable representatives of `Lp ℝ ∞ μ` that are positive, linear, and fix `1`
-  (`PositiveLinearLifting`), plus a.e. multiplicative (`AlgebraLifting`).
+  (`PositiveLinearLifting`), plus pointwise multiplicativity `toFun h = toFun f * toFun g` whenever
+  `h =ᵐ[μ] f * g` (`AlgebraLifting`).
 
 **Targets.**
 1. **Radon implies compact-approximable.** Every finite Radon measure on `[T2Space Y]`
@@ -526,18 +583,27 @@ Target 3, `(f - u n)⁺ → 0` a.e. on `A` and is uniformly integrable and tight
    finite Radon measure on a Hausdorff Borel space with metrizable compacta concentrates on a
    σ-compact Borel `StandardBorelSpace` carrier
    (`exists_sigmaCompact_standardBorel_carrier_of_innerRegular`).
-4. **von Neumann–Maharam–Ionescu Tulcea lifting theorem** (Fremlin 341K; Bogachev II Thm. 10.5.4).
-   Every `[SigmaFinite μ] [NeZero μ]` space admits a `LowerDensity`, `SetLifting`,
-   `PositiveLinearLifting`, and `AlgebraLifting` (`exists_lowerDensity`, `exists_setLifting`,
-   `exists_positiveLinearLifting`, `exists_algebraLifting`).
+4. **von Neumann–Maharam–Ionescu Tulcea lifting theorem** (Bogachev II Thm. 10.5.4; Fremlin 341K).
+   Passing through completion and σ-finite localization, every `[SigmaFinite μ] [NeZero μ]` space
+   admits a `LowerDensity`, `SetLifting`, `PositiveLinearLifting`, and `AlgebraLifting`
+   (`exists_lowerDensity`, `exists_setLifting`, `exists_positiveLinearLifting`,
+   `exists_algebraLifting`).
 
 **Route.** Target 1 uses `isCompactSystem_isCompact`; Target 2 applies Choquet capacitability
 (`IsChoquetCapacity.measure`, `analyticSet_eq_biSup_isCompact`) to `B = univ ∩ B`. In Target 3, a
 continuous surjection `f : (ℕ → ℕ) → Y` with countable basis `(U_n)` gives a countable closed
 network `{closure (f '' U_n ∩ K)}` on compact Hausdorff `K`, hence metrizability by Urysohn. In
-Target 4, transfinite Zorn extension via `Integrable.tendsto_ae_condExp` and an ultrafilter on `ℕ`
-builds `LowerDensity` for finite `μ`, ultrafilters on `{s | x ∈ ρ s}` give `SetLifting`, simple
-functions give `AlgebraLifting`, and positive finite-measure cells glue `[SigmaFinite μ]`.
+Target 4, for finite nonzero `μ` (after passing to completion), well-order the measurable sets and
+build a lower density by transfinite recursion on the generated sub-σ-algebras `ℱ_α`: a successor
+stage extends across one event `A` via
+`ρ((E₁ ∩ A) ∪ (E₂ ∩ Aᶜ)) = (ρ_α(E₁ ∩ H₁) ∩ A) ∪ (ρ_α(E₂ ∩ H₂) ∩ Aᶜ) ∪ ρ_α(K)` with
+`K = (E₁ ∪ H₁ᶜ) ∩ (E₂ ∪ H₂ᶜ)` and `ℱ_α`-measurable envelopes `H₁, H₂` of `A, Aᶜ`; an
+uncountable-cofinality limit takes the union (already a σ-algebra); a countable-cofinality limit
+takes a cofinal chain `(ℱ_{α_k})` and sets `ρ(E) = {x | lim_𝒰 μ[1_E | ℱ_{α_k}](x) = 1}` along a
+nonprincipal ultrafilter `𝒰` on `ℕ` via `Integrable.tendsto_ae_condExp`, checking `∩`-preservation
+and stage compatibility. Pointwise ultrafilters on `{s | x ∈ ρ s}` extend `LowerDensity` to a
+Boolean `SetLifting`, uniform approximation by simple functions builds `AlgebraLifting`, and
+positive finite-measure cells glue `[SigmaFinite μ]`.
 
 *Needs:* Mathlib `isCompactSystem_isCompact`, `Measure.InnerRegularCompactLTTop`,
 `Integrable.tendsto_ae_condExp`, `TopologicalSpace.MetrizableSpace`; Tau Ceti
@@ -545,8 +611,9 @@ functions give `AlgebraLifting`, and positive finite-measure cells glue `[SigmaF
 `AnalyticSet.inter_measurableSet`.
 
 **Checks.**
-- `[NeZero μ]` is sharp: for `μ = 0`, `∅ =ᵐ[0] univ` and `1 = 0` in `Lp ℝ ∞ 0` contradict
-  `map_empty`/`map_univ` and `map_one`, while `dirac x₀` has the trivial lifting `f ↦ f x₀`.
+- `[NeZero μ]` is sharp on `[Nonempty X]`: for `μ = 0`, `∅ =ᵐ[0] univ` and `1 = 0` in `Lp ℝ ∞ 0`
+  contradict `map_empty`/`map_univ` and `map_one`, while `dirac x₀` has the trivial algebra lifting
+  sending `f` to the constant function `fun _ ↦ f x₀`.
 - On any Polish space `Y`, `MeasurableSet.univ.analyticSet` makes Target 2 recover Polish Radon
   regularity.
 
@@ -563,41 +630,71 @@ functions give `AlgebraLifting`, and positive finite-measure cells glue `[SigmaF
 1. **Compact Hausdorff Radon disintegration** (Pachl Thm. 2.2; Fremlin 452O). For compact Hausdorff
    Borel `Y` with `[ρ.snd.InnerRegularCompactLTTop]`, `ρ` admits a Radon disintegration with
    `Regular` fibers (`exists_isRadonCondKernel_of_compactSpace`).
-2. **Pachl's disintegrations** (Pachl Thms. 2.2, 3.5; Fremlin 452I, 452O). Localized Radon
-   (or `IsCompactApproximable`) marginals `(ρ.restrict (A ×ˢ univ)).snd` on finite-`ρ.fst` sets `A`
-   yield a Radon (or compact-approximable) Markov disintegration over `NullMeasurableSpace X ρ.fst`
-   (`exists_isRadonCondKernel`, `exists_disintegration_of_isCompactApproximable`).
-3. **Uncompleted base and uniqueness.** Under Target 2, `[ρ.fst.IsComplete]` or
-   `[CountablyGenerated Y]` yields an uncompleted Radon `Kernel X Y`
+2. **Localized Radon and compact-approximable disintegrations** (Pachl Thms. 2.2, 3.5; Fremlin
+   452I, 452M–N, 452O). Localized Radon marginals `(ρ.restrict (A ×ˢ univ)).snd` on finite-`ρ.fst`
+   measurable `A` yield a Radon Markov disintegration over `NullMeasurableSpace X ρ.fst`
+   (`exists_isRadonCondKernel`); under `[CountablyGenerated Y]`, localized `IsCompactApproximable`
+   marginals yield an uncompleted compact-approximable Markov disintegration `Kernel X Y`
+   (`exists_disintegration_of_isCompactApproximable`).
+3. **Uncompleted base and uniqueness.** Under Target 2's localized Radon hypothesis,
+   `[ρ.fst.IsComplete]` or `[CountablyGenerated Y]` yields an uncompleted Radon `Kernel X Y`
    (`exists_isCondKernel_of_isComplete`, `exists_isCondKernel_of_countablyGenerated`); finite
    disintegrations into `[CountablyGenerated Y]` are `ρ.fst`-a.e. unique
    (`ae_eq_of_isCondKernel_of_countablyGenerated`).
-4. **Suslin Radon disintegration** (Bogachev II Thm. 10.6.6). For Suslin Hausdorff Borel `Y`,
+4. **Suslin Radon disintegration** (Bogachev II Thm. 10.4.15). For Suslin Hausdorff Borel `Y`,
    `suslinCondKernel ρ hY` is an uncompleted Radon Markov disintegration
    (`exists_isMarkovKernel_innerRegular_compProd_eq_of_analyticSet_univ`,
    `innerRegular_suslinCondKernel`, `compProd_fst_suslinCondKernel`), `ρ.fst`-a.e. unique among
    finite disintegrations (`eq_suslinCondKernel_of_measure_eq_compProd`).
 5. **Non-uniqueness without countable generation.** On `[0, 1] × ([0, 1] → Bool)`, two Markov
-   kernels disintegrate the same product probability yet differ everywhere
+   kernels disintegrate the same probability yet differ everywhere
    (`exists_ne_disintegrations_of_not_countablyGenerated`).
 
-**Route.** Target 1 lifts RN densities of `A ↦ ∫_{A×Y} f dρ` (`f ∈ C(Y, ℝ)`) via §4.1, applies
-Riesz–Markov–Kakutani (`RealRMK.rieszMeasure` / `RadonProbability.equivFunctional`), sandwiches
-open sets, and extends by `induction_on_inter`. Target 2 partitions `X` into finite-`ρ.fst` cells
-and decomposes into disjoint compacta (or closes `K` via `supClosure`/`countableInfClosure`).
-Target 4 weights `ρ` via `withDensity_fst_compProd_eq_iff` and pushes forward `Measure.condKernel`
-from a σ-compact `StandardBorelSpace` carrier (§4.1).
+**Route.** In Target 1 (taking constant `dirac y₀` if `ρ = 0`), lift RN densities of
+`A ↦ ∫_{A×Y} f dρ` (`f ∈ C(Y, ℝ)`) via §4.1 and apply `RealRMK.rieszMeasure` /
+`RadonProbability.equivFunctional` to get regular probabilities `κ x`; for open `U ⊆ Y`, inner
+regularity of `ρ.snd` supplies increasing `g_n ∈ C(Y, [0, 1])` supported in `U` with
+`∫ g_n dρ.snd ↑ ρ.snd U`, sandwiching `sup_n ∫ g_n dκ x ≤ κ x U ≤ h_U x` against the lifted
+conditional density `h_U` of `1_U` so equality holds `ρ.fst`-a.e., giving `ρ.fst`-null-measurability
+before `induction_on_inter`. For localized Radon in Target 2, partition `X` into finite-`ρ.fst`
+cells `A_m`, assign `dirac y₀` on zero cells, decompose each positive cell's marginal into disjoint
+compacta `(K_{m,n})` (§4.1), weight Target 1's compact-piece disintegrations by lifted RN densities
+of `(ρ.restrict (A_m ×ˢ K_{m,n})).fst` (setting `dirac y₀` on the null set where weights fail to
+sum to `1`), and glue across `A_m`. For `exists_disintegration_of_isCompactApproximable`, code `Y`
+via `j := mapNatBool Y : Y → (ℕ → Bool)` (`comap j (borel (ℕ → Bool)) = mY`, no point separation
+needed): compact-system inner approximation of cylinder preimages on σ-finite cells `(A_n)`
+concentrates `(ρ.map (Prod.map id j)).snd` on a σ-compact (hence Borel) carrier `C ⊆ Set.range j`
+containing `j y₀` with `(ρ.map (Prod.map id j)) (univ ×ˢ Cᶜ) = 0`; disintegrate via
+`sigmaFiniteCondKernel`, modify on the `mX`-measurable null set `{x | κ₀ x C ≠ 1}` to
+`dirac (j y₀)`, and push forward by the section `s' : (ℕ → Bool) → Y` choosing `s' z ∈ j ⁻¹' {z}`
+on `C` and `y₀` on `Cᶜ`, measurable because
+`s' ⁻¹' (j ⁻¹' E) = (E ∩ C) ∪ (if y₀ ∈ j ⁻¹' E then Cᶜ else ∅)` is Borel, with measurable compact
+system `{j ⁻¹' K | K ⊆ C compact}`. In Target 4, a strictly positive `ρ.fst`-integrable weight `w`
+reduces σ-finite `ρ.fst` to finite `ρ'` via `withDensity_fst_compProd_eq_iff`, pushing forward
+`Measure.condKernel` from a σ-compact `StandardBorelSpace` carrier `Y₀` (§4.1); for uniqueness,
+`w > 0` forces any finite disintegration `κ` and `suslinCondKernel ρ hY` to concentrate
+simultaneously on `Y₀` `ρ.fst`-a.e., reducing to countable generation on `Y₀`. For Target 5,
+`κ₁ x = dirac (fun _ ↦ false)` and `κ₂ x = dirac e_x` (`e_x` equals `true` only at `x`) differ
+everywhere yet agree for all but countably many `x` on every product-measurable set, disintegrating
+the same product probability `λ.prod (dirac (fun _ ↦ false))` (a property of this witness).
 
 *Needs:* §4.1; Mathlib `RealRMK.rieszMeasure`, `Measure.condKernel`,
-`MeasurableSpace.CountablyGenerated`, `MeasurableSpace.induction_on_inter`,
-`IsCompactSystem.supClosure`, `IsCompactSystem.countableInfClosure`; Tau Ceti
-`Measure.withDensity_fst_compProd_eq_iff`, `Measure.completion.isFiniteMeasure`,
-`TauCeti.RadonProbability.equivFunctional`.
+`MeasurableSpace.CountablyGenerated`, `MeasurableSpace.mapNatBool`,
+`MeasurableSpace.measurable_mapNatBool`, `MeasurableSpace.induction_on_inter`; Tau Ceti
+`Measure.sigmaFiniteCondKernel`, `Measure.withDensity_fst_compProd_eq_iff`,
+`Measure.completion.isFiniteMeasure`, `TauCeti.RadonProbability.equivFunctional`.
 
 **Checks.**
-- Uniqueness fails even for compact Hausdorff `Y` with Dirac regular fibers: on `[0, 1]` with the
-  Alexandroff double arrow (or Helly's space), left- and right-limit Dirac kernels disintegrate the
-  same Borel measure yet differ everywhere.
+- `[CountablyGenerated Y]` cannot be dropped from `exists_disintegration_of_isCompactApproximable`:
+  on `X = [0, 1]` (Borel) and `Y = [0, 1]²` with completed planar Lebesgue σ-algebra, the law of
+  `(u, (u, v))` has compact-approximable localized marginals via ordinary compacta, yet any
+  disintegration concentrates atomlessly on `{u} × [0, 1]`; a bijection onto a Bernstein set
+  `B ⊆ (ℕ → Bool)` yields a measurable map whose pushforward gives zero mass to every compact
+  (hence countable) subset of `B`, contradicting compact-system perfectness.
+- Uniqueness fails even for compact Hausdorff `Y` with Dirac regular fibers: on the Alexandroff
+  double arrow `Y = [0, 1] × {0, 1}` with lexicographic order topology (endpoints `(0, 0), (1, 1)`
+  included as isolated points), `x ↦ dirac (x, 0)` and `x ↦ dirac (x, 1)` disintegrate the same
+  Borel probability over Lebesgue measure on `[0, 1]` yet differ everywhere.
 - On a standard Borel space with finite `ρ`, Target 3 identifies any Radon disintegration with
   `Measure.condKernel` `ρ.fst`-a.e.
 
@@ -611,12 +708,17 @@ from a σ-compact `StandardBorelSpace` carrier (§4.1).
   every `ω` (strictly proper).
 
 **Targets.**
-1. **Equivalences and `condExp`.** Equivalence with `(μ.trim hm) ⊗ₘ κ = μ.map diag` under
-   `[SigmaFinite (μ.trim hm)]` (`isRegularCondProb_iff_compProd`), with
-   `(κ ·).real A =ᵐ[μ] μ[A.indicator 1 | m]` under `[IsFiniteMeasure μ]`
-   (`isRegularCondProb_iff_condExp`), `IsRegularCondProb` for `condExpKernel`
-   (`isRegularCondProb_condExpKernel`), and Banach `condExp` / joint `F (ω, ω)` representations
-   (`IsRegularCondProb.condExp_ae_eq_integral`, `IsRegularCondProb.condExp_joint_ae_eq_integral`).
+1. **Equivalences and `condExp`.** For `hm : m ≤ mΩ` and a Markov kernel `κ`,
+   `IsRegularCondProb μ m κ` is equivalent to `(μ.trim hm) ⊗ₘ κ = μ.map diag` under
+   `[SigmaFinite (μ.trim hm)]` (`isRegularCondProb_iff_compProd`), and to
+   `(κ ·).real A =ᵐ[μ] μ[A.indicator 1 | m]` for all `A ∈ mΩ` under `[IsFiniteMeasure μ]`
+   (`isRegularCondProb_iff_condExp`); `condExpKernel μ m` satisfies `IsRegularCondProb` on nonempty
+   `StandardBorelSpace Ω` for finite `μ` (`isRegularCondProb_condExpKernel`). For Banach `E`,
+   `[SigmaFinite (μ.trim hκ.le)]`, and `Integrable f μ` (respectively `(m.prod mΩ)`-strongly
+   measurable `F` with `Integrable (fun ω ↦ F (ω, ω)) μ`),
+   `μ[f | m] =ᵐ[μ] fun ω ↦ ∫ y, f y ∂(κ ω)` (`IsRegularCondProb.condExp_ae_eq_integral`) and
+   `μ[fun ω ↦ F (ω, ω) | m] =ᵐ[μ] fun ω ↦ ∫ y, F (ω, y) ∂(κ ω)`
+   (`IsRegularCondProb.condExp_joint_ae_eq_integral`).
 2. **Fiber constancy and partitions.** Outside one `μ`-null set, an a.e. proper version pulls every
    `m`-measurable `g` out of `∫ y, g y • f y ∂(κ ω)`
    (`IsAEProperRegularCondProb.ae_integral_mul_eq_mul_integral`). Strict properness implies a.e.
@@ -652,8 +754,9 @@ by `induction_on_inter`. In Target 5, for a Bernstein set `E ⊆ [0, 1]` and
   every `ω` for `g = {ω}.indicator 1`.
 - `[IsFiniteMeasure μ]` cannot be dropped from `isRegularCondProb_iff_condExp`: if `μ univ = ∞`,
   `1` is not integrable so Mathlib sets `μ[1 | m] = 0 ≠ 1 = (κ ω).real univ`.
-- On a two-point null cell `E n = {a, b}`, `κ ω = dirac ω` breaks `m`-measurability, confirming one
-  witness `x_n` per cell is required.
+- On a two-point discrete measurable null cell `E n = {a, b}`, `κ ω = dirac ω` breaks
+  `m`-measurability, showing why picking one witness `x_n ∈ E n` per nonempty null cell is a
+  convenient sufficient construction.
 
 ### 4.4 Conditional distributions on Radon and Suslin spaces
 
@@ -662,22 +765,24 @@ by `induction_on_inter`. In Target 5, for a Bernstein set `E ⊆ [0, 1]` and
   distribution `Kernel α β` of `Y` given `X` into nonempty Suslin Hausdorff Borel `β`, for
   `[SigmaFinite (μ.map X)]`.
 
-**Targets.**
-1. **Suslin conditional distributions** (Cohn §10.4; Bogachev II §10.6). Under
-   `[SigmaFinite (μ.map X)]`, `suslinCondDistrib hβ Y X μ` has `InnerRegular` fibers, disintegrates
-   `μ.map (X, Y)` over `μ.map X`, and is `(μ.map X)`-a.e. unique among finite disintegrations
-   (`compProd_map_and_ae_unique_suslinCondDistrib`).
-2. **Radon conditional distributions** (Pachl Thm. 3.5; Bogachev II §10.6). For finite `μ` and
+**Targets.** For `Measurable X` and `Measurable Y` (in all conditional-distribution targets):
+1. **Suslin conditional distributions** (Cohn §10.4; Bogachev II Thm. 10.4.15). For nonempty Suslin
+   Hausdorff Borel `β` and `[SigmaFinite (μ.map X)]`, `suslinCondDistrib hβ Y X μ` has
+   `InnerRegular` fibers, disintegrates `μ.map (X, Y)` over `μ.map X`, and is `(μ.map X)`-a.e.
+   unique among finite disintegrations (`compProd_map_and_ae_unique_suslinCondDistrib`).
+2. **Radon conditional distributions** (Pachl Thm. 2.2; Fremlin 452O). For finite `μ` and
    `[(μ.map Y).InnerRegularCompactLTTop]` on nonempty Hausdorff Borel `β`, a Radon conditional
    distribution exists over `NullMeasurableSpace α (μ.map (X, Y)).fst`
    (`exists_radon_condDistrib_complete`), and descends to an uncompleted `(μ.map X)`-a.e. unique
    Radon `Kernel α β` for `[CountablyGenerated β]` (`exists_radon_condDistrib`).
-3. **Conditional expectation and standard Borel agreement.** For Banach `E` and
-   `[SigmaFinite (μ.map X)]`, any Markov disintegration `κ` represents
-   `μ[fun ω ↦ f (X ω, Y ω) | mα.comap X]` as `ω ↦ ∫ y, f (X ω, y) ∂κ (X ω)`
-   (`condExp_ae_eq_integral_of_compProd_eq`); on standard Borel Suslin Hausdorff spaces,
-   `suslinCondDistrib` agrees a.e. with `condDistrib` (`suslinCondDistrib_ae_eq_condDistrib`) and
-   `suslinCondKernel` agrees a.e. with `sigmaFiniteCondKernel`
+3. **Conditional expectation and standard Borel agreement.** For Banach `E`,
+   `[SigmaFinite (μ.map X)]`, a Markov disintegration `κ` of `μ.map (X, Y)` over `μ.map X`, and
+   `Integrable f (μ.map fun ω ↦ (X ω, Y ω))`,
+   `μ[fun ω ↦ f (X ω, Y ω) | mα.comap X] =ᵐ[μ] fun ω ↦ ∫ y, f (X ω, y) ∂κ (X ω)`
+   (`condExp_ae_eq_integral_of_compProd_eq`); on nonempty standard Borel Suslin Hausdorff spaces,
+   `suslinCondDistrib` agrees a.e. with `condDistrib` for finite `μ`
+   (`suslinCondDistrib_ae_eq_condDistrib`) and `suslinCondKernel` agrees a.e. with
+   `sigmaFiniteCondKernel` for `[SigmaFinite ρ.fst]`
    (`suslinCondKernel_ae_eq_sigmaFiniteCondKernel`).
 
 **Route.** Targets 1–2 apply §4.2 to `ρ = μ.map (fun ω ↦ (X ω, Y ω))`; Target 3 checks the defining
@@ -693,8 +798,9 @@ uniqueness (`condDistrib_ae_eq_of_measure_eq_compProd`,
 **Checks.**
 - For independent `X, Y` under a probability `μ`, `x ↦ μ.map Y` is the a.e. unique conditional
   distribution when `β` is Suslin or countably generated.
-- For `Y = g ∘ X` (`Measurable g`), `x ↦ dirac (g x)` disintegrates `(X, Y)` and Target 3 recovers
-  `μ[f (X, g ∘ X) | X] =ᵐ[μ] f (X, g ∘ X)`.
+- For `Y = g ∘ X` (`Measurable g`) and `Integrable (fun ω ↦ f (X ω, g (X ω))) μ`,
+  `x ↦ dirac (g x)` disintegrates `(X, Y)` and Target 3 recovers
+  `μ[fun ω ↦ f (X ω, g (X ω)) | mα.comap X] =ᵐ[μ] fun ω ↦ f (X ω, g (X ω))`.
 
 ## Downstream consumers
 
@@ -729,6 +835,7 @@ beyond standard Borel spaces.
 | `TauCeti.FiniteMeasuredSets` & completion invariance | Tau Ceti (`FiniteMeasuredSets.lean`, `MeasuredSets/Completion.lean`, [BochnerSpaces](../BochnerSpaces/README.md)) | Consumed by §3.1; this roadmap adds completeness and the Baire property. |
 | Standard Borel disintegration (`condKernel`, `condDistrib`, `sigmaFiniteCondKernel`) | Mathlib (`Disintegration/StandardBorel.lean`, `CondDistrib.lean`) & Tau Ceti (`Disintegration/SigmaFinite.lean`) | Consumed by Layer 4; this roadmap adds Radon, compact-approximable, and Suslin disintegrations, liftings, and properness. |
 | Choquet capacitability & analytic sets | Tau Ceti (`Polish/Capacitability.lean`, `Polish/Analytic.lean`) | Consumed by §4.1 for Suslin Radon regularity. |
+| Descriptive space classes (`IsSuslinTopSpace`, `IsLusinTopSpace`, `AnalyticMeasurableSpace`, Blackwell) & `ProbabilityMeasure`-valued standard Borel disintegration | `PolishProbabilityMeasuresAndSemianalyticSelection` | Owned by that roadmap; this roadmap uses raw Mathlib `AnalyticSet (Set.univ : Set Y)` and keeps its two Suslin-measure helper lemmas local to remain independently mergeable against `main`. |
 
 ## Exact supplier contracts
 
@@ -750,8 +857,9 @@ beyond standard Borel spaces.
   `NullMeasurableSet.exists_measurable_subset_ae_eq`, `NullMeasurableSet.toMeasurable_ae_eq`.
 - `Mathlib/MeasureTheory/Measure/Prod.lean`, `Mathlib/MeasureTheory/Integral/Prod.lean`,
   `Mathlib/MeasureTheory/Integral/Bochner/Set.lean`: `Measure.prod`, `Measure.prod_prod`,
-  `Measure.ae_ae_of_ae_prod`, `Measure.measure_prod_null`, `lintegral_prod`, `integrable_prod_iff`,
-  `integral_prod`, `MeasureTheory.LpToLpRestrictCLM`.
+  `Measure.ae_ae_of_ae_prod`, `Measure.measure_prod_null`, `Measure.measure_ae_null_of_prod_null`,
+  `Measure.prod_apply₀`, `lintegral_prod`, `integrable_prod_iff`, `integral_prod`,
+  `MeasureTheory.LpToLpRestrictCLM`.
 - `Mathlib/MeasureTheory/Measure/MeasuredSets.lean`,
   `Mathlib/Topology/Baire/CompleteMetrizable.lean`: `MeasuredSets`, `MeasuredSets.dist_def`,
   `MeasuredSets.edist_def`, `BaireSpace.of_completelyPseudoMetrizable`.
@@ -767,14 +875,14 @@ beyond standard Borel spaces.
   `Filter.liminf`.
 - `Mathlib/Topology/Compactness/CompactSystem.lean`, `Mathlib/MeasureTheory/Measure/Regular.lean`,
   `Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean`: `IsCompactSystem`,
-  `isCompactSystem_isCompact`, `IsCompactSystem.supClosure`, `IsCompactSystem.countableInfClosure`,
-  `Measure.InnerRegularWRT`, `Measure.InnerRegular`, `Measure.InnerRegularCompactLTTop`,
-  `Measure.Regular`, `RealRMK.rieszMeasure`.
+  `isCompactSystem_isCompact`, `Measure.InnerRegularWRT`, `Measure.InnerRegular`,
+  `Measure.InnerRegularCompactLTTop`, `Measure.Regular`, `RealRMK.rieszMeasure`.
 - `Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean`,
   `Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean`,
   `Mathlib/MeasureTheory/Constructions/Polish/Basic.lean`,
   `Mathlib/Probability/Martingale/Convergence.lean`: `measurableAtom`,
   `MeasurableSpace.CountablyGenerated`, `MeasurableSpace.countableGeneratingSet`,
+  `MeasurableSpace.mapNatBool`, `MeasurableSpace.measurable_mapNatBool`,
   `MeasurableSpace.measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`,
   `MeasurableSpace.measurableSet_measurableAtom`, `AnalyticSet`, `Integrable.tendsto_ae_condExp`.
 - `Mathlib/Probability/Kernel/{Defs,Disintegration/Basic,Disintegration/StandardBorel}.lean`,
@@ -812,7 +920,8 @@ beyond standard Borel spaces.
   `MeasureTheory.VectorMeasure.scalarMeasureImagPart`,
   `MeasureTheory.VectorMeasure.scalarRNDeriv`,
   `MeasureTheory.VectorMeasure.integrable_scalarRNDeriv`,
-  `MeasureTheory.VectorMeasure.withDensityᵥ_scalarRNDeriv`.
+  `MeasureTheory.VectorMeasure.withDensityᵥ_scalarRNDeriv`,
+  `MeasureTheory.VectorMeasure.variation_eq_withDensity_enorm_scalarRNDeriv`.
 - `TauCeti/MeasureTheory/Function/L1Space/WeakCompact.lean`,
   `TauCeti/MeasureTheory/Integral/Bochner/DisjointSequence.lean`,
   `TauCeti/MeasureTheory/Function/Lp/{ExtendByZero,Restriction,Duality,Dual}.lean`,
@@ -848,9 +957,9 @@ beyond standard Borel spaces.
 - **[Blackwell–Ryll-Nardzewski]** D. Blackwell and C. Ryll-Nardzewski, *Non-existence of
   everywhere proper conditional distributions*, Ann. Math. Statist. **34** (1963), 223–225.
 - **[Bogachev I]** V. I. Bogachev, *Measure Theory*, Vol. I, Springer, 2007. §1.12 (Thm. 1.12.6),
-  §4.7 (Thms. 4.7.18, 4.7.20).
+  §4.7 (Thms. 4.7.18, 4.7.20(iv)).
 - **[Bogachev II]** V. I. Bogachev, *Measure Theory*, Vol. II, Springer, 2007. §7.1 (Ex. 7.1.3),
-  §10.4 (Ex. 10.4.19), §10.5 (Def. 10.5.1, Thm. 10.5.4), §10.6 (Thm. 10.6.6).
+  §10.4 (Thm. 10.4.15, Ex. 10.4.19), §10.5 (Def. 10.5.1, Thm. 10.5.4).
 - **[Cohn]** D. L. Cohn, *Measure Theory*, 2nd ed., Birkhäuser, 2013. §1.6 (Thm. 1.6.2), §5.2,
   §10.4.
 - **[D&M A]** C. Dellacherie and P.-A. Meyer, *Probabilities and Potential* (Part A, Chs. I–IV),
@@ -864,7 +973,7 @@ beyond standard Borel spaces.
 - **[Folland]** G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
   Wiley, 1999. §2.5 (Thm. 2.39).
 - **[Fremlin]** D. H. Fremlin, *Measure Theory*, Vols. 3–4, Torres Fremlin, 2002–2006. Vol. 3
-  (341K); Vol. 4 (§451, 452I, 452O).
+  (341K); Vol. 4 (§451, 452I, 452M–N, 452O).
 - **[Pachl]** J. K. Pachl, *Disintegration and compact measures*, Math. Scand. **43** (1978),
   157–168. §1, Thms. 2.2, 3.5.
 - **[Schwartz]** L. Schwartz, *Radon Measures on Arbitrary Topological Spaces and Cylindrical
